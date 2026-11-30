@@ -14,7 +14,7 @@ If you do only one of the two, the device still activates and the profile report
 
 | # | What | Where | Why |
 | :-- | :-- | :-- | :-- |
-| 1 | Upgrade RPC-Go to a release that reports the firmware's crypto capability. For RPC-Go 2.x, use release `[2.x version to be confirmed]` or later. For RPC-Go 3.x, use a release later than `v3.0.0-beta.64` | Managed devices | RPC-Go tells RPS what the firmware requires. See [RPC-Go and RPS Versions](#rpc-go-and-rps-versions). |
+| 1 | Upgrade RPC-Go to a release that reports the firmware's crypto capability | Managed devices | RPC-Go tells RPS what the firmware requires. See [RPC-Go and RPS Versions](#rpc-go-and-rps-versions). |
 | 2 | Use a SHA-384 provisioning certificate in the domain profile | RPS (ACM only) | The firmware refuses SHA-256 and RSA 2048-bit certificates. See [SHA-384 Provisioning Certificate](../Reference/Certificates/sha384ProvisioningCert.md). |
 | 3 | Serve an MPS certificate with an RSA 3072-bit or larger key | MPS | The firmware validates the MPS certificate on the CIRA connection. See [MPS Certificate Key Size](#mps-certificate-key-size). |
 | 4 | Decide how to handle AMT 11 devices | Fleet | One MPS certificate cannot serve AMT 11 and AMT 22. See [Mixed Fleets and AMT 11](#mixed-fleets-and-amt-11). |
@@ -110,7 +110,7 @@ The reissue works in both directions. If a deployment later stops serving AMT 22
 
 RPC-Go reads the firmware's crypto capability and sends it to RPS during activation. RPS uses it to pick the key types, digests and certificate sizes the firmware will accept, whatever the AMT version number is. This also covers a platform that gains the hardening through a firmware update.
 
-Upgrade RPC-Go **before, or together with,** RPS. For RPC-Go 2.x, use release `[2.x version to be confirmed]` or later. For RPC-Go 3.x, use a release later than `v3.0.0-beta.64`.
+Upgrade RPC-Go **before, or together with,** RPS. For RPC-Go 2.x, use release `v2.53.0` or later. For RPC-Go 3.x, use a release `v3.0.0-beta.64` or later.
 
 | Situation | Result |
 | :-- | :-- |

@@ -9,7 +9,7 @@
 
 This release adds support for Intel® AMT 22 devices and deprecates Intel® AMT 11. It does not change the databases, but it changes what MPS presents to devices and what RPS accepts, so an existing deployment needs a few steps:
 
-1. Upgrade RPC-Go on the managed devices before, or together with, RPS. For RPC-Go 2.x, use release `[2.x version to be confirmed]` or later. For RPC-Go 3.x, use a release later than `v3.0.0-beta.64`.
+1. Upgrade RPC-Go on the managed devices before, or together with, RPS. See [RPC-Go and RPS Versions](amt22Support.md#rpc-go-and-rps-versions) for the minimum release.
 
 2. If you activate devices in ACM, replace the certificate in your domain profiles with a SHA-384 provisioning certificate. See [SHA-384 Provisioning Certificate](../Reference/Certificates/sha384ProvisioningCert.md).
 
@@ -104,7 +104,7 @@ The 2.17 release of Open AMT requires an upgrade to the `rpsdb` database.
     ```
 
     ???+ example "Example - Adding Columns to PostgresDB using psql"
-        This example walks through one potential option to update a Postgres Database using psql. 
+        This example walks through one potential option to update a Postgres Database using psql.
 
         1. Open a Command Prompt or Terminal.
 
@@ -147,7 +147,7 @@ The 2.17 release of Open AMT requires an upgrade to the `mpsdb` database.
     ```
 
     ??? example "Example - Adding Columns to PostgresDB using psql"
-        This example walks through one potential option to update a Postgres Database using psql. 
+        This example walks through one potential option to update a Postgres Database using psql.
 
         1. Open a Command Prompt or Terminal.
 
@@ -476,7 +476,7 @@ The 2.7 release of MPS requires an upgrade to the `mpsdb` database.
 1. Run the following SQL script to add two new columns before upgrading the services.
 
     ``` sql
-    ALTER TABLE devices 
+    ALTER TABLE devices
     ADD COLUMN IF NOT EXISTS friendlyname varchar(256),
     ADD COLUMN IF NOT EXISTS dnssuffix varchar(256);
     ```
@@ -597,8 +597,8 @@ Is the functionality not working as expected? Rollback to the previous deploymen
     ```
     helm rollback devicemgmtstack [Revision-Number]
     ```
-    
-    !!! success - "Successful Rollback" 
+
+    !!! success - "Successful Rollback"
         ```
         Rollback was a success! Happy Helming!
         ```
