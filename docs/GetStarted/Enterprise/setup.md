@@ -109,6 +109,9 @@
       externalUrl: ""
     ```
 
+!!! tip "Tip - Keep Credentials Out of config.yml"
+    To store the admin credentials in the OS keyring instead of `config.yml`, set `secretBackend: keyring` under `auth` (or `AUTH_SECRET_BACKEND=keyring`). On the next start, Console opens a one-time setup page where you create the admin account. See [Store Admin Credentials in the OS Keyring](../../Reference/Console/configuration.md#store-admin-credentials-in-the-os-keyring).
+
 !!! important
     The generated credentials are for initial access and testing only. You should set your own strong credentials for `adminUsername` and `adminPassword` as soon as possible. For production deployments we recommend using an OAUTH provider (Auth0, Azure Entra AD, etc..) and configuring Console to use that instead.
 
