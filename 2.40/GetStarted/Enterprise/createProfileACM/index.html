@@ -1730,6 +1730,10 @@
 <p class="admonition-title">Important - Intel AMT and using CAs</p>
 <p>For <abbr title="Admin Control Mode - A mode of provisioning Intel® AMT that requires a purchased provisioning certificate from a Certificate Authority (CA), the creation of a domain, and the creation of a profile in the Remote Provisioning Server (RPS).">ACM</abbr> in Device Management Toolkit, <strong>use only</strong> certificate vendors that support <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr>.</p>
 </div>
+<div class="admonition important">
+<p class="admonition-title">Important - Provisioning Certificate for <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 Devices</p>
+<p><abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 devices need a provisioning certificate whose whole chain is <strong>SHA-384</strong> and uses <strong>RSA 3072-bit or larger</strong> keys. A SHA-256 or RSA 2048-bit certificate is refused. Older devices accept SHA-384 certificates as well, so one SHA-384 certificate can serve a mixed fleet. See <a href="../../../Reference/Certificates/sha384ProvisioningCert/">SHA-384 Provisioning Certificate</a>.</p>
+</div>
 <p>Alternatively, for development, custom provisioning certificates can be generated. See <a href="../../../Reference/Certificates/generateProvisioningCert/">Custom Provisioning Certificate</a> for additional details.</p>
 <h4 id="dns-suffix">DNS Suffix<a class="headerlink" href="#dns-suffix" title="Permanent link">&para;</a></h4>
 <p>The <abbr title="Domain Name System (DNS) suffix - A suffix appended to the hostname of a DNS name.">DNS suffix</abbr> encompasses the <abbr title="domain suffix - The top-level portion or end of a domain name (i.e., com, net, org).">domain suffix</abbr> (e.g., .com) and follows the hostname. Consider the following DNS Name example:</p>
@@ -1784,6 +1788,10 @@
 </li>
 <li>
 <p>Click <strong>Choose File</strong> and select your purchased Provisioning Certificate.  This certificate must contain the private key.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip - Check an AMT 22 certificate before you upload it</p>
+<p>For AMT 22 devices, confirm that every certificate in the chain is SHA-384 with a key of 3072 bits or more. See <a href="../../../Reference/Certificates/sha384ProvisioningCert/#check-the-certificate-before-you-upload-it">Check the Certificate Before You Upload It</a>.</p>
+</div>
 </li>
 <li>
 <p>Provide the <strong>Provisioning Certificate Password</strong> used to encrypt the <code>.pfx</code> file.</p>

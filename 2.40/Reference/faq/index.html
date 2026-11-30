@@ -799,6 +799,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#does-the-toolkit-support-intel-amt-22-and-what-happened-to-intel-amt-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Does the toolkit support Intel® AMT 22, and what happened to Intel® AMT 11?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-do-i-migrate-to-a-new-deployment-release" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1349,6 +1360,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#does-the-toolkit-support-intel-amt-22-and-what-happened-to-intel-amt-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Does the toolkit support Intel® AMT 22, and what happened to Intel® AMT 11?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-do-i-migrate-to-a-new-deployment-release" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1509,6 +1531,9 @@
 <p>The <code>deployment</code> repository itself is released monthly and tagged using the <code>{Month} {Year}</code> format. Each monthly release references a validated set of compatible component versions, ensuring all services work together as a supported deployment.</p>
 <h3 id="what-versions-of-intel-amt-are-supported">What versions of <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> are supported?<a class="headerlink" href="#what-versions-of-intel-amt-are-supported" title="Permanent link">&para;</a></h3>
 <p>Device Management Toolkit aligns with the Intel Edge Computing Group support roadmap for Intel vPro® Platform and <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> devices. This is currently calculated as <strong>Latest AMT Version - 7</strong>.</p>
+<h3 id="does-the-toolkit-support-intel-amt-22-and-what-happened-to-intel-amt-11">Does the toolkit support <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22, and what happened to <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 11?<a class="headerlink" href="#does-the-toolkit-support-intel-amt-22-and-what-happened-to-intel-amt-11" title="Permanent link">&para;</a></h3>
+<p><abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 is supported. It needs a SHA-384 provisioning certificate for <abbr title="Admin Control Mode - A mode of provisioning Intel® AMT that requires a purchased provisioning certificate from a Certificate Authority (CA), the creation of a domain, and the creation of a profile in the Remote Provisioning Server (RPS).">ACM</abbr> and an <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> certificate with an RSA 3072-bit or larger key, and it does not work with only one of the two. See <a href="../../Deployment/amt22Support/">AMT 22 Support and Mixed Fleets</a>.</p>
+<p><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> serves <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 12 through <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 on one <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> port. <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 11 is deprecated, because it needs a certificate that <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 refuses. To keep <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 11 devices, see <a href="../../Deployment/amt22Support/#mixed-fleets-and-amt-11">Mixed Fleets and AMT 11</a>.</p>
 <h3 id="how-do-i-migrate-to-a-new-deployment-release">How do I migrate to a new Deployment release?<a class="headerlink" href="#how-do-i-migrate-to-a-new-deployment-release" title="Permanent link">&para;</a></h3>
 <p>Migration resources for both Kubernetes and local Docker deployments can be found in the <a href="../../Deployment/upgradeVersion/">Upgrade Toolkit Version documentation</a>.</p>
 <p>The current production deployment assets are available on the <a href="https://github.com/device-management-toolkit/deployment/tree/v2"><code>v2</code> branch</a>. Future deployment capabilities will continue to be introduced through the <code>main</code> branch as they become available.</p>

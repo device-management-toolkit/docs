@@ -892,6 +892,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#intel-amt-22-device-activates-but-does-not-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Intel® AMT 22 Device Activates but Does Not Connect
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#rpc-returns-failed-to-add-mps-root-certificate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1466,6 +1477,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#intel-amt-22-device-activates-but-does-not-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Intel® AMT 22 Device Activates but Does Not Connect
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#rpc-returns-failed-to-add-mps-root-certificate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1731,6 +1753,18 @@
 <p>If the activation and configuration was successful, but the device still does not show as connected, see <a href="#why-does-an-activated-device-show-disconnected-in-mps">Step 4 of Why does an activated device show disconnected in <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>?</a>.</p>
 </li>
 </ol>
+<h3 id="intel-amt-22-device-activates-but-does-not-connect"><abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 Device Activates but Does Not Connect<a class="headerlink" href="#intel-amt-22-device-activates-but-does-not-connect" title="Permanent link">&para;</a></h3>
+<p>An AMT 22 device can finish activation and show a successful profile, but never show as connected in <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>. The usual cause is that <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> presents a certificate with a 2048-bit RSA key, which AMT 22 refuses on the <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> connection.</p>
+<ol>
+<li>
+<p>Check the key size <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> serves. Replace <code>[mps-address]</code> with your <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> address.</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span><span class="o">[</span>mps-address<span class="o">]</span>:4433<span class="w"> </span>-servername<span class="w"> </span><span class="o">[</span>mps-address<span class="o">]</span><span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"Public-Key"</span>
+</code></pre></div>
+</li>
+<li>
+<p>If it shows <code>2048 bit</code>, move the leaf certificate to 3072 or 4096 bits. See <a href="../../Deployment/amt22Support/#existing-deployment">AMT 22 Support and Mixed Fleets</a>.</p>
+</li>
+</ol>
 <h3 id="rpc-returns-failed-to-add-mps-root-certificate"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr> Returns <code>Failed to Add MPS Root Certificate</code><a class="headerlink" href="#rpc-returns-failed-to-add-mps-root-certificate" title="Permanent link">&para;</a></h3>
 <p><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr> may return <code>Failed to Add MPS Root Certificate</code> when running the <code>activate</code> command. The following resolution steps may help.</p>
 <ol>
@@ -1834,6 +1868,14 @@ For activation readiness and post-activation checks, see the <a href=".././RPC/v
 <tr>
 <td>Create a profile fails or information cannot be read from vault.</td>
 <td>Make sure both Vault and Postgres are running. For details, see the <code>docker ps</code> command in <a href="../../GetStarted/Cloud/setup/#Builddockerimages">Build and Run Docker Images</a>.</td>
+</tr>
+<tr>
+<td><code>Provisioning certificate rejected: &lt;role&gt; "&lt;name&gt;" is signed with sha256, SHA-384 required</code> or <code>... has a 2048-bit RSA key, 3072 bits required</code></td>
+<td>The device is an <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 device and a certificate in the provisioning chain is not SHA-384 or has a small key. Nothing was changed on the device. See <a href=".././Certificates/sha384ProvisioningCert/#what-happens-when-the-certificate-does-not-fit">SHA-384 Provisioning Certificate</a>.</td>
+</tr>
+<tr>
+<td><code>Intel DICE chain verification failed: not signed by a trusted root</code></td>
+<td><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> does not trust the certificate chain an <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 device presented.</td>
 </tr>
 <tr>
 <td>An error occurred during provisioning.</td>

@@ -1751,6 +1751,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="MPS Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cira-certificate-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CIRA Certificate Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2607,6 +2624,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../Certificates/sha384ProvisioningCert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SHA-384 Provisioning Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../Certificates/generateProvisioningCert/" class="md-nav__link">
         
   
@@ -2795,6 +2839,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="MPS Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cira-certificate-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CIRA Certificate Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3110,6 +3171,38 @@
 <td style="text-align: left;">consul_key_prefix</td>
 <td style="text-align: left;"><code>MPS</code></td>
 <td style="text-align: left;">Default prefix key for Consul data structure</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cira-certificate-settings"><abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> Certificate Settings<a class="headerlink" href="#cira-certificate-settings" title="Permanent link">&para;</a></h3>
+<p>These settings control the certificate <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> presents on the <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> port. Set them in the <code>.env</code> file or in the <code>.mpsrc</code> file, inside <code>mps_tls_config</code>. The <code>.env</code> variable has priority, as for the settings above. See <a href="../../../Deployment/amt22Support/#mps-certificate-key-size">AMT 22 Support and Mixed Fleets</a> for how to use them.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>.env</code> Variable Name</th>
+<th style="text-align: left;"><code>.mpsrc</code> Variable Name (in <code>mps_tls_config</code>)</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MPS_MPS_TLS_CONFIG__MPS_CERT_KEY_SIZE</td>
+<td style="text-align: left;">mps_cert_key_size</td>
+<td style="text-align: left;"><code>4096</code></td>
+<td style="text-align: left;">RSA key size of the leaf certificate: <code>2048</code>, <code>3072</code> or <code>4096</code>. The root certificate is always 3072-bit. <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 refuses 2048. <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 12 refuses 3072.</td>
+</tr>
+<tr>
+<td style="text-align: left;">MPS_MPS_TLS_CONFIG__MPS_CERT_REISSUE_ENABLED</td>
+<td style="text-align: left;">mps_cert_reissue_enabled</td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">When <code>true</code>, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> replaces the stored leaf at startup if its size differs from <code>mps_cert_key_size</code>, under the existing root. When <code>false</code>, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> never replaces a stored leaf.</td>
+</tr>
+<tr>
+<td style="text-align: left;">MPS_MPS_TLS_CONFIG__LEGACY_COMPATIBLE_CIPHERS</td>
+<td style="text-align: left;">legacy_compatible_ciphers</td>
+<td style="text-align: left;"><code>true</code></td>
+<td style="text-align: left;">When <code>true</code>, adds the <code>AES128-GCM-SHA256</code> cipher at the end of the cipher list so <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 12 can connect.</td>
 </tr>
 </tbody>
 </table>

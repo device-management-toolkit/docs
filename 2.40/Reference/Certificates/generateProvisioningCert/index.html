@@ -15,7 +15,7 @@
       
       
       
-        <link rel="prev" href="../../MEBX/unprovision/">
+        <link rel="prev" href="../sha384ProvisioningCert/">
       
       
         <link rel="next" href="../enrollCustomCertAMT/">
@@ -2550,6 +2550,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../sha384ProvisioningCert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SHA-384 Provisioning Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -2674,6 +2701,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Create the Certificate and Hash
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sha-384-values-for-amt-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SHA-384 Values for AMT 22
       </span>
     </span>
   </a>
@@ -2977,6 +3015,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sha-384-values-for-amt-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SHA-384 Values for AMT 22
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3083,7 +3132,7 @@
     
     
       <li class="md-path__item">
-        <a href="././" class="md-path__link">
+        <a href="../sha384ProvisioningCert/" class="md-path__link">
           
   
   <span class="md-ellipsis">
@@ -3121,6 +3170,10 @@
 <div class="admonition note">
 <p class="admonition-title">Note - Unprovisioning will Delete Custom Hashes</p>
 <p>When a device is unprovisioned, AMT will delete and remove all hashes inserted. If you want to then activate the device again, you will have to reinsert the certificate hash again.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important - AMT 22 Requires SHA-384 and RSA 3072-bit Keys</p>
+<p>The commands below create a SHA-256 certificate with RSA 2048-bit keys. <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 refuses such a certificate. To activate an AMT 22 device, use the values in <a href="#sha-384-values-for-amt-22">SHA-384 Values for AMT 22</a>. Older devices accept both. See <a href="../sha384ProvisioningCert/">SHA-384 Provisioning Certificate</a>.</p>
 </div>
 <h2 id="generate-custom-provisioning-certificate">Generate Custom Provisioning Certificate<a class="headerlink" href="#generate-custom-provisioning-certificate" title="Permanent link">&para;</a></h2>
 <p>These steps create a certificate for a domain <code>example.com</code> and walk through how to successfully activate a device using the <code>example.com</code> <abbr title="Domain Name System (DNS) suffix - A suffix appended to the hostname of a DNS name.">DNS suffix</abbr>.</p>
@@ -3231,6 +3284,39 @@ CN = test.example.com
 </div>
 </li>
 </ol>
+<h3 id="sha-384-values-for-amt-22">SHA-384 Values for AMT 22<a class="headerlink" href="#sha-384-values-for-amt-22" title="Permanent link">&para;</a></h3>
+<p>To create a certificate that AMT 22 accepts, repeat the steps above with these changes. Every certificate in the chain, including the root, must be SHA-384 with an RSA key of 3072 bits or more.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File or step</th>
+<th style="text-align: left;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>csr.conf</code></td>
+<td style="text-align: left;">Set <code>default_bits = 3072</code> and <code>default_md = sha384</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Root certificate (step 2)</td>
+<td style="text-align: left;">Use <code>-sha384</code> and <code>-newkey rsa:3072</code> instead of <code>-sha256</code> and <code>-newkey rsa:2048</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Server key (step 3)</td>
+<td style="text-align: left;">Generate the key with <code>openssl genrsa -out server.key 3072</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Signing the request (step 5)</td>
+<td style="text-align: left;">Use <code>-sha384</code> instead of <code>-sha256</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Root hash (step 7)</td>
+<td style="text-align: left;">Use the SHA-384 fingerprint: <code>openssl x509 -noout -fingerprint -sha384 -inform pem -in rootCA.crt</code>. AMT 22 lists trusted root hashes as SHA-384.</td>
+</tr>
+</tbody>
+</table>
+<p>Before you upload the <code>.pfx</code> file, <a href="../sha384ProvisioningCert/#check-the-certificate-before-you-upload-it">check the certificate</a>.</p>
 <h2 id="upload-provisioning-certificate">Upload Provisioning Certificate<a class="headerlink" href="#upload-provisioning-certificate" title="Permanent link">&para;</a></h2>
 <h3 id="create-domain-profile">Create <abbr title="Domain Profile - A profile enabling the remote activation of an Intel® AMT device into Admin Control Mode.">Domain Profile</abbr><a class="headerlink" href="#create-domain-profile" title="Permanent link">&para;</a></h3>
 <ol>

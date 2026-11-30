@@ -18,7 +18,7 @@
         <link rel="prev" href="../overview/">
       
       
-        <link rel="next" href="../centralizedConfiguration/">
+        <link rel="next" href="../amt22Support/">
       
       
         
@@ -748,6 +748,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#upgrade-to-the-release-with-intel-amt-22-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade to the Release with Intel® AMT 22 Support
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#upgrade-to-228-sep-25-from-218-dec-23-or-later" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -944,6 +955,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../amt22Support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AMT 22 Support and Mixed Fleets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
     
     
     
@@ -963,10 +1001,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
             
   
   
@@ -984,8 +1022,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4_3">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1055,10 +1093,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
             
   
   
@@ -1076,8 +1114,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4_4">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_5">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1201,10 +1239,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
         
           
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="">
             
   
   
@@ -1222,8 +1260,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4_5">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1484,6 +1522,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#upgrade-to-the-release-with-intel-amt-22-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade to the Release with Intel® AMT 22 Support
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#upgrade-to-228-sep-25-from-218-dec-23-or-later" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1699,6 +1748,23 @@
 <p>Every deployment environment is unique. The prerequisites and setup steps provided here serve as general guidance for running the latest published images.
 Please ensure you follow your organization’s internal deployment, security, and validation procedures when upgrading or updating your environment.</p>
 </div>
+<h3 id="upgrade-to-the-release-with-intel-amt-22-support">Upgrade to the Release with <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 Support<a class="headerlink" href="#upgrade-to-the-release-with-intel-amt-22-support" title="Permanent link">&para;</a></h3>
+<p>This release adds support for <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 devices and deprecates <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 11. It does not change the databases, but it changes what <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> presents to devices and what <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> accepts, so an existing deployment needs a few steps:</p>
+<ol>
+<li>
+<p>Upgrade <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go on the managed devices before, or together with, <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>. See <a href="../amt22Support/#rpc-go-and-rps-versions"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go and <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> Versions</a> for the minimum release.</p>
+</li>
+<li>
+<p>If you activate devices in <abbr title="Admin Control Mode - A mode of provisioning Intel® AMT that requires a purchased provisioning certificate from a Certificate Authority (CA), the creation of a domain, and the creation of a profile in the Remote Provisioning Server (RPS).">ACM</abbr>, replace the certificate in your domain profiles with a SHA-384 provisioning certificate. See <a href="../../Reference/Certificates/sha384ProvisioningCert/">SHA-384 Provisioning Certificate</a>.</p>
+</li>
+<li>
+<p>If you will onboard AMT 22 devices, move the <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> leaf certificate to a 3072-bit or 4096-bit key. <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> does not change a stored leaf by itself. See <a href="../amt22Support/#existing-deployment">Existing Deployment</a>.</p>
+</li>
+<li>
+<p>If you have AMT 11 devices, read <a href="../amt22Support/#mixed-fleets-and-amt-11">Mixed Fleets and AMT 11</a> before you upgrade <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>.</p>
+</li>
+</ol>
+<p>Provisioned devices keep their trust in the <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> root and are not re-provisioned.</p>
 <h3 id="upgrade-to-228-sep-25-from-218-dec-23-or-later">Upgrade to 2.28 (Sep 25) from 2.18 (Dec 23) or later<a class="headerlink" href="#upgrade-to-228-sep-25-from-218-dec-23-or-later" title="Permanent link">&para;</a></h3>
 <p>The 2.28 release of DMT Cloud Deployment requires updates to the <code>rpsdb</code> database. If upgrading from <strong>2.18 (Dec 23)</strong> or any later version, run the following SQL scripts to add or modify tables before continuing with the upgrade</p>
 <ol>
@@ -1786,7 +1852,7 @@ psql -h [HOSTNAME] -p 5432 -d rpsdb -U [DATABASE USER]
 </code></pre></div>
 <details class="example" open="open">
 <summary>Example - Adding Columns to PostgresDB using psql</summary>
-<p>This example walks through one potential option to update a Postgres Database using psql. </p>
+<p>This example walks through one potential option to update a Postgres Database using psql.</p>
 <ol>
 <li>
 <p>Open a Command Prompt or Terminal.</p>
@@ -1832,7 +1898,7 @@ psql -h myawsdb-1.jotd7t2abapq.us-west-2.rds.amazonaws.com -p 5432 -d rpsdb -U p
 </code></pre></div>
 <details class="example">
 <summary>Example - Adding Columns to PostgresDB using psql</summary>
-<p>This example walks through one potential option to update a Postgres Database using psql. </p>
+<p>This example walks through one potential option to update a Postgres Database using psql.</p>
 <ol>
 <li>
 <p>Open a Command Prompt or Terminal.</p>
@@ -2185,7 +2251,7 @@ psql -h myawsdb-1.jotd7t2abapq.us-west-2.rds.amazonaws.com -p 5432 -d rpsdb -U p
 <ol>
 <li>
 <p>Run the following SQL script to add two new columns before upgrading the services.</p>
-<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">devices</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">devices</span>
 <span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">friendlyname</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">256</span><span class="p">),</span>
 <span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">dnssuffix</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">256</span><span class="p">);</span>
 </code></pre></div>

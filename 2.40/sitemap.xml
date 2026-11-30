@@ -37,6 +37,9 @@
         <loc>https://device-management-toolkit.github.io/docs/Deployment/Database/schema/</loc>
       </url>
       <url>
+        <loc>https://device-management-toolkit.github.io/docs/Deployment/amt22Support/</loc>
+      </url>
+      <url>
         <loc>https://device-management-toolkit.github.io/docs/Deployment/centralizedConfiguration/</loc>
       </url>
       <url>
@@ -104,6 +107,9 @@
       </url>
       <url>
         <loc>https://device-management-toolkit.github.io/docs/Reference/Certificates/generateProvisioningCert/</loc>
+      </url>
+      <url>
+        <loc>https://device-management-toolkit.github.io/docs/Reference/Certificates/sha384ProvisioningCert/</loc>
       </url>
       <url>
         <loc>https://device-management-toolkit.github.io/docs/Reference/Certificates/tls/</loc>
