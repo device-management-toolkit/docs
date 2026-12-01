@@ -6,4 +6,4 @@
   }
 </style>
 
-<div data-swagger-url="https://api.swaggerhub.com/apis/rbheopenamt/DMT/1.41.0"></div>
+<div data-swagger-url="https://api.swaggerhub.com/apis/rbheopenamt/DMT/1.52.1"></div>
