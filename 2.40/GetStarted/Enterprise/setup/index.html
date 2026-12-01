@@ -1687,7 +1687,8 @@
 <p>Type <strong>Y</strong> in the terminal and press <strong>Enter</strong> to store the Database Key in the Operating Systems Credentials Manager.</p>
 <div class="admonition note">
 <p class="admonition-title">Note - Encryption Key Information</p>
-<p>Console automatically stores this 32-character key in Operating System's credential manager, such as Windows Credential Manager, under the name <em>device-management-toolkit</em>. This key is used to encrypt sensitive data before it is stored in the database.</p>
+<p>Console automatically stores this 32-character key in Operating System's credential manager, such as Windows Credential Manager, under the name <em>device-management-toolkit</em>. This key is used to encrypt sensitive data before it is stored in the database.
+If you also choose to store the admin credentials in the keyring (see <a href="../../../Reference/Console/configuration/#admin-credential-storage">Admin Credential Storage</a>), Console keeps them under the same name as the entries <code>admin-username</code> and <code>admin-password-hash</code>. Do not delete the encryption key entry.</p>
 </div>
 </li>
 <li>
@@ -1752,6 +1753,10 @@
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>The generated credentials are for initial access and testing only. You should set your own strong credentials for <code>adminUsername</code> and <code>adminPassword</code> as soon as possible. For production deployments we recommend using an OAUTH provider (Auth0, Azure Entra AD, etc..) and configuring Console to use that instead.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Store the admin credentials in the OS keyring</p>
+<p>Instead of keeping <code>adminUsername</code> and <code>adminPassword</code> in <code>config.yml</code>, Console can store them in the operating system's credential manager. Set <code>AUTH_SECRET_BACKEND=keyring</code> before the first start, and Console prompts for the credentials in the terminal. See <a href="../../../Reference/Console/configuration/#admin-credential-storage">Admin Credential Storage</a>.</p>
 </div>
 <h2 id="run">Run<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
 <ol>

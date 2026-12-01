@@ -1217,8 +1217,8 @@
 <tr>
 <td style="text-align: left;"><strong>Web UI / Console Password</strong></td>
 <td style="text-align: left;">Authenticates admin access to the management interface</td>
-<td style="text-align: left;">Username <code>standalone</code>; password auto-generated on first run</td>
-<td style="text-align: left;"><code>.env</code> file or <code>config.yml</code>. For production, use an OAuth provider (Auth0, Azure Entra AD, etc.)</td>
+<td style="text-align: left;">Username <code>standalone</code>; password auto-generated on first run or stored in the OS keyring</td>
+<td style="text-align: left;"><code>.env</code> file, <code>config.yml</code>, or the OS keyring (see <a href="../../Reference/Console/configuration/#admin-credential-storage">Admin Credential Storage</a>). For production, use an OAuth provider (Auth0, Azure Entra AD, etc.)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>AMT Password</strong></td>

@@ -1152,6 +1152,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#admin-credential-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Admin Credential Storage
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Admin Credential Storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#config-backend-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Config Backend (default)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keyring-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keyring Backend
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2877,6 +2916,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#admin-credential-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Admin Credential Storage
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Admin Credential Storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#config-backend-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Config Backend (default)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keyring-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keyring Backend
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3016,13 +3094,19 @@
 <td>AUTH_ADMIN_USERNAME</td>
 <td>auth.adminUsername</td>
 <td><code>standalone</code></td>
-<td>Admin username for accessing Console.</td>
+<td>Admin username for accessing Console. Ignored when <code>AUTH_SECRET_BACKEND</code> is <code>keyring</code>.</td>
 </tr>
 <tr>
 <td>AUTH_ADMIN_PASSWORD</td>
 <td>auth.adminPassword</td>
 <td>No Value</td>
-<td>Admin password for accessing Console. If not provided, Console generates a random password on first run and saves it to <code>auth.adminPassword</code> in <code>config.yml</code>.</td>
+<td>Admin password for accessing Console. If not provided, Console generates a random password on first run and saves it to <code>auth.adminPassword</code> in <code>config.yml</code>. Ignored when <code>AUTH_SECRET_BACKEND</code> is <code>keyring</code>.</td>
+</tr>
+<tr>
+<td>AUTH_SECRET_BACKEND</td>
+<td>auth.secretBackend</td>
+<td><code>config</code></td>
+<td>Where standalone admin credentials are stored: <code>config</code> (<code>config.yml</code> or environment variables, the default) or <code>keyring</code> (the OS credential store). The environment variable takes precedence over <code>config.yml</code>. See <a href="#admin-credential-storage">Admin Credential Storage</a> below.</td>
 </tr>
 <tr>
 <td>AUTH_JWT_KEY</td>
@@ -3140,6 +3224,65 @@
 </tr>
 </tbody>
 </table>
+<h2 id="admin-credential-storage">Admin Credential Storage<a class="headerlink" href="#admin-credential-storage" title="Permanent link">&para;</a></h2>
+<p><code>AUTH_SECRET_BACKEND</code> (<code>auth.secretBackend</code>) controls where Console keeps the standalone admin username and password. The allowed values are <code>config</code> (the default) and <code>keyring</code>. The setting does not apply when authentication is disabled (<code>AUTH_DISABLED=true</code>) or when an OAuth2/OIDC provider (<code>AUTH_CLIENT_ID</code>) is configured, since Console does not manage credentials in those modes.</p>
+<p>As with other settings, the <code>AUTH_SECRET_BACKEND</code> environment variable takes precedence over <code>auth.secretBackend</code> in <code>config.yml</code>. If you copy <code>.env.example</code> to <code>.env</code>, make sure its <code>AUTH_SECRET_BACKEND</code> line matches the backend you want. A value of <code>config</code> there overrides <code>secretBackend: keyring</code> in <code>config.yml</code> without any warning.</p>
+<h3 id="config-backend-default">Config Backend (default)<a class="headerlink" href="#config-backend-default" title="Permanent link">&para;</a></h3>
+<p>With <code>AUTH_SECRET_BACKEND=config</code> (or unset), the admin username and password come from <code>AUTH_ADMIN_USERNAME</code>/<code>AUTH_ADMIN_PASSWORD</code> (or the matching <code>config.yml</code> fields). If no password is set, Console generates a random one on first run and writes it back to <code>config.yml</code>. The password is stored in plain text in this mode.</p>
+<h3 id="keyring-backend">Keyring Backend<a class="headerlink" href="#keyring-backend" title="Permanent link">&para;</a></h3>
+<p>With <code>AUTH_SECRET_BACKEND=keyring</code>, Console stores the admin username and a salted PBKDF2 hash of the password in the operating system's native credential store instead of in <code>config.yml</code> or the environment:</p>
+<ul>
+<li>Windows: Credential Manager</li>
+<li>macOS: Keychain</li>
+<li>Linux: a Secret Service provider such as GNOME Keyring or KWallet</li>
+</ul>
+<p>The entries are <code>admin-username</code> and <code>admin-password-hash</code>, stored under the <code>device-management-toolkit</code> service name. This is the same service Console already uses for its encryption key (<code>default-security-key</code>).</p>
+<p>In this mode:</p>
+<ul>
+<li><code>AUTH_ADMIN_USERNAME</code>, <code>AUTH_ADMIN_PASSWORD</code> and the <code>auth.adminUsername</code>/<code>auth.adminPassword</code> fields in <code>config.yml</code> are ignored. Console never reads, migrates or removes them, so delete any old plaintext credentials from <code>config.yml</code> and your <code>.env</code> yourself after switching.</li>
+<li>Only the admin username and the password hash are kept in the keyring. <code>AUTH_JWT_KEY</code> is not, and stays in <code>config.yml</code> or the environment.</li>
+<li>Console never falls back to <code>config.yml</code> or environment credentials, even if the keyring cannot be read.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Interactive setup only</p>
+<p>Keyring mode requires an interactive terminal the first time Console starts with no existing keyring entries. Console prompts for an admin username and password and stores them in the keyring. It does not work in a non-interactive or headless first run; use <code>AUTH_SECRET_BACKEND=config</code> for unattended deployments.</p>
+</div>
+<p><strong>First-run bootstrap:</strong></p>
+<ol>
+<li>Console detects that no admin credentials exist yet in the keyring and prompts:<ul>
+<li><code>Enter Console admin username:</code> - 1-64 characters, ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit. Console asks again until the value is valid.</li>
+<li><code>Enter Console admin password:</code> - at least 8 characters, including a lowercase letter, an uppercase letter, a digit, and a symbol, and no leading or trailing whitespace. You get 3 attempts before Console exits and must be restarted to try again.</li>
+<li><code>Confirm Console admin password:</code> - must match. You also get 3 attempts.</li>
+</ul>
+</li>
+<li>On success, the username and a PBKDF2 hash of the password are written to the OS keyring under the <code>device-management-toolkit</code> service name, and Console starts normally.</li>
+</ol>
+<p>On subsequent starts, Console reads the existing keyring entries and skips the prompts.</p>
+<p><strong>Requirements and limits:</strong></p>
+<ul>
+<li>Keyring entries belong to one OS user on one host. They are not shared between machines or replicas.</li>
+<li>On Linux, a Secret Service provider must be running and unlocked in the session of the user that runs Console. Headless servers and containers often have none; use the <code>config</code> backend there.</li>
+<li>If Console runs as a service under a different account, that account has its own keyring. Run the first-time setup as the same user the service runs as.</li>
+<li>If the keyring is locked, missing or unreachable, Console stops with an error rather than falling back to another credential source. Unlock the keyring and restart Console.</li>
+</ul>
+<p><strong>Changing the admin password:</strong> the password cannot be changed in place yet. Delete the two admin entries as described below and restart Console, which prompts for new credentials.</p>
+<p><strong>Recovery:</strong> if the keyring entries are missing, partial or unreadable, Console logs an error and refuses to start rather than silently falling back to a default password:</p>
+<ul>
+<li>If the keyring itself can't be reached (locked, not installed, not accessible to the running user), Console reports the keyring is unavailable.</li>
+<li>If only one of the two credential entries is present (for example a previous bootstrap was interrupted), Console reports the credentials are partial.</li>
+<li>If an entry is present but malformed (for example not a valid password hash), Console reports the credentials are invalid.</li>
+</ul>
+<p>For the partial and invalid cases, delete Console's two admin entries, then restart Console to go through first-run bootstrap again. If the keyring itself is unavailable, fix access to the keyring first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Delete only the two admin entries</p>
+<p>The <code>device-management-toolkit</code> service also holds Console's encryption key (<code>default-security-key</code>). Do not delete the whole service or that entry. Without the key Console cannot decrypt the device credentials it has stored, and generating a new key makes existing data unreadable.</p>
+</div>
+<p>Use your operating system's credential manager to delete only the <code>admin-username</code> and <code>admin-password-hash</code> entries stored under the <code>device-management-toolkit</code> service:</p>
+<ul>
+<li><strong>Windows:</strong> Credential Manager</li>
+<li><strong>macOS:</strong> Keychain Access</li>
+<li><strong>Linux:</strong> Passwords and Keys (Seahorse, package <code>seahorse</code>) for GNOME Keyring, or KWallet Manager for KDE</li>
+</ul>
 
 
 
