@@ -41,7 +41,7 @@ The 2.41 release of DMT Cloud Deployment includes MPS v2.38.0, which adds the [d
 
 4. Continue with the [minor version upgrade](#upgrade-a-minor-version-ie-2x-to-2y) steps below.
 
-Existing device rows are not changed, and the new columns stay empty until the cache is enabled. See [MPS configuration](../Reference/MPS/configuration.md#device-power-state-cache) to enable it.
+Existing device data is preserved, and the new columns remain null until the first successful cache update. See [MPS configuration](../Reference/MPS/configuration.md#device-power-state-cache) to enable the cache.
 
 ### Upgrade to 2.28 (Sep 25) from 2.18 (Dec 23) or later
 

@@ -24,7 +24,7 @@ The diagrams below illustrates the database schema and relationships for MPS and
       }
   ```
   
-The last three columns hold the [device power-state cache](../../Reference/MPS/configuration.md#device-power-state-cache). All three allow null and stay empty until the cache is enabled.
+The last three columns hold the [device power-state cache](../../Reference/MPS/configuration.md#device-power-state-cache). All three allow null and remain null until the first successful cache update.
 
 | Column | PostgreSQL type | Nullable | Devices API field |
 | :--- | :--- | :--- | :--- |

@@ -53,7 +53,7 @@ When the cache is enabled, each device record includes three read-only fields:
 | :--- | :--- |
 | `powerState` | Last known AMT power state, for example `2` (on) or `8` (off). These are the same values that `GET /api/v1/amt/power/state/{guid}` returns as `powerstate`. |
 | `osPowerSavingState` | Last known OS power saving state. `0` means the state could not be read. |
-| `powerStateUpdatedAt` | Time the cached reading was taken. |
+| `powerStateUpdatedAt` | Time the cached read started. |
 
 The cache is **disabled by default**.
 
@@ -85,7 +85,7 @@ An invalid value is replaced by the default and a warning is written to the MPS 
 
 | Cache state | What MPS does | What the Devices API returns |
 | :--- | :--- | :--- |
-| **Enabled** | Reads the power state of each connected device in the background, no more often than the refresh interval. Also updates the cached value after a successful live power-state request and after a successful power action. | The last cached values and the time they were read. |
+| **Enabled** | Reads the power state of each connected device in the background, no more often than the refresh interval. Also updates the cached value after a successful live power-state request and after a successful power action. | The last cached values and the time the read started. |
 | **Disabled** (default) | Does not read device power state in the background and does not write to the cache. Live power-state requests and power actions work as usual. | `null` for all three fields, including for devices that have values stored from an earlier time when the cache was enabled. |
 | **Re-enabled** | Resumes background readings as each device reconnects. | The previously stored values with their original `powerStateUpdatedAt`, until each device is read again. |
 
@@ -101,5 +101,6 @@ The cached values are the last successful reading, not a live query. Use `powerS
 - **After a power action**, MPS reads the device immediately. A device that is still shutting down or starting can be recorded in its earlier state until the next background reading.
 - **Right after a live request or power action**, the cache is updated after the API response is returned. A device-list request sent immediately afterwards can still return the previous value.
 - **Disconnected devices** keep their last cached value and timestamp. They are read again after they reconnect.
-- **Devices that do not respond** keep their previous value. MPS retries less often after repeated failures, and waits at most 24 hours between attempts.
+- **When a reading fails**, the device keeps its previous value and timestamp. MPS retries less often after repeated failures, and waits at most 24 hours between attempts.
+- **When a reading times out**, MPS stops background readings for that device until it reconnects. Successful live power-state requests can still update the cache.
 - **After the cache is re-enabled**, a value can be older than the period in which the cache was disabled. The timestamp is the only indication.
