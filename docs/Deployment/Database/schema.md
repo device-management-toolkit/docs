@@ -24,9 +24,16 @@ The diagrams below illustrates the database schema and relationships for MPS and
       }
   ```
   
-The nullable `powerstate` and `ospowersavingstate` fields store the last successfully cached device observations. `powerstateupdatedat` records the read start time as PostgreSQL `timestamp with time zone`. The device API exposes these as `powerState`, `osPowerSavingState`, and `powerStateUpdatedAt`. These fields are populated only when the device power-state cache is enabled (`power_state_cache_enabled`, off by default); when it is disabled the device API returns them as `null` even if values are stored. The background refresher, successful live power-state reads, and successful reads following power actions can populate these fields. An unavailable optional OS power-saving state is stored as `0` (unknown). Failed primary reads preserve the previous values and timestamp. Writes with an older read-start timestamp are ignored, and disconnecting retains the last-known observation. Consumers should check the timestamp when assessing freshness.
+The last three columns hold the [device power-state cache](../../Reference/MPS/configuration.md#device-power-state-cache). All three allow null and stay empty until the cache is enabled.
 
-Existing PostgreSQL databases require the [power-state cache migration](../upgradeVersion.md#upgrade-to-mps-with-the-device-power-state-cache) before upgrading MPS.
+| Column | PostgreSQL type | Nullable | Devices API field |
+| :--- | :--- | :--- | :--- |
+| `powerstate` | `integer` | Yes | `powerState` |
+| `ospowersavingstate` | `integer` | Yes | `osPowerSavingState` |
+| `powerstateupdatedat` | `timestamp with time zone` | Yes | `powerStateUpdatedAt` |
+
+Existing PostgreSQL databases need a [migration](../upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) to add these columns.
+
 ### RPS
   ```mermaid
   erDiagram

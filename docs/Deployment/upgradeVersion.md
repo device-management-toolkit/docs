@@ -5,20 +5,26 @@
     Every deployment environment is unique. The prerequisites and setup steps provided here serve as general guidance for running the latest published images.
     Please ensure you follow your organization’s internal deployment, security, and validation procedures when upgrading or updating your environment.
 
-### Upgrade to MPS with the device power-state cache
+### Upgrade to 2.41 (Nov 26) from 2.28 (Sep 25) or later
 
-Before starting an MPS version that includes the device power-state cache, existing PostgreSQL deployments must add the cache columns to the `devices` table in `mpsdb`.
+The 2.41 release of DMT Cloud Deployment includes MPS v2.38.0, which adds the [device power-state cache](../Reference/MPS/configuration.md#device-power-state-cache). MPS v2.38.0 and later require three new columns on the `devices` table in the `mpsdb` database.
 
-!!! important "Apply the migration before upgrading MPS"
-    These columns are required even when the cache is turned off (`power_state_cache_enabled` is `false`, the default), because device queries always include the cache fields. Without them, device queries fail and devices cannot connect. `data/initMPS.sql` defines these columns for fresh installations only; it contains no `ALTER TABLE` migration for an existing table. Apply this migration before starting any upgraded MPS instance.
+!!! important "The migration is mandatory, even if the cache stays disabled"
+    The cache is disabled by default, but MPS reads the new columns in every device query. If they are missing, device queries fail and devices cannot connect. Apply the migration **before** starting the upgraded MPS.
 
-1. Connect to the MPS database using a database user with permission to alter the `devices` table.
+| Deployment | Action required |
+| :--- | :--- |
+| **Existing PostgreSQL database** | Run the migration below before upgrading MPS. |
+| **Fresh installation** | None. The `initMPS.sql` script included with this release creates the columns. |
+| **MongoDB** | None. The fields are added to a device record when the cache first writes to it. |
+
+1. Connect to the MPS database with a user that has permission to alter the `devices` table.
 
     ```sh
     psql -h [HOSTNAME] -p 5432 -d mpsdb -U [DATABASE USER]
     ```
 
-2. Add the nullable cache columns. The statement can be run again safely because each column uses `IF NOT EXISTS`.
+2. Add the columns. The statement is safe to run more than once.
 
     ```sql title="mpsdb - Add device power-state cache columns"
     ALTER TABLE devices
@@ -35,9 +41,7 @@ Before starting an MPS version that includes the device power-state cache, exist
 
 4. Continue with the [minor version upgrade](#upgrade-a-minor-version-ie-2x-to-2y) steps below.
 
-Fresh PostgreSQL databases initialized with the updated `data/initMPS.sql` already include these columns. MongoDB deployments do not require this SQL migration; the cache fields are added on the first successful cache write.
-
-Existing device rows retain their data, and the new fields remain null until the first successful cache write. The cache is disabled by default, so after the upgrade the fields stay null until `power_state_cache_enabled` is set to `true` and MPS is restarted. With the cache enabled, a background refresh, a successful live power-state read, or a successful read following a power action can populate them. Setting `power_state_refresh_interval` to `0` stops only the background refresh; setting `power_state_cache_enabled` to `false` stops all of them. See [MPS configuration](../Reference/MPS/configuration.md#device-power-state-cache) for the feature flag, refresh settings, and re-enable behavior, and [the database schema](Database/schema.md#mps) for cache fields.
+Existing device rows are not changed, and the new columns stay empty until the cache is enabled. See [MPS configuration](../Reference/MPS/configuration.md#device-power-state-cache) to enable it.
 
 ### Upgrade to 2.28 (Sep 25) from 2.18 (Dec 23) or later
 
