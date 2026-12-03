@@ -2,281 +2,411 @@
 
 !!! note "Note From the Team"
 
-    In this August release (v2.38.0), we are excited to introduce Provisioning Status Tracking in MPS for cloud deployments during the RPS provisioning flow, as well as Remote Platform Erase (RPE) support in MPS and Sample Web UI. Full documentation for RPE is currently being finalized and will be published later this week.
+    Hello, DMT community!
 
-    Additionally, this release brings key security and usability improvements, including HttpOnly session cookie authentication, default TLS options when adding devices, 256-bit key entropy, and User ACL Management in `go-wsman-messages` (contributed by an external community contributor).
+    October Release (v2.40) brings a refreshed Sample Web UI built on Material 3, Managed and Discovered device views, signed Console and RPC-Go releases, and a new RPC-Go diagnostics bundle. RPS now enables AMT local time synchronization during activation, and MPS scopes redirection tokens to the requesting tenant.
 
-    You may have noticed that a new version of Console hasn't been released over the past month. As we navigate additional review and compliance approvals behind the scenes, Console releases were temporarily paused until these required checks were completed. These approvals are concluding, and our rapid release rhythm will be back on track very soon with a major set of Console improvements releasing shortly.
+    This release also includes a breaking change for UI Toolkit Angular users upgrading to v12 detailed below.
 
-    Security remains our highest priority. While enforcing stronger security baselines out-of-the-box can sometimes add steps to initial setup, we are dedicated to keeping onboarding as smooth as possible. To preserve user experience and simplicity, we are actively developing installers, guided web configuration options, and other UX improvements.
+    We're working on several features for upcoming DMT releases including, enabling supported deployment architectures where customers can run Console and RPS together (a key v3 capability), bulk power state pull in MPS, completing the official release of RPC-Go v3, Secure Storage of Console Credentials, (TEP) Trusted Endpoint Provisioning device information and a Google Cloud Secret Manager provider for RPS etc.
 
-    Looking ahead, we are working on introducing a bulk power state pull feature in MPS, enabling supported deployment architectures where customers can deploy Console and RPS together (a key v3 capability), completing the official release of RPC-Go v3, as well as advancing device health and discovery capabilities and much more.
-
-    Follow our [Sprint Board](https://github.com/orgs/device-management-toolkit/projects/10/views/2) to learn more and track upcoming features.
-
-    As always, thanks to everyone providing feedback, testing new functionality, and contributing to the toolkit.
+    As always, thanks to everyone providing feedback, testing new functionality, and contributing to the toolkit. Follow our [Sprint Board](https://github.com/orgs/device-management-toolkit/projects/10/views/2) for updates on work in progress.
 
     Cheers,<br>
     **The Device Management Toolkit Team**
 
 ## 🚀 What's New?
 
-### RPS: Provisioning Status Tracking in MPS
+### Sample Web UI: Material 3 Refresh (v4.0)
 
-During the RPS provisioning flow in cloud deployments, RPS now persists granular, per-component provisioning status directly to the MPS `deviceInfo` record upon activation.
+Sample Web UI 4.0 migrates to Angular 22 and Material 3, moves the application controls (app chrome) into the sidebar, updates the product logo, and adds call-to-action empty states to list pages so new users know what to do next.
+!!! note "Custom branding"
+    4.0 is a major release. If you maintain a fork with custom branding or styling, review the logo and layout changes before upgrading
 
-Rather than simple flat status strings, the `status` field in `deviceInfo` contains structured results for each applicable component (such as `Activation`, `WiredNetwork`, `WirelessNetwork`, `TLS`, `CIRAProxy`, and `CIRAConnection`), complete with `Result` (`Success` or `Failure`), optional `Mode`, and diagnostic `Details`.
+### UI Toolkit Angular: Angular 22 upgrade
 
-**Example: Successful Activation**
+UI Toolkit Angular v12 upgrades the library to Angular 22. As part of the upgrade, `SOLComponent.deviceState` and `IDERComponent.deviceState` are read-only signals. Consumers that previously accessed `deviceState` as a property must now call `deviceState()`.
+
+!!! warning "Breaking change"
+
+    Update integrations that read either component's `deviceState` property to use the signal accessor before upgrading to UI Toolkit Angular v12.
+
+### RPC-Go v3 (Beta): Diagnostic Bundles
+
+The new `diag bundle` command collects device diagnostics into a single ZIP file to share when investigating deployment or device issues.
+
+```bash
+sudo rpc diag bundle --output diagnostics.zip
+```
+
+The bundle contains `cira.txt` (CIRA diagnostics), `csme_flash_log.bin` (CSME flash log), `wsman.json` (AMT WSMAN state), and `manifest.json` (collection status for each collector). If WSMAN collection fails with AMT/LMS TLS certificate errors, add `--skip-amt-cert-check`.
+
+### Console & Sample Web UI: Managed and Discovered Devices
+
+The Sample Web UI **Devices** page now separates devices into **Managed** and **Discovered (Preview)** tabs, shows a live device count on each tab, and adds **Product Type** (ISM or vPro) and **Control Mode** columns.
+
+To support this view in enterprise (on-premises) deployments, Console adds `activatedCount` and `discoveredCount` to the `GET /api/v1/devices/stats` response. Console also adds the `activated=true` and `discovered=true` query parameters to `GET /api/v1/devices` to filter managed and discovered devices.
 
 ```json
 {
-  "fwVersion": "16.1.25",
-  "fwBuild": "2026",
-  "fwSku": "16392",
-  "currentMode": "0",
-  "features": "redirection,kvm",
-  "ipAddress": "192.168.1.100",
-  "status": {
-    "Activation": {
-      "Result": "Success",
-      "Mode": "ACM",
-      "Details": "Device activated in admin control mode"
-    },
-    "WiredNetwork": {
-      "Result": "Success",
-      "Details": "Wired Network Configured"
-    },
-    "TLS": {
-      "Result": "Success",
-      "Details": "Configured"
-    },
-    "CIRAConnection": {
-      "Result": "Success",
-      "Details": "Configured"
-    }
-  },
-  "activatedAt": "2026-08-21T10:00:00.000Z",
-  "lastProvisionedAt": "2026-08-26T14:30:00.000Z",
-  "lastUpdated": "2026-08-26T14:30:00.000Z"
+  "totalCount": 10,
+  "connectedCount": 0,
+  "disconnectedCount": 0,
+  "activatedCount": 6,
+  "discoveredCount": 4
 }
 ```
 
-**Example: Failed Network Step (e.g., Wired or Wireless Network Failure)**
+!!! note
 
-When a network configuration step fails during activation or re-provisioning, the corresponding network component's `Result` is marked as `"Failure"`, with `Details` describing the specific failure reason:
+    `connectedCount` and `disconnectedCount` apply to cloud deployments. In Console, these fields are always `0`.
 
-```json
-{
-  "fwVersion": "16.1.25",
-  "fwBuild": "2026",
-  "fwSku": "16392",
-  "currentMode": "0",
-  "features": "redirection,kvm",
-  "ipAddress": "192.168.1.100",
-  "status": {
-    "Activation": {
-      "Result": "Success",
-      "Mode": "ACM",
-      "Details": "Device activated in admin control mode"
-    },
-    "WiredNetwork": {
-      "Result": "Failure",
-      "Details": "Failed to set wired network configuration"
-    },
-    "WirelessNetwork": {
-      "Result": "Failure",
-      "Details": "Failed to add profile"
-    }
-  },
-  "activatedAt": "2026-08-21T10:00:00.000Z",
-  "lastProvisionedAt": "2026-08-26T14:30:00.000Z",
-  "lastUpdated": "2026-08-26T14:30:00.000Z"
-}
-```
+### Console and RPC-Go: Signed Releases
 
-!!! note "Note"
+Console and RPC-Go release artifacts are now signed with [Cosign](https://docs.sigstore.dev/cosign/signing/overview/) during the GitHub Actions release build. Before extracting or running a downloaded archive or executable, you can confirm it is the file the project published and has not been changed. The signature bundles are published with each release in `cosign-signatures.zip`. See [Verify Console and RPC-Go Releases](Reference/verifyReleases.md) for the signed files, expected signing identities, and verification commands for Linux and Windows. This helps to confirm a download is authentic before deploying it.
 
-    In upcoming releases, error codes will also be introduced per component status to provide ISVs with exact error taxonomy when debugging failed state-machine steps.
+### Console: Redfish API (Preview)
 
-### MPS & Sample Web UI: Remote Platform Erase
+Console now offers a preview of its [Redfish API](https://www.dmtf.org/standards/redfish) (`/redfish/v1`), allowing the [DMTF Redfish Tool](https://github.com/DMTF/Redfishtool) or other manageability software that supports Redfish APIs to discover and manage Intel AMT devices. The preview supports session login and logout, system inventory, power control, and KVM and SOL redirection with user consent. See the [Redfish user guide](Tutorials/Redfish/redfishUserGuide.md) to get started, and share your feedback or contributions on our [GitHub repositories](https://github.com/device-management-toolkit).
 
-MPS and the Sample Web UI now support triggering Remote Platform Erase (RPE) on managed Intel® AMT devices, giving administrators a way to securely wipe device components remotely via REST APIs or directly from the web console.
+!!! warning "Pre-release feature"
 
-Based on the platform's CSME capabilities and BIOS support, administrators can select granular target components to erase:
-
-- **Secure Erase of All SSDs (`secureEraseSsds`)**: Removes storage content across ATA and NVMe drives via media erase and crypto erase (with optional drive password support for encrypted SSDs).
-- **TPM Clear (`tpmClear`)**: Clears keys and data protected by the Trusted Platform Module (such as virtual smart cards and PINs).
-- **Restore BIOS Settings (`biosRestore`)**: Resets BIOS settings to End of Manufacture (EOM) golden configuration state and clears post-EOM BIOS variables.
-
-!!! note "Note"
-
-    Detailed documentation for Remote Platform Erase is currently being finalized and will be released this week.
+    Not production ready and subject to change. Available in pre-release builds tagged `-redfish-preview`, such as [`v1.46.0-redfish-preview.1`](https://github.com/device-management-toolkit/console/releases/tag/v1.46.0-redfish-preview.1), under Console [Releases](https://github.com/device-management-toolkit/console/releases).
 
 ## 🧩 Enhancements & Improvements
 
-### go-wsman-messages: User ACL Management
-
-Adds `AddUserAclEntryEx` and ACL response types to `go-wsman-messages`, enabling finer-grained management of Intel® AMT user access control entries at the library level.
-
-*Special thanks to our external open-source contributors [@bennyc-huji](https://github.com/bennyc-huji) and [@1kamma](https://github.com/1kamma) for contributing this feature!*
-
-!!! note "Note"
-
-    While currently enabled in `go-wsman-messages`, integration into Console and `rpc-go` may be explored in future releases as customer requirements for AMT ACL management evolve—community contributions and pull requests are always welcome!
-
-### Sample Web UI: Dedicated IDER Experience for Intel® Standard Manageability (ISM) Systems
-
-The web UI now automatically adapts its device details interface based on the managed device's SKU capabilities. On Intel® Standard Manageability (ISM) systems—where KVM (Keyboard Video Mouse) is not supported—the KVM tab is hidden to avoid confusion and attempt failed connections. 
-
-Instead, a dedicated **IDER (IDE Redirection)** tab is displayed, introducing a new standalone `IderComponent` that allows administrators to upload disk images, manage user consent flows, and control IDER sessions seamlessly on ISM devices.
-
-### go-wsman-messages: Stronger Key Entropy & RPC Compatibility
-
-Key generation in `go-wsman-messages` (`v2.50.0`) has been upgraded from 192-bit (24-byte) to 256-bit (32-byte) key entropy. While profile payload encryption itself continues to use AES-256, generating keys with full 256-bit entropy significantly strengthens cryptographic security across generated keys and profile exports.
-
-!!! warning "Important Compatibility Requirement & Breaking Change"
-
-    Profiles generated using the new 256-bit key entropy (such as in upcoming **Console** releases) require **RPC-Go `v2.52.4` or later** on target endpoints.
-
-    * **Impact**: Attempting to execute local activation or profile export using older versions of `rpc-go` against a Console generating 256-bit keys will fail with a `crypto/aes: invalid key size` error due to key length mismatch.
-    * **Action Required**: Ensure all managed endpoints running RPC are updated to **`rpc-go` v2.52.4+**. If you build `rpc-go` from source, run `go mod tidy` in your repository to ensure it pulls `go-wsman-messages` `v2.50.0` or higher.
-
-### Sample Web UI: HttpOnly Session Cookie Authentication
-
-Authentication in the Sample Web UI now uses an HttpOnly session cookie instead of `localStorage`, hardening the application against unauthorized token access from client-side scripts. This UI-specific security enhancement is especially useful for Console deployments and does not block or impact direct REST API requests using bearer auth.
-
-### Sample Web UI: TLS Defaults on Add Device
-
-Adding a device now defaults `useTLS` and `allowSelfSigned` to enabled. Because Intel® AMT version 16+ devices only permit connections over TLS, this usability enhancement streamlines adding newly managed devices without requiring manual TLS toggle selection.
-
-!!! note "Note"
-
-    rpc-go v3 is currently in Beta. Once released, its automatic device registration feature will handle device addition and connection settings automatically with Console, eliminating manual device entry entirely.
-
-## 🔧 Fixes & Maintenance
-
-- RPC Go fix to prevent a nil pointer panic when root CA generation fails
-- Sample Web UI fix to keep bearer auth for cloud builds
-- Sample Web UI fix to remove the "Use CIRA" option from the Add Device dialog
-- go-wsman-messages fix for bounded concurrency and thread-safe digest handling on slow devices
-- go-wsman-messages fix to compare the pinned certificate against the connection leaf
-- go-wsman-messages fix to restore the HTTP request timeout on Target
-- go-wsman-messages fix to handle missing 2057 data
-- Minor dependency updates and general maintenance across toolkit components
-
-## :material-update:{ .icon-log } Changelog
-  
 ### RPS
 
-#### [2.40.1](https://github.com/device-management-toolkit/rps/compare/v2.40.0...v2.40.1) (2026-08-26)
-
-Features
-
-* **activation:** prevent orphaned MPS device records on re-provision ([#2873](https://github.com/device-management-toolkit/rps/issues/2873)) ([624c6d6](https://github.com/device-management-toolkit/rps/commit/624c6d6432abbf76c3a5bca25c416c3a12baa8dc))
-
-#### [2.40.0](https://github.com/device-management-toolkit/rps/compare/v2.39.4...v2.40.0) (2026-08-21)
-
-Features
-
-* **activation:** persist provisioning status to MPS deviceInfo ([#2771](https://github.com/device-management-toolkit/rps/issues/2771)) ([1a22e3b](https://github.com/device-management-toolkit/rps/commit/1a22e3b6ecb85f391d29ea79bb1ef7e2c489de7b)), closes [#2665](https://github.com/device-management-toolkit/rps/issues/2665)
-
+- **AMT local time synchronization:** RPS now enables AMT local time synchronization as part of activation, not only when TLS is configured. When LMS is available it uses `EnableLocalTimeSync`; otherwise it falls back to the legacy time sync flow.
 
 ### MPS
 
-#### [2.34.2](https://github.com/device-management-toolkit/mps/compare/v2.34.1...v2.34.2) (2026-08-26)
+- **Tenant-scoped redirection tokens:** `GET /api/v1/authorize/redirection/{guid}` now only issues tokens for devices in the requesting tenant; devices outside the tenant return 404. Cloud deployments should also pick up deployment v2.39.1, which adds a dedicated Kong route for this endpoint.
 
+### Console
 
-### RPC Go
+- **Device capability details:** Console now exposes activated/discovered device stats and filters, and includes `isElevated` and `heciAvailable` in device info returned to clients.
 
-#### [2.52.5](https://github.com/device-management-toolkit/rpc-go/compare/v2.52.4...v2.52.5) (2026-08-26)
+### RPC-Go v3 (Beta)
 
-#### [2.52.4](https://github.com/device-management-toolkit/rpc-go/compare/v2.52.3...v2.52.4) (2026-08-18)
-
-Bug Fixes
-
-* prevent nil pointer panic when root CA generation fails ([#1506](https://github.com/device-management-toolkit/rpc-go/issues/1506)) ([cd84648](https://github.com/device-management-toolkit/rpc-go/commit/cd8464833d6286534a2c6e755f041419b1c59380))
-
+- **AMT local time synchronization:** Configure the setting through a remote RPS workflow as part of device setup.
+- **Device capability reporting:** Send elevation and HECI availability during synchronization, and report AMT cryptographic capabilities to RPS.
+- **macOS support for 'amtinfo --sync':** RPC-Go reads the platform UUID on macOS, detects the Wi-Fi interface correctly, and reports HECI as not detected instead of failing on privileges.
+- **Public Go packages:** 'pkg/activate','pkg/configure','pkg/deactivate' and 'pkg/amtinfo' are now available for applications that embed RPC-Go.
 
 ### Sample Web UI
 
-#### [3.65.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.65.0...v3.65.1) (2026-08-26)
+- **Connection feedback:** KVM connection feedback has been improved.
+- **Sign-in behavior:** Skip the sign-in prompt when Console authentication is disabled.
 
-#### [3.65.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.64.1...v3.65.0) (2026-08-20)
+### WSMAN messages
 
-Features
+- **AMT 22 certificates:** `wsman-messages` widens the AMT certificate parameter types to support AMT 22 (6.3.0), and adds an `EnableLocalTimeSync` builder for `AMT_TimeSynchronizationService` (6.2.0).
 
-* **devices:** default useTLS and allowSelfSigned on add device ([#3480](https://github.com/device-management-toolkit/sample-web-ui/issues/3480)) ([ede6745](https://github.com/device-management-toolkit/sample-web-ui/commit/ede6745b210c407afc89dc36bfd5c572665025fa))
+## 🔧 Fixes & Maintenance
 
-#### [3.64.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.64.0...v3.64.1) (2026-08-13)
+### RPC-Go v3 (Beta)
+
+- Environment variables now take precedence over `config.yaml`.
+- Sync results are clearer, and users without root access receive guidance.
+- Command output is more concise, credential warnings fit on one line, and `amtinfo` validates box-output bounds correctly.
+
+### Console
+
+- Hardens CORS: the KVM/SOL/IDER relay now validates the request origin, and the wildcard (`*`) default has been removed from the shipped configuration.
+!!! warning "Console: review `allowed_origins` before upgrading"
+    Console no longer ships with a wildcard CORS allowlist, rejects an empty `http.allowed_origins` at startup, and the relay ignores `*` (falling back to same-origin only). If you serve the UI from a different origin than Console, add that origin explicitly to `http.allowed_origins`. Same-origin deployments are unaffected.
+- Return 400 for malformed requests, and prevent a slow device from blocking requests for other devices.
+- Validate domain suffixes against the provisioning certificate.
+- Serve the UI's complete media directory and require a username for PEAP-MSCHAPv2 wireless profiles.
+
+### Sample Web UI
+
+- Show domain validation errors in a snackbar and count expired domain certificates correctly.
+- Correct stale rendering and layout issues on the device page.
+
+### Dependencies
+
+- **Deployment v2.39.1:** Replaces v2.39.0, whose GitHub source ZIP was built from the wrong branch. If you downloaded the v2.39.0 source ZIP, use v2.39.1 instead.
+- Routine dependency updates and maintenance across toolkit components.
+
+
+## :material-update:{ .icon-log } Changelog
+
+### Console
+
+#### [1.46.2](https://github.com/device-management-toolkit/console/compare/v1.46.1...v1.46.2) (2026-10-26)
+
+#### [1.46.1](https://github.com/device-management-toolkit/console/compare/v1.46.0...v1.46.1) (2026-10-26)
 
 Bug Fixes
 
-* **login:** keep bearer auth for cloud builds ([#3501](https://github.com/device-management-toolkit/sample-web-ui/issues/3501)) ([301146f](https://github.com/device-management-toolkit/sample-web-ui/commit/301146fbca41aa9bd272c5583561112338400f0a)), closes [#3499](https://github.com/device-management-toolkit/sample-web-ui/issues/3499)
+* require 802.1x username for PEAP-MSCHAPv2 in wireless profile API ([#1319](https://github.com/device-management-toolkit/console/issues/1319))
 
-#### [3.64.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.63.1...v3.64.0) (2026-08-12)
+#### [1.46.0](https://github.com/device-management-toolkit/console/compare/v1.45.5...v1.46.0) (2026-10-16)
 
 Features
 
-* **login:** use HttpOnly session cookie instead of localStorage ([#3499](https://github.com/device-management-toolkit/sample-web-ui/issues/3499)) ([f008ded](https://github.com/device-management-toolkit/sample-web-ui/commit/f008dedadc2530b8674ad8e7ed1289682bff8b74))
+- **add isElevated and heciAvailable to deviceInfo** ([#1306](https://github.com/device-management-toolkit/console/issues/1306)), closes [device-management-toolkit/rpc-go#1613](https://github.com/device-management-toolkit/rpc-go/issues/1613)
 
-#### [3.63.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.63.0...v3.63.1) (2026-08-10)
+#### [1.45.5](https://github.com/device-management-toolkit/console/compare/v1.45.4...v1.45.5) (2026-10-13)
 
 Bug Fixes
 
-* remove "Use CIRA" option from Add Device dialog ([#3282](https://github.com/device-management-toolkit/sample-web-ui/issues/3282)) ([9eae667](https://github.com/device-management-toolkit/sample-web-ui/commit/9eae667df28e39b39b280cdec4b20052bc721afe))
+* ui: serve the UI build's whole media directory ([#1318](https://github.com/device-management-toolkit/console/issues/1318))
 
-#### [3.63.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.62.0...v3.63.0) (2026-08-04)
+#### [1.45.4](https://github.com/device-management-toolkit/console/compare/v1.45.3...v1.45.4) (2026-10-12)
+
+Bug Fixes
+
+* domains: validate domain suffix against provisioning cert CN ([#1300](https://github.com/device-management-toolkit/console/issues/1300)), closes [#1298](https://github.com/device-management-toolkit/console/issues/1298)
+
+#### [1.45.3](https://github.com/device-management-toolkit/console/compare/v1.45.2...v1.45.3) (2026-10-12)
+
+Bug Fixes
+
+* consign names based on artifact names
+
+#### [1.45.2](https://github.com/device-management-toolkit/console/compare/v1.45.1...v1.45.2) (2026-10-03)
+
+Bug Fixes
+
+* api: omit empty password properties from device responses
+
+#### [1.45.1](https://github.com/device-management-toolkit/console/compare/v1.45.0...v1.45.1) (2026-10-02)
+
+Bug Fixes
+
+* api: return bad request for malformed payloads ([#1248](https://github.com/device-management-toolkit/console/issues/1248))
+* stop one slow device from blocking the others ([#1247](https://github.com/device-management-toolkit/console/issues/1247)) ([#1246](https://github.com/device-management-toolkit/console/issues/1246))
+
+#### [1.45.0](https://github.com/device-management-toolkit/console/compare/v1.44.0...v1.45.0) (2026-09-25)
 
 Features
 
-* **devices:** add remote platform erase support ([#3206](https://github.com/device-management-toolkit/sample-web-ui/issues/3206)) ([d63792c](https://github.com/device-management-toolkit/sample-web-ui/commit/d63792c027e12b4f99462049c4cae6746c36b24a))
+- **expose activated/discovered stats and device filters** ([#1214](https://github.com/device-management-toolkit/console/issues/1214)), closes [#1210](https://github.com/device-management-toolkit/console/issues/1210)
 
-#### [3.62.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.61.1...v3.62.0) (2026-07-31)
+#### [1.44.0](https://github.com/device-management-toolkit/console/compare/v1.43.2...v1.44.0) (2026-09-25)
 
 Features
 
-* hide KVM tab on ISM systems.  Use IDER tab instead ([#3418](https://github.com/device-management-toolkit/sample-web-ui/issues/3418)) ([0823640](https://github.com/device-management-toolkit/sample-web-ui/commit/08236406f9e23a1583fa86b9bd0a600c1bec4f19))
+- **denormalize currentMode/discovered into device columns** ([#1211](https://github.com/device-management-toolkit/console/issues/1211))
 
-#### [3.61.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.61.0...v3.61.1) (2026-07-28)
+#### [1.43.2](https://github.com/device-management-toolkit/console/compare/v1.43.1...v1.43.2) (2026-09-25)
 
+Bug Fixes
+
+* cors: reject cross-origin relay handshakes and drop wildcard def… ([#1236](https://github.com/device-management-toolkit/console/issues/1236))
+
+### RPS
+
+#### [2.41.1](https://github.com/device-management-toolkit/rps/compare/v2.41.0...v2.41.1) (2026-10-26)
+
+#### [2.41.0](https://github.com/device-management-toolkit/rps/compare/v2.40.2...v2.41.0) (2026-10-14)
+
+Features
+
+- **Add AMT Local Time Synchronization Support** ([#2912](https://github.com/device-management-toolkit/rps/issues/2912)), closes [#2905](https://github.com/device-management-toolkit/rps/issues/2905)
+
+### MPS
+
+#### [2.36.1](https://github.com/device-management-toolkit/mps/compare/v2.36.0...v2.36.1) (2026-10-24)
+
+#### [2.36.0](https://github.com/device-management-toolkit/mps/compare/v2.35.1...v2.36.0) (2026-10-23)
+
+Features
+
+- **redir: scope token issuance to request tenant** ([#2723](https://github.com/device-management-toolkit/mps/issues/2723)), closes [device-management-toolkit/deployment#711](https://github.com/device-management-toolkit/deployment/issues/711)
+
+### RPC Go
+
+#### [2.52.8](https://github.com/device-management-toolkit/rpc-go/compare/v2.52.7...v2.52.8) (2026-10-26)
+
+### RPC Go v3 (Beta)
+
+#### [3.0.0-beta.73](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.72...v3.0.0-beta.73) (2026-10-26)
+
+#### [3.0.0-beta.72](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.71...v3.0.0-beta.72) (2026-10-26)
+
+Bug Fixes
+
+* ensure bounds correctly checked for box output ([#1631](https://github.com/device-management-toolkit/rpc-go/issues/1631))
+
+#### [3.0.0-beta.71](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.70...v3.0.0-beta.71) (2026-10-26)
+
+Bug Fixes
+
+* shorten CLI credential warning to a single line ([#1649](https://github.com/device-management-toolkit/rpc-go/issues/1649))
+
+#### [3.0.0-beta.70](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.69...v3.0.0-beta.70) (2026-10-26)
+
+Bug Fixes
+
+* show concise sync results instead of full device details ([#1635](https://github.com/device-management-toolkit/rpc-go/issues/1635)), closes [#1633](https://github.com/device-management-toolkit/rpc-go/issues/1633)
+
+#### [3.0.0-beta.69](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.68...v3.0.0-beta.69) (2026-10-23)
+
+Bug Fixes
+
+* show info and offer sudo when sync lacks root access ([#1601](https://github.com/device-management-toolkit/rpc-go/issues/1601))
+
+#### [3.0.0-beta.68](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.67...v3.0.0-beta.68) (2026-10-16)
+
+Bug Fixes
+
+* report sync success and failure clearly ([#1622](https://github.com/device-management-toolkit/rpc-go/issues/1622)), closes [#1621](https://github.com/device-management-toolkit/rpc-go/issues/1621)
+
+#### [3.0.0-beta.67](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.66...v3.0.0-beta.67) (2026-10-16)
+
+Features
+
+* include isElevated and heciAvailable in device sync payload ([#1614](https://github.com/device-management-toolkit/rpc-go/issues/1614)), closes [#1613](https://github.com/device-management-toolkit/rpc-go/issues/1613)
+
+#### [3.0.0-beta.66](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.65...v3.0.0-beta.66) (2026-10-16)
+
+Features
+
+- **Implement diag bundle command** ([#1547](https://github.com/device-management-toolkit/rpc-go/issues/1547)), closes [#1544](https://github.com/device-management-toolkit/rpc-go/issues/1544)
+
+#### [3.0.0-beta.65](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.64...v3.0.0-beta.65) (2026-10-15)
+
+Features
+
+- **Add remote RPS support to configure sync-clock** ([#1562](https://github.com/device-management-toolkit/rpc-go/issues/1562)), closes [#1561](https://github.com/device-management-toolkit/rpc-go/issues/1561) [device-management-toolkit/rps#2905](https://github.com/device-management-toolkit/rps/issues/2905)
+
+#### [3.0.0-beta.64](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.63...v3.0.0-beta.64) (2026-10-15)
+
+Features
+
+- **rps: report AMT crypto capabilities to RPS** ([#1615](https://github.com/device-management-toolkit/rpc-go/issues/1615))
+
+#### [3.0.0-beta.63](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.62...v3.0.0-beta.63) (2026-10-12)
+
+Features
+
+- **add public pkg/deactivate API** ([#1583](https://github.com/device-management-toolkit/rpc-go/issues/1583))
+
+#### [3.0.0-beta.62](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.61...v3.0.0-beta.62) (2026-10-12)
+
+Features
+
+- **utils: support non-AMT device discovery on macOS** ([#1585](https://github.com/device-management-toolkit/rpc-go/issues/1585)), closes [#1355](https://github.com/device-management-toolkit/rpc-go/issues/1355)
+
+#### [3.0.0-beta.61](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.60...v3.0.0-beta.61) (2026-09-25)
+
+Bug Fixes
+
+* cli: let environment variables override config.yaml values ([#1574](https://github.com/device-management-toolkit/rpc-go/issues/1574))
+
+### Sample Web UI
+
+#### [4.2.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v4.2.0...v4.2.1) (2026-10-26)
+
+#### [4.2.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v4.1.0...v4.2.0) (2026-10-23)
+
+Features
+
+- **devices: improve KVM connection feedback** ([#3659](https://github.com/device-management-toolkit/sample-web-ui/issues/3659)), closes [device-management-toolkit/deployment#711](https://github.com/device-management-toolkit/deployment/issues/711)
+
+#### [4.1.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v4.0.1...v4.1.0) (2026-10-16)
+
+Features
+
+- **login: skip login when Console runs with auth disabled** ([#3577](https://github.com/device-management-toolkit/sample-web-ui/issues/3577)), closes [#3643](https://github.com/device-management-toolkit/sample-web-ui/issues/3643)
+
+#### [4.0.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v4.0.0...v4.0.1) (2026-10-13)
+
+Bug Fixes
+
+* show domain validation errors in snackbar ([#3636](https://github.com/device-management-toolkit/sample-web-ui/issues/3636))
+
+#### [4.0.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.69.3...v4.0.0) (2026-10-13)
+
+Features
+
+- **add call-to-action empty states to the list pages** ([#3634](https://github.com/device-management-toolkit/sample-web-ui/issues/3634))
+- **migrate to Material 3 and move app chrome into the sidebar** ([#3633](https://github.com/device-management-toolkit/sample-web-ui/issues/3633))
+
+#### [3.69.3](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.69.2...v3.69.3) (2026-10-12)
+
+Bug Fixes
+
+* add proxy configuration selector
+
+#### [3.69.2](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.69.1...v3.69.2) (2026-10-06)
+
+#### [3.69.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.69.0...v3.69.1) (2026-10-02)
+
+Bug Fixes
+
+* devices: clean up devices page layout and stale rendering
+
+#### [3.69.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.68.1...v3.69.0) (2026-09-30)
+
+Features
+
+- **mark Discovered tab as preview and show Managed first** ([#3592](https://github.com/device-management-toolkit/sample-web-ui/issues/3592))
+
+#### [3.68.1](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.68.0...v3.68.1) (2026-09-25)
+
+Bug Fixes
+
+* Added control mode column to the UI ([#3535](https://github.com/device-management-toolkit/sample-web-ui/issues/3535))
+
+#### [3.68.0](https://github.com/device-management-toolkit/sample-web-ui/compare/v3.67.1...v3.68.0) (2026-09-25)
+
+Features
+
+- **add tabs, product type column, and discovered field** ([#3417](https://github.com/device-management-toolkit/sample-web-ui/issues/3417))
+
+Bug Fixes
+
+- **show the correct number of expired domain certs** ([#3599](https://github.com/device-management-toolkit/sample-web-ui/issues/3599))
+
+### UI Toolkit
+
+#### [3.3.22](https://github.com/device-management-toolkit/ui-toolkit/compare/v3.3.21...v3.3.22) (2026-10-23)
+
+### UI Toolkit Angular
+
+#### [12.0.1](https://github.com/device-management-toolkit/ui-toolkit-angular/compare/v12.0.0...v12.0.1) (2026-10-23)
+
+#### [12.0.0](https://github.com/device-management-toolkit/ui-toolkit-angular/compare/v11.1.9...v12.0.0) (2026-10-12)
+
+Features
+
+- **build(deps)!: upgrade angular to v22** ([#2661](https://github.com/device-management-toolkit/ui-toolkit-angular/issues/2661)), closes [#2636](https://github.com/device-management-toolkit/ui-toolkit-angular/issues/2636)
+
+Breaking Changes
+
+- **SOLComponent.deviceState and IDERComponent.deviceState are now read-only signals. Read them as deviceState() instead of deviceState.**
+
+### UI Toolkit React
+
+#### [5.0.10](https://github.com/device-management-toolkit/ui-toolkit-react/compare/v5.0.9...v5.0.10) (2026-10-23)
 
 ### Go WSMAN Messages
 
-#### [2.50.3](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.50.2...v2.50.3) (2026-08-26)
+#### [2.50.5](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.50.4...v2.50.5) (2026-10-23)
 
-#### [2.50.2](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.50.1...v2.50.2) (2026-08-24)
+### WSMAN Messages
 
-Bug Fixes
+#### [6.3.1](https://github.com/device-management-toolkit/wsman-messages/compare/v6.3.0...v6.3.1) (2026-10-23)
 
-* bounded concurrency and thread-safe digest for slow devices ([#752](https://github.com/device-management-toolkit/go-wsman-messages/issues/752)) ([750289c](https://github.com/device-management-toolkit/go-wsman-messages/commit/750289cc148826ad195da32f9dda6c4a4d3df522)), closes [#1082](https://github.com/device-management-toolkit/go-wsman-messages/issues/1082)
-
-#### [2.50.1](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.50.0...v2.50.1) (2026-08-13)
-
-Bug Fixes
-
-* **client:** compare pinned certificate against the connection leaf ([#768](https://github.com/device-management-toolkit/go-wsman-messages/issues/768)) ([70c3c98](https://github.com/device-management-toolkit/go-wsman-messages/commit/70c3c981315dc6c7a913caf6a3190775a0342e92))
-
-#### [2.50.0](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.49.1...v2.50.0) (2026-08-11)
+#### [6.3.0](https://github.com/device-management-toolkit/wsman-messages/compare/v6.2.0...v6.3.0) (2026-10-15)
 
 Features
 
-* increase key entropy from 192 to 256 ([#758](https://github.com/device-management-toolkit/go-wsman-messages/issues/758)) ([2b13592](https://github.com/device-management-toolkit/go-wsman-messages/commit/2b13592b5c71a802ffc535e4c41303baca55f5b7))
+- **amt: widen the AMT certificate parameter types for AMT 22** ([#1430](https://github.com/device-management-toolkit/wsman-messages/issues/1430))
 
-#### [2.49.1](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.49.0...v2.49.1) (2026-08-11)
-
-Bug Fixes
-
-* **client:** restore HTTP request timeout on Target ([#767](https://github.com/device-management-toolkit/go-wsman-messages/issues/767)) ([1802607](https://github.com/device-management-toolkit/go-wsman-messages/commit/1802607098a463a2a09411e2cbc984a7665d434b)), closes [#755](https://github.com/device-management-toolkit/go-wsman-messages/issues/755)
-
-#### [2.49.0](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.48.4...v2.49.0) (2026-08-11)
+#### [6.2.0](https://github.com/device-management-toolkit/wsman-messages/compare/v6.1.5...v6.2.0) (2026-09-23)
 
 Features
 
-* **amt:** add AddUserAclEntryEx and ACL response types ([#755](https://github.com/device-management-toolkit/go-wsman-messages/issues/755)) ([b7c10d1](https://github.com/device-management-toolkit/go-wsman-messages/commit/b7c10d1214f08e54ba54a130036db8184ec2de27))
+- **amt: add EnableLocalTimeSync builder for AMT_TimeSynchronizationService**, closes [device-management-toolkit/rps#2905](https://github.com/device-management-toolkit/rps/issues/2905)
 
-#### [2.48.4](https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.48.3...v2.48.4) (2026-08-07)
+### MPS Router
 
-Bug Fixes
+#### [2.5.16](https://github.com/device-management-toolkit/mps-router/compare/v2.5.15...v2.5.16) (2026-10-23)
 
-* handles 2057 data missing ([#760](https://github.com/device-management-toolkit/go-wsman-messages/issues/760)) ([8801860](https://github.com/device-management-toolkit/go-wsman-messages/commit/8801860fb5aba7c3a157eb0dd55dbc80859ed165))
+* Go Docker image digest for a security fix

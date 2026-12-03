@@ -4,7 +4,7 @@ site_url: "https://device-management-toolkit.github.io/docs/"
 repo_url: "https://github.com/device-management-toolkit/deployment"
 repo_name: "device-management-toolkit/deployment"
 copyright: "Copyright &copy; 2021 Intel Corporation"
-site_dir: site/2.38
+site_dir: site/2.40
 # Configuration
 theme:
   name: "material"
@@ -17,34 +17,46 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
-    - navigation.expand
     - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.path
+    - navigation.prune
     - search.suggest
     - search.highlight
+    - search.share
     - navigation.top
-    - toc.integrate
+    - toc.follow
+    - content.tabs.link
     - content.code.copy
     - content.tooltips
   custom_dir: ./docs/overrides
   palette:
     # Palette toggle for automatic mode
-    - media: "(prefers-color-schemes)"
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-auto
+        icon: lucide/sun-moon
         name: Switch to light mode
 
     # Palette toggle for light mode
     - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-7
+        icon: lucide/sun
         name: Switch to dark mode
 
     # Palette toggle for dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-4
+        icon: lucide/moon
         name: Switch to system preference
 # Page tree
 nav:
@@ -90,6 +102,7 @@ nav:
   - Deployment:
       - Overview: Deployment/overview.md
       - Upgrade Toolkit Version: Deployment/upgradeVersion.md
+      - AMT 22 Support and Mixed Fleets: Deployment/amt22Support.md
       - Centralized Configuration:
           - Enable Consul: Deployment/centralizedConfiguration.md
       - Database:
@@ -118,6 +131,8 @@ nav:
               - AKS: Tutorials/Scaling/Kubernetes/deployingk8s-aks.md
               - EKS: Tutorials/Scaling/Kubernetes/deployingk8s-eks.md
               - KUMA Service Mesh: Tutorials/Scaling/Kubernetes/service-mesh.md
+      - Redfish:
+          - Redfish User Guide: Tutorials/Redfish/redfishUserGuide.md
   - Reference:
     - Architecture Overview: Reference/architectureOverview.md
     - AMT Power States: Reference/powerstates.md
@@ -126,6 +141,7 @@ nav:
     - Middleware Extensibility: Reference/middlewareExtensibility.md
     - Production Mode Vault: Reference/productionVault.md
     - SSL with Local Postgres: Reference/sslpostgresLocal.md
+    - Verify Releases (Cosign): Reference/verifyReleases.md
     - Console:
       - Overview: Reference/Console/overview.md
       - Configuration: Reference/Console/configuration.md
@@ -177,6 +193,14 @@ nav:
         - RPC Library: Reference/RPC/v2/libraryRPC.md
       - v3 (Beta):
         - About v3: Reference/RPC/v3/about-v3.md
+        - Commands:
+          - Overview: Reference/RPC/v3/commands.md
+          - Server Mode: Reference/RPC/v3/commandsServer.md
+          - Local Mode: Reference/RPC/v3/commandsLocal.md
+          - AMT Information: Reference/RPC/v3/commandsInfo.md
+          - Version: Reference/RPC/v3/commandsVersion.md
+          - Diagnostics: Reference/RPC/v3/commandsDiagnostics.md
+          - Health Checker: Reference/RPC/v3/commandsHealthChecker.md
       - Transition Activated Device: Reference/RPC/transitionDeviceRPC.md
     - UI Toolkit React:
       - Overview: Reference/UIToolkit/overview.md
@@ -191,10 +215,12 @@ nav:
       - DNS Suffix: Reference/MEBX/dnsSuffix.md
       - Unprovisioning: Reference/MEBX/unprovision.md
     - Certificates:
+      - SHA-384 Provisioning Certificate: Reference/Certificates/sha384ProvisioningCert.md
       - Custom Provisioning Certificate: Reference/Certificates/generateProvisioningCert.md
       - Enroll Custom Provisioning Certificate using USBFile: Reference/Certificates/enrollCustomCertAMT.md
       - TLS Certificate: Reference/Certificates/tls.md
   - APIs:
+      - Console: APIs/indexConsole.md
       - Management Presence Server: APIs/indexMPS.md
       - Remote Provisioning Server: APIs/indexRPS.md
 # Extensions
@@ -212,8 +238,8 @@ markdown_extensions:
         - References/abbreviations.md
   - attr_list
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: zensical.extensions.emoji.twemoji
+      emoji_generator: zensical.extensions.emoji.to_svg
   - md_in_html
   - pymdownx.inlinehilite
   - pymdownx.superfences:
@@ -228,13 +254,14 @@ extra_css:
   - assets/stylesheets/branding.css
   - assets/stylesheets/index.css
   - assets/stylesheets/videos.css
+  - assets/stylesheets/swagger.css
+extra_javascript:
+  - assets/javascripts/swagger.js
 watch:
   - References
 plugins:
-  - render_swagger
   - search
   - macros
-  - img2fig
 extra:
   social:
     - icon: fontawesome/brands/discord
@@ -252,19 +279,20 @@ extra:
       - rapid
       - dev
   repoVersion:
-    release_name: "August 2026"
+    release_name: "October 2026"
+    consoleAPI: 1.46.2
     mpsAPI: 2.26.0
     rpsAPI: 2.31.3
-    oamtct: 2.37.0
-    mps: 2.34.2
-    rps: 2.40.1
-    mps-router: 2.5.14
-    rpc_go: 2.52.5
-    webui: 3.65.1
+    oamtct: 2.40.0
+    mps: 2.36.1
+    rps: 2.41.1
+    mps-router: 2.5.16
+    rpc_go: 2.52.8
+    webui: 4.2.1
     rpc_c: 2.0.0
-    ui_toolkit: 3.3.20
-    ui_toolkit_react: 5.0.8
-    ui_toolkit_angular: 11.1.8
+    ui_toolkit: 3.3.22
+    ui_toolkit_react: 5.0.10
+    ui_toolkit_angular: 12.0.1
   analytics:
     provider: google
     property: "G-00QEDJW2TS"

@@ -2,6 +2,9 @@
 
 Client Initiated Remote Access (CIRA) enables a CIRA-capable edge device to initiate and establish a persistent connection to the MPS. As long as the managed device is connected to the network and to a power source, it can maintain a persistent connection.
 
+!!! important "Important - Intel® AMT 22 Devices"
+    Intel® AMT 22 devices refuse to connect to an MPS that presents a certificate with a 2048-bit RSA key. A fresh MPS deployment uses a 4096-bit key by default. If you upgraded an existing deployment, check the key size and move it if needed. See [AMT 22 Support and Mixed Fleets](../../Deployment/amt22Support.md#mps-certificate-key-size).
+
 !!! note "Note - Wireless Activations"
     This express setup assumes the managed device (i.e. AMT device) is on a wired connection for quickest setup.  To learn more about a Wireless Setup, see the [Wireless Activation Tutorial](../../Tutorials/createWiFiConfig.md).
 
@@ -11,7 +14,7 @@ Client Initiated Remote Access (CIRA) enables a CIRA-capable edge device to init
 
 2. In the top-right corner, click **Add New.**
      <figure class="figure-image">
-     <img src="..\..\..\assets\images\screenshots\RPS_NewCIRAConfig.png" alt="Figure 1: Create a new CIRA Config">
+     <img src="../../assets/images/screenshots/RPS_NewCIRAConfig.png" alt="Figure 1: Create a new CIRA Config">
      <figcaption>Figure 1: Create a new CIRA Config</figcaption>
      </figure>
 
@@ -32,7 +35,7 @@ Client Initiated Remote Access (CIRA) enables a CIRA-capable edge device to init
     
     !!! example "Example CIRA Config"
         <figure class="figure-image">
-        <img src="..\..\..\assets\images\screenshots\RPS_CreateCIRAConfig.png" alt="Figure 2: Example CIRA Config">
+        <img src="../../assets/images/screenshots/RPS_CreateCIRAConfig.png" alt="Figure 2: Example CIRA Config">
         <figcaption>Figure 2: Example CIRA Config</figcaption>
         </figure>
             

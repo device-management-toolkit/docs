@@ -19,6 +19,9 @@ By purchasing a certificate, you'll be able to remotely activate an Intel® AMT 
 !!! Important "Important - Intel AMT and using CAs"
     For ACM in Device Management Toolkit, **use only** certificate vendors that support Intel® AMT.
 
+!!! important "Important - Provisioning Certificate for Intel® AMT 22 Devices"
+    Intel® AMT 22 devices need a provisioning certificate whose whole chain is **SHA-384** and uses **RSA 3072-bit or larger** keys. A SHA-256 or RSA 2048-bit certificate is refused. Older devices accept SHA-384 certificates as well, so one SHA-384 certificate can serve a mixed fleet. See [SHA-384 Provisioning Certificate](../../Reference/Certificates/sha384ProvisioningCert.md).
+
 Alternatively, for development, custom provisioning certificates can be generated. See [Custom Provisioning Certificate](../../Reference/Certificates/generateProvisioningCert.md) for additional details.
 
 #### DNS Suffix
@@ -61,7 +64,7 @@ Intel® AMT checks the network DNS suffix against the provisioning certificate a
 
 2. In the top-right corner, click **Add New.**
     <figure class="figure-image">
-    <img src="..\..\..\assets\images\screenshots\Console_NewDomain.png" alt="Figure 4: Create a new Domain profile">
+    <img src="../../assets/images/screenshots/Console_NewDomain.png" alt="Figure 4: Create a new Domain profile">
     <figcaption>Figure 4: Create a new Domain profile</figcaption>
     </figure>
 
@@ -71,13 +74,16 @@ Intel® AMT checks the network DNS suffix against the provisioning certificate a
 
 5. Click **Choose File** and select your purchased Provisioning Certificate.  This certificate must contain the private key.
 
+    !!! tip "Tip - Check an AMT 22 certificate before you upload it"
+        For AMT 22 devices, confirm that every certificate in the chain is SHA-384 with a key of 3072 bits or more. See [Check the Certificate Before You Upload It](../../Reference/Certificates/sha384ProvisioningCert.md#check-the-certificate-before-you-upload-it).
+
 6. Provide the **Provisioning Certificate Password** used to encrypt the `.pfx` file.
 
 7. Click **Save.**
 
     !!! example "Example Domain"
         <figure class="figure-image">
-        <img src="..\..\..\assets\images\screenshots\RPS_CreateDomain.png" alt="Figure 5: Example Domain profile">
+        <img src="../../assets/images/screenshots/RPS_CreateDomain.png" alt="Figure 5: Example Domain profile">
         <figcaption>Figure 5: Example Domain profile</figcaption>
         </figure>
 
@@ -96,7 +102,7 @@ A Profile provides configuration information to the AMT Firmware during the acti
 1. Under the **Profiles** tab, click **Add New** in the top-right corner to create a profile.
 
     <figure class="figure-image">
-    <img src="..\..\..\assets\images\screenshots\Console_NewProfile.png" alt="Figure 2: Create a new profile">
+    <img src="../../assets/images/screenshots/Console_NewProfile.png" alt="Figure 2: Create a new profile">
     <figcaption>Figure 2: Create a new profile</figcaption>
     </figure>
 
@@ -124,7 +130,7 @@ A Profile provides configuration information to the AMT Firmware during the acti
 
     !!! example "Example ACM Profile"
         <figure class="figure-image">
-        <img src="..\..\..\assets\images\screenshots\Console_NewACMProfile.png" alt="Figure 3: Example ACM profile">
+        <img src="../../assets/images/screenshots/Console_NewACMProfile.png" alt="Figure 3: Example ACM profile">
         <figcaption>Figure 3: Example ACM profile</figcaption>
         </figure>
 

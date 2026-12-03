@@ -20,6 +20,9 @@ This section contains prerequisites for deploying Device Management Toolkit's MP
 
 Both systems must use a wired (i.e., cable) connection on the same network.
 
+!!! note "Note - Supported Intel® AMT Versions"
+    One MPS endpoint serves Intel® AMT 12 through Intel® AMT 22. Intel® AMT 11 is deprecated. Intel® AMT 22 devices need extra preparation on both the MPS and RPS sides. See [AMT 22 Support and Mixed Fleets](../../Deployment/amt22Support.md).
+
 ### Development System Software
 
 **Before MPS and RPS installation, install the following software on your development system:**
@@ -36,7 +39,7 @@ Both systems must use a wired (i.e., cable) connection on the same network.
 ## What You'll Do
 
 <figure class="figure-image">
-  <img width="800" height="450" src="..\..\..\assets\images\diagrams\LocalDockerWorkflow.svg" alt="Figure 1: Deploy microservices on a local development system as Docker containers">
+  <img width="800" height="450" src="../../assets/images/diagrams/LocalDockerWorkflow.svg" alt="Figure 1: Deploy microservices on a local development system as Docker containers">
   <figcaption>Figure 1: Deploy microservices on a local development system as Docker containers</figcaption>
 </figure>
 

@@ -5,6 +5,20 @@
     Every deployment environment is unique. The prerequisites and setup steps provided here serve as general guidance for running the latest published images.
     Please ensure you follow your organization’s internal deployment, security, and validation procedures when upgrading or updating your environment.
 
+### Upgrade to the Release with Intel® AMT 22 Support
+
+This release adds support for Intel® AMT 22 devices and deprecates Intel® AMT 11. It does not change the databases, but it changes what MPS presents to devices and what RPS accepts, so an existing deployment needs a few steps:
+
+1. Upgrade RPC-Go on the managed devices before, or together with, RPS. See [RPC-Go and RPS Versions](amt22Support.md#rpc-go-and-rps-versions) for the minimum release.
+
+2. If you activate devices in ACM, replace the certificate in your domain profiles with a SHA-384 provisioning certificate. See [SHA-384 Provisioning Certificate](../Reference/Certificates/sha384ProvisioningCert.md).
+
+3. If you will onboard AMT 22 devices, move the MPS leaf certificate to a 3072-bit or 4096-bit key. MPS does not change a stored leaf by itself. See [Existing Deployment](amt22Support.md#existing-deployment).
+
+4. If you have AMT 11 devices, read [Mixed Fleets and AMT 11](amt22Support.md#mixed-fleets-and-amt-11) before you upgrade MPS.
+
+Provisioned devices keep their trust in the MPS root and are not re-provisioned.
+
 ### Upgrade to 2.41 (Nov 26) from 2.28 (Sep 25) or later
 
 The 2.41 release of DMT Cloud Deployment includes MPS v2.38.0, which adds the [device power-state cache](../Reference/MPS/configuration.md#device-power-state-cache). MPS v2.38.0 and later require three new columns on the `devices` table in the `mpsdb` database.
@@ -128,7 +142,7 @@ The 2.17 release of Open AMT requires an upgrade to the `rpsdb` database.
     ```
 
     ???+ example "Example - Adding Columns to PostgresDB using psql"
-        This example walks through one potential option to update a Postgres Database using psql. 
+        This example walks through one potential option to update a Postgres Database using psql.
 
         1. Open a Command Prompt or Terminal.
 
@@ -171,7 +185,7 @@ The 2.17 release of Open AMT requires an upgrade to the `mpsdb` database.
     ```
 
     ??? example "Example - Adding Columns to PostgresDB using psql"
-        This example walks through one potential option to update a Postgres Database using psql. 
+        This example walks through one potential option to update a Postgres Database using psql.
 
         1. Open a Command Prompt or Terminal.
 
@@ -500,7 +514,7 @@ The 2.7 release of MPS requires an upgrade to the `mpsdb` database.
 1. Run the following SQL script to add two new columns before upgrading the services.
 
     ``` sql
-    ALTER TABLE devices 
+    ALTER TABLE devices
     ADD COLUMN IF NOT EXISTS friendlyname varchar(256),
     ADD COLUMN IF NOT EXISTS dnssuffix varchar(256);
     ```
@@ -621,8 +635,8 @@ Is the functionality not working as expected? Rollback to the previous deploymen
     ```
     helm rollback devicemgmtstack [Revision-Number]
     ```
-    
-    !!! success - "Successful Rollback" 
+
+    !!! success - "Successful Rollback"
         ```
         Rollback was a success! Happy Helming!
         ```
