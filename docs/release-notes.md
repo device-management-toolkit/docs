@@ -4,11 +4,11 @@
 
     Hello, DMT community!
 
-    November Release (v2.41) delivers the first stable release of RPC-Go v3, structured failure reporting across RPS and RPC-Go, certificate chain checks before activation, discovered-device adoption in Console and Sample Web UI, and a Google Cloud Secret Manager provider for RPS. Console also adds a configurable secret backend for standalone authentication.
+    November Release (v2.41) adds opt-in support for Intel® AMT 22 devices and delivers the first stable release of RPC-Go v3. It also brings structured failure reporting in RPS, much faster provisioning, discovered-device adoption in Console and Sample Web UI, a Google Cloud Secret Manager provider for RPS, and OS keyring storage for Console administrator credentials.
 
-    This release also includes a breaking change for RPC-Go users moving to v3 detailed below.
+    RPC-Go v3 is a breaking change, so read its section below before upgrading. If you plan to onboard AMT 22 devices, read the AMT 22 section for the configuration it requires.
 
-    We're working on several features for upcoming DMT releases including, enabling supported deployment architectures where customers can run Console and RPS together (a key v3 capability), bulk power state pull in MPS etc.
+    Looking ahead, we are working on supported deployment architectures where customers can run Console and RPS together (a key v3 capability) and a bulk power state pull in MPS.
 
     As always, thanks to everyone providing feedback, testing new functionality, and contributing to the toolkit. Follow our [Sprint Board](https://github.com/orgs/device-management-toolkit/projects/10/views/2) for updates on work in progress.
 
@@ -17,25 +17,54 @@
 
 ## 🚀 What's New?
 
-### RPC Go v3: First Stable rpc-go v3 Release
+### RPS, MPS and RPC-Go: Intel® AMT 22 Support (Opt-In)
 
-rpc-go v3.0.0 is the first stable release of the v3 track. It is a breaking change: see the [RPC-Go v3 migration guide](Reference/RPC/v3/about-v3.md#migration-guide-v2x-v3x) for the command and flag syntax, the profile/config realignment, and the new restful profile activation flow.
+The toolkit can now onboard Intel® AMT 22 (Nova Lake) devices. AMT 22 firmware no longer accepts weak algorithms: SHA-256, RSA 2048-bit keys, ECC-256 and AES-128 can't be used for TLS. AMT 22 support is opt-in. With default settings, existing deployments and AMT 11-21 devices behave as before.
 
-!!! warning "Breaking change"
+- **RPS** uses the crypto capability reported by RPC-Go to choose key types, digests and certificate sizes, including an ECC-384 device certificate. For hardened devices it verifies AMT 22 DICE chains against the DCP DICE root. It also rejects an incompatible provisioning certificate chain before anything is sent to the device, and names the certificate that failed. Devices that don't report the hardening are unaffected.
+- **MPS** can serve a larger CIRA leaf certificate (`mps_cert_key_size`: 2048, 3072 or 4096; the default stays 2048). With `mps_cert_reissue_enabled`, MPS reissues the leaf of an existing deployment without replacing the root, so provisioned devices reconnect without being re-provisioned.
+- **RPC-Go** reports the firmware crypto capability to RPS (v2.53.0+ and v3.0.0-beta.64+).
 
-    Review the guide before moving from rpc-go v2 or v3 beta builds to v3.0.0.
+!!! note "Onboarding AMT 22 devices"
 
-### RPC Go v3: TLS Tunnel Enabled by Default
+    1. Upgrade RPC-Go before, or together with, RPS.
+    2. Use a SHA-384 provisioning certificate (RSA 3072-bit or larger) for ACM.
+    3. Set the MPS leaf to 4096 bits with `mps_cert_key_size: 4096`. On an existing deployment, also set `mps_cert_reissue_enabled: true`.
 
-The CLI now enables the TLS tunnel by default. A new `status` command runs pre and post activation checks, and `amtinfo` shows the Intel TEP status and the OEM serial number.
+    If only the RPS or the MPS side is done, the device activates but never connects to MPS. See [AMT 22 Support and Mixed Fleets](Deployment/amt22Support.md) and [MPS Certificate Key Size](Deployment/amt22Support.md#mps-certificate-key-size).
+
+!!! warning "AMT 22 and AMT 11 can't share an MPS"
+
+    AMT 11 needs a 2048-bit leaf and AMT 22 refuses one, so an MPS configured for AMT 22 can no longer serve AMT 11 devices. A 4096-bit leaf works from AMT 12 through AMT 22. If your fleet includes AMT 11, read [Mixed Fleets and AMT 11](Deployment/amt22Support.md#mixed-fleets-and-amt-11) before changing the leaf size.
+
+### RPC-Go v3.0.0: First Stable Release
+
+RPC-Go v3.0.0 is the first stable release of the v3 line. It introduces the RESTful profile activation flow with Console, explicit `--long`/`-short` flag syntax, a clear split between application configuration (`config.yaml`) and provisioning profiles (`--profile`), and profile steps that now run in-process instead of re-invoking the binary for each step.
+
+See [About RPC-Go v3](Reference/RPC/v3/about-v3.md#migration-guide-v2x-v3x) for the migration guide and [RPC-Go v3 Commands](Reference/RPC/v3/commands.md) for the full CLI reference.
+
+!!! warning "Breaking change - check your image tags and download links"
+
+    - The `latest` Docker tag for RPC-Go and GitHub's "Latest release" now point to **v3.0.0**. RPC-Go v2 images are published under the `v2` tag. If you pull `latest` and are not ready for v3, switch to `v2` or pin an exact version.
+    - RPC-Go v2 continues to receive maintenance releases. The cloud deployment bundle for this release still ships RPC-Go **v2.56.1**.
+    - Review the migration guide before moving from RPC-Go v2 or a v3 beta build to v3.0.0.
+
+### RPC-Go v3: TLS Tunnel by Default, Health Checker and TEP Status
+
+- **TLS tunnel by default:** Remote activation now tunnels TLS end-to-end between RPS and the device by default. Use `--tls-tunnel=false` to opt out.
+- **Health Checker:** The new `status` command (aliases `health` and `doctor`) checks provisioning readiness before activation and manageability after activation. See [Health Checker](Reference/RPC/v3/commandsHealthChecker.md).
+
+    ```console
+    sudo rpc status
+    ```
+
+- **`amtinfo`:** Now shows the Intel TEP status and the OEM serial number.
 
 ### RPS: Structured Failure Reporting
 
-Activation, deactivation and maintenance tasks now report a structured failure. The state machine records the failure code and step on component results, and AMT return values are named using the wsman-messages tables. RPC Go v2 renders the structured provisioning error and maps it to an exit code.
+Activation, deactivation and maintenance tasks in RPS now report structured failures. Each failed component result records a failure code from the new provisioning error catalog, the step that failed, and the AMT return value, next to the existing `Details` text. AMT return values are named using the `wsman-messages` return value tables.
 
-### RPS: Certificate Chain Checks Before Activation
-
-We have introduced stronger certificate and crypto checks before activation. RPS verifies AMT 22 DICE chains against the DCP DICE root, rejects an incompatible provisioning certificate chain before activation, and checks that the root certificate of a provisioning certificate is self-signed and has the CA flag and uses the firmware-reported crypto capability to choose settings and an ECC-384 device certificate via Node crypto. RPC-Go reports the AMT crypto capability to RPS. Activation uses `weakAlgorithmsRemoved` crypto settings.
+RPC-Go v2 (v2.56.0 and later) renders the structured provisioning error and maps it to an exit code. RPC-Go v3.0.0 does not include this yet.
 
 ### Console and Sample Web UI: Discovered Devices
 
@@ -47,17 +76,17 @@ RPS adds a Google Cloud Secret Manager provider for secrets, with optional metad
 
 ### Console: Configurable Secret Backend for Standalone Authentication
 
-Console gains a configurable secret backend for standalone authentication, so administrator credentials can live in the OS keyring. It adds a CLI setup flow, validation of the setup, and first-run password rules, and it tells the UI when authentication is disabled. Console also hardens Vault address and key handling.
+Console adds a configurable secret backend for standalone authentication. Set `AUTH_SECRET_BACKEND=keyring` (`auth.secretBackend`) to store the administrator username and a salted password hash in the OS credential store instead of `config.yml`. The default, `config`, keeps the existing behavior. Console also validates the CLI keyring setup, enforces first-run password rules, and tells the UI when authentication is disabled. See [Admin Credential Storage](Reference/Console/configuration.md#admin-credential-storage).
+
+!!! note "Keyring mode needs an interactive first run"
+
+    The first start in keyring mode prompts for credentials, so it does not work in a headless or unattended first run. Use `AUTH_SECRET_BACKEND=config` for unattended deployments.
 
 ## 🧩 Enhancements & Improvements
 
-### RPC Go: Device Identity Reporting
+### RPC-Go v2: Device Identity Reporting
 
-rpc-go reports the host OS, serial number and UPID to RPS, and `amtinfo` reports the OEM serial number and Intel UPID. RPS stores host OS, serial number and UPID in `deviceInfo`, and Console accepts `serialNumber` in `deviceInfo`.
-
-### RPC Go: AMT Crypto Capabilities
-
-rpc-go reports the AMT crypto capabilities to RPS.
+RPC-Go v2 (v2.54.0 and later) reports the host OS, serial number and UPID to RPS, and RPS stores them in `deviceInfo`. Console accepts `serialNumber` in `deviceInfo`. `amtinfo` reports the OEM serial number and Intel UPID in both RPC-Go v2 and v3.
 
 ### UI Toolkit Angular, UI Toolkit React and Sample Web UI: SOL Terminal Type and Character Encoding
 
@@ -67,10 +96,6 @@ The SOL component of UI Toolkit Angular exposes a terminal type input, UI Toolki
 
 The RPE (Remote Platform Erase) tab and checkbox are hidden when the device does not support it.
 
-### MPS: CIRA Server Certificate Key Size
-
-MPS reissues the CIRA server certificate at the configured key size, keeping the root.
-
 ### Console: Wireless Profile Limit
 
 Console returns a 409 error when a device reaches the maximum of 8 wireless profiles.
@@ -79,22 +104,28 @@ Console returns a 409 error when a device reaches the maximum of 8 wireless prof
 
 go-wsman-messages adds `UpdateUserAclEntryEx` to `AuthorizationService`. wsman-messages adds return value descriptions for AMT, IPS and CIM method codes.
 
-### RPS and RPC Go: AMT Provisioning Improvements
+### RPS and RPC-Go: AMT Provisioning Improvements
 
-Provisioning is much faster. Activation time is down about 63% and reconfiguration time is down about 94%. Fewer repeated AMT reads and reuse of verified TLS certificates (Activation: ~2% shorter, Reconfiguration: ~33% shorter). Immediate TLS streaming and no unnecessary TLS reconnects (Activation: ~60% shorter, Reconfiguration: ~61% shorter).
+Provisioning through RPS is much faster. On AMT 21 test systems, activation time dropped by about 62% and reconfiguration time by about 94%.
+
+- **Immediate TLS streaming:** RPC-Go forwards TLS bytes to RPS as they arrive, instead of waiting for one second of silence (activation ~53% and reconfiguration ~73% shorter on its own).
+- **TLS identity reuse:** RPS skips repeated AMT and Vault reads and reuses an eligible, verified TLS certificate during reconfiguration.
+
+Streaming requires RPS v2.48.1 or later together with RPC-Go v2.55.1 or later (or RPC-Go v3.0.0). Older RPS versions keep the buffered forwarding.
 
 ## 🔧 Fixes & Maintenance
 
 - RPS recovers digest challenges across provisioning steps, and enables the redirection listener for KVM-only profiles
-- RPC Go isolates TLS stream sessions and forwards ordered closure events, retains buffered TLS forwarding for older RPS versions, closes replacement tunnels and blocks failed session records, and recovers TLS writes while preserving closed session boundaries
-- RPC Go v3:
+- RPC-Go isolates TLS stream sessions and forwards ordered closure events, retains buffered TLS forwarding for older RPS versions, closes replacement tunnels and blocks failed session records, and recovers TLS writes while preserving closed session boundaries
+- RPC-Go v3:
     - Reports AMT certificate errors instead of falling back to HECI, keeps `amtinfo` output free of log lines, unifies `amtinfo` warning styling, and reports an unset UPID OEM ID as Not Set
     - Detects WiFi hardware on wireless-only devices and skips wired configuration on devices without a wired NIC
     - Closes idle WSMAN connections on client Close, verifies the server reply before reporting a device sync, and rotates the AMT password when a profile step gets a 401
     - Rejects requests from retired TLS sessions, returns an error when CIRA finds fewer than two policies, and sends the required settings in `configure synchostname`
 - Sample Web UI fixes device status synchronization, hides edit on discovered rows, and asks to log in again when a session expires
 - UI Toolkit supports selectable UTF-8 and PC-ANSI/CP437 decoding for SOL
-- Console enforces the config-mode password rules in the keyring first-run prompt
+- Console enforces the config-mode password rules in the keyring first-run prompt, and hardens Vault address and key validation
+- Console's `.env.example` now uses the correct `SECRETS_ADDR` and `SECRETS_TOKEN` variable names. If you created your `.env` from an earlier copy, rename `SECRET_ADDR` and `SECRET_TOKEN`
 - Go WSMAN Messages sends false booleans in `GeneralSettings` Put, checks the matching `_OUTPUT` return value, and skips malformed event and audit log records
 - Minor dependency updates and general maintenance across toolkit components
 
@@ -219,15 +250,15 @@ Features
 Bug Fixes
 
 * **deps:** resolve TLS stream branch check failures ([3da0823](https://github.com/device-management-toolkit/rpc-go/commit/3da0823873ba443bcd80ca23f2285e820dd6acab))
-* **lms:** isolate TLS stream sessions and forward ordered closure events ([#2935](https://github.com/device-management-toolkit/rpc-go/issues/2935)) ([566d8d0](https://github.com/device-management-toolkit/rpc-go/commit/566d8d0926a475433f2704deba60718b8292924e))
-* **lms:** retain buffered TLS forwarding for older RPS versions ([#2935](https://github.com/device-management-toolkit/rpc-go/issues/2935)) ([9aec874](https://github.com/device-management-toolkit/rpc-go/commit/9aec874cc6aa4302f3c7797cbc856804c82c166c))
-* **rps:** close replacement tunnels and block failed session records ([#2935](https://github.com/device-management-toolkit/rpc-go/issues/2935)) ([947d5c2](https://github.com/device-management-toolkit/rpc-go/commit/947d5c2a04df0dffe51e0c1c55ec49b63ffcaed2))
-* **rps:** recover TLS writes and preserve closed session boundaries ([#2935](https://github.com/device-management-toolkit/rpc-go/issues/2935)) ([e3e9cb8](https://github.com/device-management-toolkit/rpc-go/commit/e3e9cb848b8543734b71d588384fc3aa00e83efc))
+* **lms:** isolate TLS stream sessions and forward ordered closure events ([#2935](https://github.com/device-management-toolkit/rps/issues/2935)) ([566d8d0](https://github.com/device-management-toolkit/rpc-go/commit/566d8d0926a475433f2704deba60718b8292924e))
+* **lms:** retain buffered TLS forwarding for older RPS versions ([#2935](https://github.com/device-management-toolkit/rps/issues/2935)) ([9aec874](https://github.com/device-management-toolkit/rpc-go/commit/9aec874cc6aa4302f3c7797cbc856804c82c166c))
+* **rps:** close replacement tunnels and block failed session records ([#2935](https://github.com/device-management-toolkit/rps/issues/2935)) ([947d5c2](https://github.com/device-management-toolkit/rpc-go/commit/947d5c2a04df0dffe51e0c1c55ec49b63ffcaed2))
+* **rps:** recover TLS writes and preserve closed session boundaries ([#2935](https://github.com/device-management-toolkit/rps/issues/2935)) ([e3e9cb8](https://github.com/device-management-toolkit/rpc-go/commit/e3e9cb848b8543734b71d588384fc3aa00e83efc))
 * **rps:** retain closed tunnel identity for untagged TLS records ([70c2781](https://github.com/device-management-toolkit/rpc-go/commit/70c2781b2ecbe9a94fcdc00cee45989a229e73ba))
 
 Performance Improvements
 
-* **lms:** stream TLS tunnel bytes to RPS instead of waiting for silence ([#2935](https://github.com/device-management-toolkit/rpc-go/issues/2935)) ([2c58f5f](https://github.com/device-management-toolkit/rpc-go/commit/2c58f5f0f418edd8ff720c28c9ae452ae79491dc))
+* **lms:** stream TLS tunnel bytes to RPS instead of waiting for silence ([#2935](https://github.com/device-management-toolkit/rps/issues/2935)) ([2c58f5f](https://github.com/device-management-toolkit/rpc-go/commit/2c58f5f0f418edd8ff720c28c9ae452ae79491dc))
 
 #### [2.55.0](https://github.com/device-management-toolkit/rpc-go/compare/v2.54.0...v2.55.0) (2026-11-16)
 
@@ -247,109 +278,15 @@ Features
 
 * **rps:** report AMT crypto capabilities to RPS ([#1623](https://github.com/device-management-toolkit/rpc-go/issues/1623)) ([fd214c9](https://github.com/device-management-toolkit/rpc-go/commit/fd214c94a42c73fbb6e8a60c050184af10602f4f)), closes [#1615](https://github.com/device-management-toolkit/rpc-go/issues/1615)
 
-### RPC Go v3 (Beta)
+### RPC Go v3
 
-#### [3.0.0](https://github.com/device-management-toolkit/rpc-go/compare/v2.48.2...v3.0.0) (2026-11-30)
+#### [3.0.0](https://github.com/device-management-toolkit/rpc-go/releases/tag/v3.0.0) (2026-11-30)
 
-* feat!: begin 3.0 beta series ([a888af2](https://github.com/device-management-toolkit/rpc-go/commit/a888af26c2a1f98c8fa815172a34cb77fe472f8c))
-
-Bug Fixes
-
-* Add the support on the connection to /dev/mei1 to /dev/mei0 ([3b77c9c](https://github.com/device-management-toolkit/rpc-go/commit/3b77c9c3cc8f4df95a77b395efeebe29ffe36a6a))
-* **cli:** let environment variables override config.yaml values ([#1574](https://github.com/device-management-toolkit/rpc-go/issues/1574)) ([eb4276e](https://github.com/device-management-toolkit/rpc-go/commit/eb4276e5e52f2f9afde1315fb6c341ab9697d5ad))
-* close idle WSMAN connections on client Close ([#1670](https://github.com/device-management-toolkit/rpc-go/issues/1670)) ([5200bbf](https://github.com/device-management-toolkit/rpc-go/commit/5200bbf414b22855cef4dead78abbf2a81208b6c)), closes [#1581](https://github.com/device-management-toolkit/rpc-go/issues/1581)
-* collect UPID and cert hashes during post-activation sync ([#1555](https://github.com/device-management-toolkit/rpc-go/issues/1555)) ([0ea20c5](https://github.com/device-management-toolkit/rpc-go/commit/0ea20c569e1e96300479d263ab05bc04c8b700af)), closes [#1549](https://github.com/device-management-toolkit/rpc-go/issues/1549)
-* copilot fix ([2d4fa93](https://github.com/device-management-toolkit/rpc-go/commit/2d4fa938c8f855bf1c199e1948fdabb6dce3ce8c))
-* correct handshake and channel lifecycle in local transport ([8412639](https://github.com/device-management-toolkit/rpc-go/commit/84126399f9221e423f3a317b521df3c00faf387f))
-* detect WiFi hardware on wireless-only devices ([#1669](https://github.com/device-management-toolkit/rpc-go/issues/1669)) ([77dae52](https://github.com/device-management-toolkit/rpc-go/commit/77dae52530a78644fe5d032ea928956f1d09a2ad))
-* dynamic activation server dns, profile, dnssuffix ([6703303](https://github.com/device-management-toolkit/rpc-go/commit/6703303b82e8298bc838274a5ea89bfeb23903a3))
-* ensure bounds correctly checked for box output ([#1631](https://github.com/device-management-toolkit/rpc-go/issues/1631)) ([a000b8a](https://github.com/device-management-toolkit/rpc-go/commit/a000b8a3d6309ddf833076d754e36878ceefd75e))
-* ensure no password prompt for profile activation ([e7eb579](https://github.com/device-management-toolkit/rpc-go/commit/e7eb579d2d79fb7427cfdf3937e720e45da3be07))
-* ensure rps flow works with LME ([846e8d2](https://github.com/device-management-toolkit/rpc-go/commit/846e8d29fff0dc25c5acb6bcab0f5ee1e401dfa1))
-* fix review comments ([20ff868](https://github.com/device-management-toolkit/rpc-go/commit/20ff868268196e26fb821b9ae8e9144a0158d038))
-* fixed copilot review comments ([1356c48](https://github.com/device-management-toolkit/rpc-go/commit/1356c485c65fd45eccfa26244d62a0751143f9df))
-* get change enabled no longer prevents activation ([1b66b58](https://github.com/device-management-toolkit/rpc-go/commit/1b66b588db81a48c5b9d449fea553707b87815bc))
-* Instead of hardcode to /dev/mei0 update to support /dev/mei1 to /dev/mei3 ([9f85db7](https://github.com/device-management-toolkit/rpc-go/commit/9f85db7d48a05b295fcdcf279568b2367240e7e4))
-* **internal:** correct orchestrator CIRA flag names for configure subprocess ([#1486](https://github.com/device-management-toolkit/rpc-go/issues/1486)) ([ec3b1af](https://github.com/device-management-toolkit/rpc-go/commit/ec3b1afa1d3365fb8151a722c67fb974ab91cacd))
-* **internal:** honor firmware status on deactivate and stop-config ([#1462](https://github.com/device-management-toolkit/rpc-go/issues/1462)) ([fd064c3](https://github.com/device-management-toolkit/rpc-go/commit/fd064c3225ba71499c5500a46570e137c610e239))
-* **internal:** keep amtinfo output free of log lines ([#1657](https://github.com/device-management-toolkit/rpc-go/issues/1657)) ([4a82ac8](https://github.com/device-management-toolkit/rpc-go/commit/4a82ac8ddb729268ba973c8af2f4d27a9e58a944))
-* **internal:** profile orchestration robustness (subprocess model) ([#1464](https://github.com/device-management-toolkit/rpc-go/issues/1464)) ([1f8ddd2](https://github.com/device-management-toolkit/rpc-go/commit/1f8ddd29afde42b0c65b3227b9d6cb5794cd4303))
-* **internal:** report an unset UPID OEM ID as Not Set ([#1718](https://github.com/device-management-toolkit/rpc-go/issues/1718)) ([1cb73f3](https://github.com/device-management-toolkit/rpc-go/commit/1cb73f373d71ab6a2da3a6eaa92f245162bb0e66)), closes [device-management-toolkit/deployment#729](https://github.com/device-management-toolkit/deployment/issues/729)
-* **internal:** send required settings in configure synchostname ([#1715](https://github.com/device-management-toolkit/rpc-go/issues/1715)) ([42e42be](https://github.com/device-management-toolkit/rpc-go/commit/42e42be4e4b93f3aca713b50425bb57817081989))
-* **lme:** add to WaitGroup before sending CHANNEL_OPEN ([#1437](https://github.com/device-management-toolkit/rpc-go/issues/1437)) ([1fab4c8](https://github.com/device-management-toolkit/rpc-go/commit/1fab4c8e4b1ef2c596ce9101193c66560050eea5))
-* **lme:** fall back to LME on TLS-enforced AMT when LMS is unavailable ([f1a87e3](https://github.com/device-management-toolkit/rpc-go/commit/f1a87e365fbfd6a0bfabb0d08fa0944ebe6a62cb))
-* **lme:** make AMT 18.x LME activation reliable through TLS port switch ([7a279b9](https://github.com/device-management-toolkit/rpc-go/commit/7a279b940ec1eea00c62a8e77bdbb29de71d8c26))
-* **lme:** stabilize persistent APF TLS tunnel and channel-close recovery ([379298e](https://github.com/device-management-toolkit/rpc-go/commit/379298ea722f57cf9b083c08fedd98826f062114))
-* local activation/deactivation reports the correct outcome ([#1463](https://github.com/device-management-toolkit/rpc-go/issues/1463)) ([d8afbf0](https://github.com/device-management-toolkit/rpc-go/commit/d8afbf0a99ba8ba1f3802a09087e5e0a0e22ea15))
-* **local:** local LMS/LME transport reliability and log noise ([#1466](https://github.com/device-management-toolkit/rpc-go/issues/1466)) ([07aa0f4](https://github.com/device-management-toolkit/rpc-go/commit/07aa0f4ee2a153dca1181e28fc78a2385aac5414))
-* **local:** report AMT cert errors instead of falling back to HECI ([#1654](https://github.com/device-management-toolkit/rpc-go/issues/1654)) ([364ff4c](https://github.com/device-management-toolkit/rpc-go/commit/364ff4c7343728fdec1dc7654be1ffd0f4855eac))
-* pass all passwords via environment variables ([#1474](https://github.com/device-management-toolkit/rpc-go/issues/1474)) ([da05083](https://github.com/device-management-toolkit/rpc-go/commit/da050833f25a495152ac5c0a26395e6374d5abba))
-* prevent crash when MEI driver on fresh Windows 11 install is not updated ([4c92093](https://github.com/device-management-toolkit/rpc-go/commit/4c92093b1176de379bf6e0e2ebfeb0df6aafb51d))
-* register device with TLS whenever AMT Remote TLS is on ([#1330](https://github.com/device-management-toolkit/rpc-go/issues/1330)) ([7771e1a](https://github.com/device-management-toolkit/rpc-go/commit/7771e1a1f4362bd8290457d7d4d3ce9155c3cde4))
-* remove cleartext HTTP from localTransport.go and engine.go ([19cdbf6](https://github.com/device-management-toolkit/rpc-go/commit/19cdbf6e333068de3048b58f75fed301321fd4fd))
-* remove outdated AMT password required text from userCert help ([#1207](https://github.com/device-management-toolkit/rpc-go/issues/1207)) ([dc5e25c](https://github.com/device-management-toolkit/rpc-go/commit/dc5e25c63ac0da75117d4543cbe7f8e82ba186d0)), closes [#1140](https://github.com/device-management-toolkit/rpc-go/issues/1140)
-* report sync success and failure clearly ([#1622](https://github.com/device-management-toolkit/rpc-go/issues/1622)) ([3e36039](https://github.com/device-management-toolkit/rpc-go/commit/3e360396c004ab2712f3181aef29f695a60933b8)), closes [#1621](https://github.com/device-management-toolkit/rpc-go/issues/1621)
-* retry AMT initialize with backoff ([#1192](https://github.com/device-management-toolkit/rpc-go/issues/1192)) ([2f535c9](https://github.com/device-management-toolkit/rpc-go/commit/2f535c938477794f3e2a4f0db1e2a0f21dadbe39))
-* retry Host-Based Configuration on transient AMT firmware errors ([#1278](https://github.com/device-management-toolkit/rpc-go/issues/1278)) ([e2ff23d](https://github.com/device-management-toolkit/rpc-go/commit/e2ff23d5caba1a3688b66132f827ae3e7793456b))
-* return an error when CIRA finds fewer than two policies ([#1717](https://github.com/device-management-toolkit/rpc-go/issues/1717)) ([2e3afdd](https://github.com/device-management-toolkit/rpc-go/commit/2e3afdd0031996bce5c9ee7cf2680be3adeb06e4)), closes [#1581](https://github.com/device-management-toolkit/rpc-go/issues/1581)
-* rotate the AMT password when a profile step gets a 401 ([#1709](https://github.com/device-management-toolkit/rpc-go/issues/1709)) ([8a81217](https://github.com/device-management-toolkit/rpc-go/commit/8a81217cffc03fd60da65308008bbe9e7d226199)), closes [#1581](https://github.com/device-management-toolkit/rpc-go/issues/1581)
-* **rps:** copilot fix, avoid immediate reset after payload+channel-close ([fbcf8e0](https://github.com/device-management-toolkit/rpc-go/commit/fbcf8e0c5417936e7e610f532499122d4a5a5773))
-* **rps:** copilot fix, send APF close sentinel with bounded wait ([c369418](https://github.com/device-management-toolkit/rpc-go/commit/c36941812be795e206e1d673a9ae1366b1987a41))
-* **rps:** keep LME HECI handle open between requests ([b127efe](https://github.com/device-management-toolkit/rpc-go/commit/b127efe3252c7983723ab7c69f1e7a307a3b4d5c))
-* **rps:** reject requests from retired TLS sessions ([2efe5da](https://github.com/device-management-toolkit/rpc-go/commit/2efe5da9bed4bd7a94a534d1bf70d80adc8b5b24))
-* shorten CLI credential warning to a single line ([#1649](https://github.com/device-management-toolkit/rpc-go/issues/1649)) ([92b2b76](https://github.com/device-management-toolkit/rpc-go/commit/92b2b7658237fefe99de3a5f7cdde7a5c846cee1))
-* show concise sync results instead of full device details ([#1635](https://github.com/device-management-toolkit/rpc-go/issues/1635)) ([820666d](https://github.com/device-management-toolkit/rpc-go/commit/820666d6f8ca28e3db6c7364a323c48b8c242ce9)), closes [#1633](https://github.com/device-management-toolkit/rpc-go/issues/1633)
-* show info and offer sudo when sync lacks root access ([#1601](https://github.com/device-management-toolkit/rpc-go/issues/1601)) ([a894759](https://github.com/device-management-toolkit/rpc-go/commit/a8947593c6a9b108067e2830b1aa5c2327896625))
-* skip AMT password prompt for local CCM deactivation ([#1345](https://github.com/device-management-toolkit/rpc-go/issues/1345)) ([5c44be5](https://github.com/device-management-toolkit/rpc-go/commit/5c44be5ad97834583a528502db35390e2e6cac89))
-* skip WiFi configuration on devices without WiFi hardware ([#1277](https://github.com/device-management-toolkit/rpc-go/issues/1277)) ([c5e7caa](https://github.com/device-management-toolkit/rpc-go/commit/c5e7caa0608e6c826d9174db1e9e8e5c2165076a))
-* skip wired configuration on devices without a wired NIC ([#1675](https://github.com/device-management-toolkit/rpc-go/issues/1675)) ([3324817](https://github.com/device-management-toolkit/rpc-go/commit/3324817b7ddd6c0ebc09c5552505cf9de8f947d7))
-* unify amtinfo warning styling ([#1643](https://github.com/device-management-toolkit/rpc-go/issues/1643)) ([b8d2371](https://github.com/device-management-toolkit/rpc-go/commit/b8d2371520b204d8524bc4687fef43b7ad855a47)), closes [#1638](https://github.com/device-management-toolkit/rpc-go/issues/1638)
-* Update fuzz tests to avoid panic supress with recoverPanic ([32b91da](https://github.com/device-management-toolkit/rpc-go/commit/32b91da5760aeb1e531f92c9c614ad22b16e2137))
-* validate rpc-go v3 C# sample shared-library workflow ([#1467](https://github.com/device-management-toolkit/rpc-go/issues/1467)) ([b3ab924](https://github.com/device-management-toolkit/rpc-go/commit/b3ab92470af1ef84e4fbd17740a912b13f2c5860))
-* verify the server reply before reporting a device sync ([#1678](https://github.com/device-management-toolkit/rpc-go/issues/1678)) ([6efc968](https://github.com/device-management-toolkit/rpc-go/commit/6efc9689fc8998c344a24fa8cdb3d6b4c1c241b1)), closes [device-management-toolkit/console#1299](https://github.com/device-management-toolkit/console/issues/1299)
-
-Features
-
-* add cira to orchestrator ([b796a54](https://github.com/device-management-toolkit/rpc-go/commit/b796a54b585739407586935d5d09265d468c891a))
-* add console device registration for local profile activation ([#1231](https://github.com/device-management-toolkit/rpc-go/issues/1231)) ([1ea6567](https://github.com/device-management-toolkit/rpc-go/commit/1ea656748a6e2bcb4232b6365d80e5426232409e))
-* add device registration during activate and cleanup during deactivate ([#1204](https://github.com/device-management-toolkit/rpc-go/issues/1204)) ([d6fa414](https://github.com/device-management-toolkit/rpc-go/commit/d6fa41459748b07da409df7002cc11a52895e021))
-* add discovery timestamps to deviceInfo ([#1441](https://github.com/device-management-toolkit/rpc-go/issues/1441)) ([777c380](https://github.com/device-management-toolkit/rpc-go/commit/777c3806faddc4160c61e8b75fd37ba5e7145174)), closes [#1394](https://github.com/device-management-toolkit/rpc-go/issues/1394)
-* add public pkg/deactivate API ([#1583](https://github.com/device-management-toolkit/rpc-go/issues/1583)) ([ad078b9](https://github.com/device-management-toolkit/rpc-go/commit/ad078b9f2ac4fa37e7aacc80f80d7a967fa0861d))
-* add public pkg/version API for version info ([d8d9667](https://github.com/device-management-toolkit/rpc-go/commit/d8d96679ea36737070b25f8af8fee8ce65e227b9))
-* Add remote RPS support to configure sync-clock ([#1562](https://github.com/device-management-toolkit/rpc-go/issues/1562)) ([f8a6f5c](https://github.com/device-management-toolkit/rpc-go/commit/f8a6f5c00f2730ef7153366d5f7a6cd23252f07f)), closes [#1561](https://github.com/device-management-toolkit/rpc-go/issues/1561) [device-management-toolkit/rps#2905](https://github.com/device-management-toolkit/rps/issues/2905)
-* add status command for pre and post activation checks ([#1630](https://github.com/device-management-toolkit/rpc-go/issues/1630)) ([3e8b18d](https://github.com/device-management-toolkit/rpc-go/commit/3e8b18d8b24051f4f6a5319e8dad3c33d718d5a0))
-* adds lipgloss to cli output ([71ccd8c](https://github.com/device-management-toolkit/rpc-go/commit/71ccd8cb54ee23e724219792858287535ad9e81b))
-* allow elevation prompt non-admin terminal ([398efb4](https://github.com/device-management-toolkit/rpc-go/commit/398efb4ee2daf85b3dbc7a49bae613828515f023))
-* auto-register device on 404 and sync on activation lifecycle ([#1369](https://github.com/device-management-toolkit/rpc-go/issues/1369)) ([8909e5d](https://github.com/device-management-toolkit/rpc-go/commit/8909e5dbbba24be5872e742ffec216d90a3bcd0a))
-* **cli:** add --discover and --register as aliases for amtinfo --sync ([#1448](https://github.com/device-management-toolkit/rpc-go/issues/1448)) ([e8267f3](https://github.com/device-management-toolkit/rpc-go/commit/e8267f3615d3eba5c9db6ad2b7786cd262713daf)), closes [#1406](https://github.com/device-management-toolkit/rpc-go/issues/1406)
-* **cli:** enable TLS tunnel by default ([#1674](https://github.com/device-management-toolkit/rpc-go/issues/1674)) ([0c1b2a2](https://github.com/device-management-toolkit/rpc-go/commit/0c1b2a225a38ccbc6a46f4a5474e2ff97371be37)), closes [#1400](https://github.com/device-management-toolkit/rpc-go/issues/1400)
-* detect LMS availability and report to console ([#1290](https://github.com/device-management-toolkit/rpc-go/issues/1290)) ([e6da61f](https://github.com/device-management-toolkit/rpc-go/commit/e6da61fc8c658b404d8682fe68ca0de2bfca15ed)), closes [#1246](https://github.com/device-management-toolkit/rpc-go/issues/1246)
-* Enabled ODCA verification for rpc-go activation ([cab9e79](https://github.com/device-management-toolkit/rpc-go/commit/cab9e7979f80b4ba42425a1514148a44f8b0bb88))
-* enables tls tunnel for v3 ([3fe6aac](https://github.com/device-management-toolkit/rpc-go/commit/3fe6aac00163340daf9f1b4f17984341cd2758b6))
-* enhance version command with more info for debug ([04df712](https://github.com/device-management-toolkit/rpc-go/commit/04df712686e8413f397908a5f55589dd686b8330))
-* expand deviceInfo with discovery fields ([#1341](https://github.com/device-management-toolkit/rpc-go/issues/1341)) ([24170fc](https://github.com/device-management-toolkit/rpc-go/commit/24170fc4e584702510280315b130a76cb0b1aa05)), closes [#1340](https://github.com/device-management-toolkit/rpc-go/issues/1340)
-* Implement diag bundle command ([#1547](https://github.com/device-management-toolkit/rpc-go/issues/1547)) ([8b1f5ff](https://github.com/device-management-toolkit/rpc-go/commit/8b1f5ffd7a06851be676ffe7c51a73b3a70a9b0b)), closes [#1544](https://github.com/device-management-toolkit/rpc-go/issues/1544)
-* include discovered flag in device sync payloads ([#1397](https://github.com/device-management-toolkit/rpc-go/issues/1397)) ([cf35329](https://github.com/device-management-toolkit/rpc-go/commit/cf353295882a0483ee6eecbce1957e4e38c8655e))
-* include isElevated and heciAvailable in device sync payload ([#1614](https://github.com/device-management-toolkit/rpc-go/issues/1614)) ([8b5f38a](https://github.com/device-management-toolkit/rpc-go/commit/8b5f38a2d5486e67da6adf2125347cbbe2246e31)), closes [#1613](https://github.com/device-management-toolkit/rpc-go/issues/1613)
-* **internal:** forward tenant header and fix deactivation sync ([#1533](https://github.com/device-management-toolkit/rpc-go/issues/1533)) ([8daa112](https://github.com/device-management-toolkit/rpc-go/commit/8daa112c0992ba6cff2377f5214c83a6d94788da))
-* **internal:** include OEM serial number in amtinfo ([#1681](https://github.com/device-management-toolkit/rpc-go/issues/1681)) ([bc47a52](https://github.com/device-management-toolkit/rpc-go/commit/bc47a529a453b8c1dfd667112b99991f60506867)), closes [device-management-toolkit/deployment#729](https://github.com/device-management-toolkit/deployment/issues/729)
-* **internal:** show Intel TEP status in amtinfo ([#1661](https://github.com/device-management-toolkit/rpc-go/issues/1661)) ([d15af0e](https://github.com/device-management-toolkit/rpc-go/commit/d15af0e57027c9d0377318dee204dff3c82784f8))
-* return not supported error when running cira diag cmd on unsupported platform ([4340900](https://github.com/device-management-toolkit/rpc-go/commit/4340900fd8522fc717258ca3dda2ba6fdf505db6)), closes [#1183](https://github.com/device-management-toolkit/rpc-go/issues/1183)
-* **rps:** report AMT crypto capabilities to RPS ([#1615](https://github.com/device-management-toolkit/rpc-go/issues/1615)) ([14b3cbc](https://github.com/device-management-toolkit/rpc-go/commit/14b3cbcc9d3d227abeb6a5123e1117a2fa322496))
-* send additional device export fields as required for device export ([#1529](https://github.com/device-management-toolkit/rpc-go/issues/1529)) ([752595b](https://github.com/device-management-toolkit/rpc-go/commit/752595b1a2a5a0cd472baa32dcdfbd9ded154035)), closes [#1513](https://github.com/device-management-toolkit/rpc-go/issues/1513)
-* show proxy configuration in amtinfo ([#1261](https://github.com/device-management-toolkit/rpc-go/issues/1261)) ([4889234](https://github.com/device-management-toolkit/rpc-go/commit/488923439343f1e551021b5db3105f145d73c631)), closes [#1245](https://github.com/device-management-toolkit/rpc-go/issues/1245)
-* SMBIOS UUID fallback for non-vPro device sync ([#1356](https://github.com/device-management-toolkit/rpc-go/issues/1356)) ([7f692f7](https://github.com/device-management-toolkit/rpc-go/commit/7f692f74f8ee6777918611baeb596c067f801848)), closes [#1355](https://github.com/device-management-toolkit/rpc-go/issues/1355)
-* **utils:** support non-AMT device discovery on macOS ([#1585](https://github.com/device-management-toolkit/rpc-go/issues/1585)) ([01362c2](https://github.com/device-management-toolkit/rpc-go/commit/01362c2008eca284f7232c467bdca98f57a237cf)), closes [#1355](https://github.com/device-management-toolkit/rpc-go/issues/1355)
-* warn when credentials are passed via CLI flags for remaining flags ([#1543](https://github.com/device-management-toolkit/rpc-go/issues/1543)) ([7303adf](https://github.com/device-management-toolkit/rpc-go/commit/7303adff4700435a97df4c9467deb2875c324b39))
-* warn when credentials passed via CLI flags ([#1472](https://github.com/device-management-toolkit/rpc-go/issues/1472)) ([9f373ea](https://github.com/device-management-toolkit/rpc-go/commit/9f373eab183cce39c79817167c89f1911697eec4))
-
-Performance Improvements
-
-* **lms:** port session-aware TLS streaming to RPC 3.x ([28d6d3e](https://github.com/device-management-toolkit/rpc-go/commit/28d6d3e0ecb57d5a3fee117814b0a595add7a362))
+First stable release of RPC-Go v3. It promotes the v3.0.0-beta series; see the [release page](https://github.com/device-management-toolkit/rpc-go/releases/tag/v3.0.0) for the full cumulative changelog. Changes since the October release are listed in the beta entries below.
 
 BREAKING CHANGES
 
-* see the [RPC-Go v3 migration guide](Reference/RPC/v3/about-v3.md#migration-guide-v2x-v3x) for the command and flag syntax, profile/config realignment, and the new restful profile activation flow.
+* see the [RPC-Go v3 migration guide](Reference/RPC/v3/about-v3.md#migration-guide-v2x-v3x) for the command and flag syntax, profile/config realignment, and the new RESTful profile activation flow.
 
 #### [3.0.0-beta.89](https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.88...v3.0.0-beta.89) (2026-11-30)
 
