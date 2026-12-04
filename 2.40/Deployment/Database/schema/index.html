@@ -1446,7 +1446,42 @@
         datetime lastconnected
         datetime lastseen
         datetime lastdisconnected
+        int powerstate
+        int ospowersavingstate
+        datetime powerstateupdatedat
     }</code></pre>
+<p>The last three columns hold the <a href="../../../Reference/MPS/configuration/#device-power-state-cache">device power-state cache</a>. All three allow null and remain null until the first successful cache update.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column</th>
+<th style="text-align: left;">PostgreSQL type</th>
+<th style="text-align: left;">Nullable</th>
+<th style="text-align: left;">Devices API field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>powerstate</code></td>
+<td style="text-align: left;"><code>integer</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;"><code>powerState</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ospowersavingstate</code></td>
+<td style="text-align: left;"><code>integer</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;"><code>osPowerSavingState</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>powerstateupdatedat</code></td>
+<td style="text-align: left;"><code>timestamp with time zone</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;"><code>powerStateUpdatedAt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Existing PostgreSQL databases need a <a href="../../upgradeVersion/#upgrade-to-241-nov-26-from-228-sep-25-or-later">migration</a> to add these columns before the cache is enabled.</p>
 <h3 id="rps"><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr><a class="headerlink" href="#rps" title="Permanent link">&para;</a></h3>
 <p><pre class="mermaid"><code>erDiagram
     DOMAIN {

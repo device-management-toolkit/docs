@@ -1765,6 +1765,67 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#device-power-state-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Device power-state cache
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Device power-state cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enable-or-disable-the-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enable or disable the cache
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Behavior
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-freshness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data freshness
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2854,6 +2915,67 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#device-power-state-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Device power-state cache
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Device power-state cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enable-or-disable-the-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enable or disable the cache
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Behavior
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-freshness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data freshness
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3206,6 +3328,121 @@
 </tr>
 </tbody>
 </table>
+<h3 id="device-power-state-cache">Device power-state cache<a class="headerlink" href="#device-power-state-cache" title="Permanent link">&para;</a></h3>
+<p><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> can keep the last known power state of each connected device and return it with the device records from the Devices API. This lets you read the power state of a whole fleet with one <code>GET /api/v1/devices</code> request instead of querying every device individually.</p>
+<p>When the cache is enabled, each device record includes three read-only fields:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>powerState</code></td>
+<td style="text-align: left;">Last known AMT power state, for example <code>2</code> (on) or <code>8</code> (off). These are the same values that <code>GET /api/v1/amt/power/state/{guid}</code> returns as <code>powerstate</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>osPowerSavingState</code></td>
+<td style="text-align: left;">Last known OS power saving state. <code>0</code> means the state could not be read.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>powerStateUpdatedAt</code></td>
+<td style="text-align: left;">Time the cached read started.</td>
+</tr>
+</tbody>
+</table>
+<p>The cache is <strong>disabled by default</strong>.</p>
+<div class="admonition important">
+<p class="admonition-title">Database migration required before enabling the cache</p>
+<p>Existing PostgreSQL deployments must apply the <a href="../../../Deployment/upgradeVersion/#upgrade-to-241-nov-26-from-228-sep-25-or-later">database migration</a> before setting <code>power_state_cache_enabled</code> to <code>true</code>. The migration is not needed while the cache stays disabled.</p>
+</div>
+<h4 id="enable-or-disable-the-cache">Enable or disable the cache<a class="headerlink" href="#enable-or-disable-the-cache" title="Permanent link">&para;</a></h4>
+<p>Set <code>MPS_POWER_STATE_CACHE_ENABLED</code> in the <code>.env</code> file, or <code>power_state_cache_enabled</code> in <code>.mpsrc</code>, then restart <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>. <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> reads the setting only at startup.</p>
+<div class="highlight"><span class="filename">.env</span><pre><span></span><code><span class="nv">MPS_POWER_STATE_CACHE_ENABLED</span><span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>To disable all cache refresh operations and cache writes, set the value to <code>false</code> and restart <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>.</p>
+<p>Use the same value for <code>power_state_cache_enabled</code> on every <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> instance.</p>
+<h4 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>.env</code> Variable Name</th>
+<th style="text-align: left;"><code>.mpsrc</code> Variable Name</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MPS_POWER_STATE_CACHE_ENABLED</td>
+<td style="text-align: left;">power_state_cache_enabled</td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Turns the device power-state cache on or off. Set to <code>true</code> to enable the cache. The settings below apply only when it is enabled.</td>
+</tr>
+<tr>
+<td style="text-align: left;">MPS_POWER_STATE_REFRESH_INTERVAL</td>
+<td style="text-align: left;">power_state_refresh_interval</td>
+<td style="text-align: left;"><code>300</code></td>
+<td style="text-align: left;">Minimum time in seconds between background readings of a device while it stays connected. Valid values are <code>30</code> to <code>86400</code>, or <code>0</code> to turn off background refresh only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">MPS_POWER_STATE_REFRESH_JITTER</td>
+<td style="text-align: left;">power_state_refresh_jitter</td>
+<td style="text-align: left;"><code>60</code></td>
+<td style="text-align: left;">Maximum random delay in seconds before the first reading after a device connects. It spreads the load when many devices reconnect at once. Use <code>0</code> or a positive whole number.</td>
+</tr>
+<tr>
+<td style="text-align: left;">MPS_POWER_STATE_MAX_CONCURRENT</td>
+<td style="text-align: left;">power_state_max_concurrent</td>
+<td style="text-align: left;"><code>20</code></td>
+<td style="text-align: left;">Maximum number of background readings in progress at the same time for each <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> instance. Valid values are <code>1</code> to <code>500</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>An invalid value is replaced by the default and a warning is written to the <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> log.</p>
+<h4 id="behavior">Behavior<a class="headerlink" href="#behavior" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cache state</th>
+<th style="text-align: left;">What <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> does</th>
+<th style="text-align: left;">What the Devices API returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Enabled</strong></td>
+<td style="text-align: left;">Reads the power state of each connected device in the background, no more often than the refresh interval. Each time a device connects, it is read once after the jitter delay, however recent its last reading is. Also updates the cached value after a successful live power-state request and after a successful power action.</td>
+<td style="text-align: left;">The last cached values and the time the read started. The three fields are <code>null</code> for a device until a successful reading has been cached for it. On MongoDB, a device record created by an <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> version earlier than v2.38.0 does not contain the fields until then.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Disabled</strong> (default)</td>
+<td style="text-align: left;">Does not read device power state in the background and does not write to the cache. Live power-state requests and power actions work as usual.</td>
+<td style="text-align: left;"><code>null</code> for all three fields, including for devices that have values stored from an earlier time when the cache was enabled.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Re-enabled</strong></td>
+<td style="text-align: left;">Resumes background readings as each device reconnects.</td>
+<td style="text-align: left;">The previously stored values with their original <code>powerStateUpdatedAt</code>, until each device is read again.</td>
+</tr>
+</tbody>
+</table>
+<p>Disabling the cache does not delete stored values. They are hidden while the cache is disabled and are returned again when it is re-enabled.</p>
+<p>Setting <code>power_state_refresh_interval</code> to <code>0</code> turns off only the background readings. The cached value is still updated after live power-state requests and power actions.</p>
+<h4 id="data-freshness">Data freshness<a class="headerlink" href="#data-freshness" title="Permanent link">&para;</a></h4>
+<p>The cached values are the last successful reading, not a live query. Use <code>powerStateUpdatedAt</code> to decide whether a value is recent enough for your purpose, and use <code>GET /api/v1/amt/power/state/{guid}</code> when you need the current state of a single device.</p>
+<ul>
+<li><strong>Changes are picked up at the next reading.</strong> A power state that changes and changes back within one refresh interval may not be recorded.</li>
+<li><strong>Background readings depend on <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> keepalives.</strong> Frequent traffic on a device's <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> tunnel, such as repeated API requests, can delay its keepalives and therefore delay background readings. The configured interval is a minimum and does not guarantee freshness.</li>
+<li><strong>After a power action</strong>, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> reads the device immediately. A device that is still shutting down or starting can be recorded in its earlier state until the next background reading.</li>
+<li><strong>Right after a live request or power action</strong>, the cache is updated after the API response is returned. A device-list request sent immediately afterwards can still return the previous value.</li>
+<li><strong>Disconnected devices</strong> keep their last cached value and timestamp. They are read again after they reconnect.</li>
+<li><strong>When a reading fails</strong>, the device keeps its previous value and timestamp. <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> retries less often after repeated failures, and waits at most 24 hours between attempts.</li>
+<li><strong>When a reading times out</strong>, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> stops background readings for that device until it reconnects. Successful live power-state requests can still update the cache.</li>
+<li><strong>After the cache is re-enabled</strong>, a value can be older than the period in which the cache was disabled. The timestamp is the only indication.</li>
+</ul>
 
 
 
