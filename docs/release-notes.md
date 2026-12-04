@@ -4,11 +4,19 @@
 
     Hello, DMT community!
 
-    November Release (v2.41) adds opt-in support for Intel® AMT 22 devices and delivers the first stable release of RPC-Go v3. It also brings structured failure reporting in RPS, much faster provisioning, discovered-device adoption in Console and Sample Web UI, a Google Cloud Secret Manager provider for RPS, and OS keyring storage for Console administrator credentials.
+    November Release (v2.41) adds opt-in support for Intel® AMT 22 devices and delivers the first stable release of RPC-Go v3. It also brings structured failure reporting in RPS, much faster provisioning, discovered-device adoption in Console and Sample Web UI, a Google Cloud Secret Manager provider for RPS, and OS keyring storage for Console administrator credentials. MPS also adds bulk power state retrieval, through an opt-in device power state cache, so you can read the power state of many devices without a separate call for each device.
 
     RPC-Go v3 is a breaking change, so read its section below before upgrading. If you plan to onboard AMT 22 devices, read the AMT 22 section for the configuration it requires.
 
-    Looking ahead, we are working on supported deployment architectures where customers can run Console and RPS together (a key v3 capability) and a bulk power state pull in MPS.
+    Looking ahead, we are working on supported deployment architectures where customers can run Console and RPS together (a key v3 capability).
+
+    **Thank you, DMT community!** This month, contributors from outside the core team helped make the toolkit more reliable.
+
+    - [@Srv-02](https://github.com/Srv-02) delivered five merged fixes and features to go-wsman-messages and filed seven well-documented issues, covering boolean settings in Put, user ACL updates, error handling after AMT commands, and malformed or truncated log records.
+    - [@michaelmadell](https://github.com/michaelmadell) fixed KVM mouse positioning in UI Toolkit, so the remote cursor lands in the right place in fullscreen, with scaled or letterboxed video, and when the page is scrolled.
+    - [@ZivHartal](https://github.com/ZivHartal) tested a fix on real hardware and reported a follow-up CIRA issue, with logs attached.
+
+    Your time, careful testing and quality reports are what make this project better. Thank you!
 
     As always, thanks to everyone providing feedback, testing new functionality, and contributing to the toolkit. Follow our [Sprint Board](https://github.com/orgs/device-management-toolkit/projects/10/views/2) for updates on work in progress.
 
@@ -82,6 +90,23 @@ Console adds a configurable secret backend for standalone authentication. Set `A
 
     The first start in keyring mode prompts for credentials, so it does not work in a headless or unattended first run. Use `AUTH_SECRET_BACKEND=config` for unattended deployments.
 
+### MPS: Bulk Power State Retrieval (Opt-In Device Power State Cache)
+
+MPS v2.38.0 adds bulk power state retrieval. Until now, getting the power state of many devices took a separate API call for each device. With the new device power state cache, MPS stores each device's power state in the database, keeps it up to date from CIRA keepalives and after power actions, and returns `powerState`, `osPowerSavingState` and `powerStateUpdatedAt` for every device in the device list response. A cached value is refreshed on a keepalive once it is older than 300 seconds by default (`power_state_refresh_interval`).
+
+The cache is **off by default**. When it is off, MPS does not read the new columns and returns these three fields as `null`.
+
+To turn it on, set `power_state_cache_enabled` (`MPS_POWER_STATE_CACHE_ENABLED=true`, or `mps.powerStateCacheEnabled: true` in Helm). MPS reads the flag at startup, so restart MPS after changing it.
+
+The cloud deployment bundle includes the supporting changes:
+
+- Three new nullable `devices` columns (`powerstate`, `ospowersavingstate` and `powerstateupdatedat`) in `initMPS.sql` and the embedded Azure init SQL, so a fresh install is ready for the cache.
+- `MPS_POWER_STATE_CACHE_ENABLED=false` in `.env.template`, and the `mps.powerStateCacheEnabled` Helm value (default `false`).
+
+!!! note "Existing databases need a migration"
+
+    The deployment changes only apply to new installs. Existing databases need the three columns added with an `ALTER TABLE` migration before you turn the cache on. See the [upgrade guide](Deployment/upgradeVersion.md). The Azure template has no parameter for the flag, so the cache stays off there.
+
 ## 🧩 Enhancements & Improvements
 
 ### RPC-Go v2: Device Identity Reporting
@@ -116,6 +141,7 @@ Streaming requires RPS v2.48.1 or later together with RPC-Go v2.55.1 or later (o
 ## 🔧 Fixes & Maintenance
 
 - RPS recovers digest challenges across provisioning steps, and enables the redirection listener for KVM-only profiles
+- MPS restores the 2048-bit default for the CIRA leaf key size, which v2.37.0 had changed
 - RPC-Go isolates TLS stream sessions and forwards ordered closure events, retains buffered TLS forwarding for older RPS versions, closes replacement tunnels and blocks failed session records, and recovers TLS writes while preserving closed session boundaries
 - RPC-Go v3:
     - Reports AMT certificate errors instead of falling back to HECI, keeps `amtinfo` output free of log lines, unifies `amtinfo` warning styling, and reports an unset UPID OEM ID as Not Set
@@ -226,6 +252,18 @@ Features
 * **secrets:** add Google Cloud Secret Manager provider ([#2947](https://github.com/device-management-toolkit/rps/issues/2947)) ([5f18f66](https://github.com/device-management-toolkit/rps/commit/5f18f66714f0cdbcd4c8c4cbb231ccb1c3f79fa0)), closes [#2945](https://github.com/device-management-toolkit/rps/issues/2945)
 
 ### MPS
+
+#### [2.38.0](https://github.com/device-management-toolkit/mps/compare/v2.37.2...v2.38.0) (2026-12-04)
+
+Features
+
+* **config:** gate the power state cache on power_state_cache_enabled ([#2785](https://github.com/device-management-toolkit/mps/issues/2785)) ([ee91183](https://github.com/device-management-toolkit/mps/commit/ee911833d453a76f3b2ba895f3ec39c86b41d885)), closes [#2614](https://github.com/device-management-toolkit/mps/issues/2614)
+
+#### [2.37.2](https://github.com/device-management-toolkit/mps/compare/v2.37.1...v2.37.2) (2026-12-01)
+
+Bug Fixes
+
+* **cira:** restore the 2048-bit default MPS leaf key size ([#2782](https://github.com/device-management-toolkit/mps/issues/2782)) ([bde0512](https://github.com/device-management-toolkit/mps/commit/bde0512a5c11fc9653a9084636a6cdaab6768570))
 
 #### [2.37.1](https://github.com/device-management-toolkit/mps/compare/v2.37.0...v2.37.1) (2026-11-30)
 

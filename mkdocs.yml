@@ -281,10 +281,10 @@ extra:
   repoVersion:
     release_name: "November 2026"
     consoleAPI: 1.52.1
-    mpsAPI: 2.37.1
+    mpsAPI: 2.38.0
     rpsAPI: 2.52.1
     oamtct: 2.41.0
-    mps: 2.37.1
+    mps: 2.38.0
     rps: 2.52.1
     mps-router: 2.5.17
     rpc_go: 2.56.1
