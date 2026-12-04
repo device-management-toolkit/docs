@@ -67,8 +67,8 @@ When the cache is enabled, each device record includes three read-only fields:
 
 The cache is **disabled by default**.
 
-!!! important "Database migration required"
-    Existing PostgreSQL deployments must apply the [database migration](../../Deployment/upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) before starting an MPS version that includes this feature. The migration is required even if you leave the cache disabled.
+!!! important "Database migration required before enabling the cache"
+    Existing PostgreSQL deployments must apply the [database migration](../../Deployment/upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) before setting `power_state_cache_enabled` to `true`. The migration is not needed while the cache stays disabled.
 
 #### Enable or disable the cache
 
@@ -87,7 +87,7 @@ Use the same value for `power_state_cache_enabled` on every MPS instance.
 | `.env` Variable Name | `.mpsrc` Variable Name | Default | Description |
 | :--- | :--- | :--- | :--- |
 | MPS_POWER_STATE_CACHE_ENABLED | power_state_cache_enabled | `false` | Turns the device power-state cache on or off. Set to `true` to enable the cache. The settings below apply only when it is enabled. |
-| MPS_POWER_STATE_REFRESH_INTERVAL | power_state_refresh_interval | `300` | Minimum time in seconds between background readings of a device. Valid values are `30` to `86400`, or `0` to turn off background refresh only. |
+| MPS_POWER_STATE_REFRESH_INTERVAL | power_state_refresh_interval | `300` | Minimum time in seconds between background readings of a device while it stays connected. Valid values are `30` to `86400`, or `0` to turn off background refresh only. |
 | MPS_POWER_STATE_REFRESH_JITTER | power_state_refresh_jitter | `60` | Maximum random delay in seconds before the first reading after a device connects. It spreads the load when many devices reconnect at once. Use `0` or a positive whole number. |
 | MPS_POWER_STATE_MAX_CONCURRENT | power_state_max_concurrent | `20` | Maximum number of background readings in progress at the same time for each MPS instance. Valid values are `1` to `500`. |
 
@@ -97,7 +97,7 @@ An invalid value is replaced by the default and a warning is written to the MPS 
 
 | Cache state | What MPS does | What the Devices API returns |
 | :--- | :--- | :--- |
-| **Enabled** | Reads the power state of each connected device in the background, no more often than the refresh interval. Also updates the cached value after a successful live power-state request and after a successful power action. | The last cached values and the time the read started. The three fields are `null` for a device until a successful reading has been cached for it. |
+| **Enabled** | Reads the power state of each connected device in the background, no more often than the refresh interval. Each time a device connects, it is read once after the jitter delay, however recent its last reading is. Also updates the cached value after a successful live power-state request and after a successful power action. | The last cached values and the time the read started. The three fields are `null` for a device until a successful reading has been cached for it. On MongoDB, a device record created by an MPS version earlier than v2.38.0 does not contain the fields until then. |
 | **Disabled** (default) | Does not read device power state in the background and does not write to the cache. Live power-state requests and power actions work as usual. | `null` for all three fields, including for devices that have values stored from an earlier time when the cache was enabled. |
 | **Re-enabled** | Resumes background readings as each device reconnects. | The previously stored values with their original `powerStateUpdatedAt`, until each device is read again. |
 

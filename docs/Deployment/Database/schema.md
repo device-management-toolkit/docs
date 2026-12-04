@@ -32,7 +32,7 @@ The last three columns hold the [device power-state cache](../../Reference/MPS/c
 | `ospowersavingstate` | `integer` | Yes | `osPowerSavingState` |
 | `powerstateupdatedat` | `timestamp with time zone` | Yes | `powerStateUpdatedAt` |
 
-Existing PostgreSQL databases need a [migration](../upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) to add these columns.
+Existing PostgreSQL databases need a [migration](../upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) to add these columns before the cache is enabled.
 
 ### RPS
   ```mermaid

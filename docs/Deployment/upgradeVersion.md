@@ -21,16 +21,16 @@ Provisioned devices keep their trust in the MPS root and are not re-provisioned.
 
 ### Upgrade to 2.41 (Nov 26) from 2.28 (Sep 25) or later
 
-The 2.41 release of DMT Cloud Deployment includes MPS v2.38.0, which adds the [device power-state cache](../Reference/MPS/configuration.md#device-power-state-cache). MPS v2.38.0 and later require three new columns on the `devices` table in the `mpsdb` database.
+The 2.41 release of DMT Cloud Deployment includes MPS v2.38.0, which adds the [device power-state cache](../Reference/MPS/configuration.md#device-power-state-cache). The cache is disabled by default. Before you enable it, the `devices` table in the `mpsdb` database needs three new columns.
 
-!!! important "The migration is mandatory, even if the cache stays disabled"
-    The cache is disabled by default, but MPS reads the new columns in every device query. If they are missing, device queries fail and devices cannot connect. Apply the migration **before** starting the upgraded MPS.
+!!! important "Run the migration before enabling the cache"
+    While the cache is disabled, MPS does not read the new columns and an existing database keeps working without them. If you enable the cache while the columns are missing, device queries fail and devices cannot connect. Apply the migration **before** setting `MPS_POWER_STATE_CACHE_ENABLED` to `true`.
 
 | Deployment | Action required |
 | :--- | :--- |
-| **Existing PostgreSQL database** | Run the migration below before upgrading MPS. |
+| **Existing PostgreSQL database** | Run the migration below before enabling the cache. No action is needed while the cache stays disabled. |
 | **Fresh installation** | None. The `initMPS.sql` script included with this release creates the columns. |
-| **MongoDB** | None. The fields are added to a device record when the cache first writes to it. |
+| **MongoDB** | None. New device records are created with the three fields set to null. A record created by an earlier MPS version gets the fields when the cache first writes to it. |
 
 1. Connect to the MPS database with a user that has permission to alter the `devices` table.
 
