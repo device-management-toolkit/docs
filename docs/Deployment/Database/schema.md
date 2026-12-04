@@ -18,9 +18,22 @@ The diagrams below illustrates the database schema and relationships for MPS and
           datetime lastconnected
           datetime lastseen
           datetime lastdisconnected
+          int powerstate
+          int ospowersavingstate
+          datetime powerstateupdatedat
       }
   ```
   
+The last three columns hold the [device power-state cache](../../Reference/MPS/configuration.md#device-power-state-cache). All three allow null and remain null until the first successful cache update.
+
+| Column | PostgreSQL type | Nullable | Devices API field |
+| :--- | :--- | :--- | :--- |
+| `powerstate` | `integer` | Yes | `powerState` |
+| `ospowersavingstate` | `integer` | Yes | `osPowerSavingState` |
+| `powerstateupdatedat` | `timestamp with time zone` | Yes | `powerStateUpdatedAt` |
+
+Existing PostgreSQL databases need a [migration](../upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) to add these columns before the cache is enabled.
+
 ### RPS
   ```mermaid
   erDiagram

@@ -19,6 +19,44 @@ This release adds support for Intel® AMT 22 devices and deprecates Intel® AMT 
 
 Provisioned devices keep their trust in the MPS root and are not re-provisioned.
 
+### Upgrade to 2.41 (Nov 26) from 2.28 (Sep 25) or later
+
+The 2.41 release of DMT Cloud Deployment includes MPS v2.38.0, which adds the [device power-state cache](../Reference/MPS/configuration.md#device-power-state-cache). The cache is disabled by default. Before you enable it, the `devices` table in the `mpsdb` database needs three new columns.
+
+!!! important "Run the migration before enabling the cache"
+    While the cache is disabled, MPS does not read the new columns and an existing database keeps working without them. If you enable the cache while the columns are missing, device queries fail and devices cannot connect. Apply the migration **before** setting `MPS_POWER_STATE_CACHE_ENABLED` to `true`.
+
+| Deployment | Action required |
+| :--- | :--- |
+| **Existing PostgreSQL database** | Run the migration below before enabling the cache. No action is needed while the cache stays disabled. |
+| **Fresh installation** | None. The `initMPS.sql` script included with this release creates the columns. |
+| **MongoDB** | None. New device records are created with the three fields set to null. A record created by an earlier MPS version gets the fields when the cache first writes to it. |
+
+1. Connect to the MPS database with a user that has permission to alter the `devices` table.
+
+    ```sh
+    psql -h [HOSTNAME] -p 5432 -d mpsdb -U [DATABASE USER]
+    ```
+
+2. Add the columns. The statement is safe to run more than once.
+
+    ```sql title="mpsdb - Add device power-state cache columns"
+    ALTER TABLE devices
+    ADD COLUMN IF NOT EXISTS powerstate integer,
+    ADD COLUMN IF NOT EXISTS ospowersavingstate integer,
+    ADD COLUMN IF NOT EXISTS powerstateupdatedat timestamp with time zone;
+    ```
+
+3. Verify that all three columns are present.
+
+    ```text
+    \d devices
+    ```
+
+4. Continue with the [minor version upgrade](#upgrade-a-minor-version-ie-2x-to-2y) steps below.
+
+Existing device data is preserved, and the new columns remain null until the first successful cache update. See [MPS configuration](../Reference/MPS/configuration.md#device-power-state-cache) to enable the cache.
+
 ### Upgrade to 2.28 (Sep 25) from 2.18 (Dec 23) or later
 
 The 2.28 release of DMT Cloud Deployment requires updates to the `rpsdb` database. If upgrading from **2.18 (Dec 23)** or any later version, run the following SQL scripts to add or modify tables before continuing with the upgrade

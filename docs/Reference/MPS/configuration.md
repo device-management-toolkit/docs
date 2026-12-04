@@ -52,3 +52,68 @@ These settings control the certificate MPS presents on the CIRA port. Set them i
 | MPS_MPS_TLS_CONFIG__MPS_CERT_KEY_SIZE       | mps_cert_key_size            | `4096`  | RSA key size of the leaf certificate: `2048`, `3072` or `4096`. The root certificate is always 3072-bit. Intel® AMT 22 refuses 2048. Intel® AMT 12 refuses 3072. |
 | MPS_MPS_TLS_CONFIG__MPS_CERT_REISSUE_ENABLED | mps_cert_reissue_enabled    | `false` | When `true`, MPS replaces the stored leaf at startup if its size differs from `mps_cert_key_size`, under the existing root. When `false`, MPS never replaces a stored leaf. |
 | MPS_MPS_TLS_CONFIG__LEGACY_COMPATIBLE_CIPHERS | legacy_compatible_ciphers  | `true`  | When `true`, adds the `AES128-GCM-SHA256` cipher at the end of the cipher list so Intel® AMT 12 can connect. |
+
+### Device power-state cache
+
+MPS can keep the last known power state of each connected device and return it with the device records from the Devices API. This lets you read the power state of a whole fleet with one `GET /api/v1/devices` request instead of querying every device individually.
+
+When the cache is enabled, each device record includes three read-only fields:
+
+| Field | Description |
+| :--- | :--- |
+| `powerState` | Last known AMT power state, for example `2` (on) or `8` (off). These are the same values that `GET /api/v1/amt/power/state/{guid}` returns as `powerstate`. |
+| `osPowerSavingState` | Last known OS power saving state. `0` means the state could not be read. |
+| `powerStateUpdatedAt` | Time the cached read started. |
+
+The cache is **disabled by default**.
+
+!!! important "Database migration required before enabling the cache"
+    Existing PostgreSQL deployments must apply the [database migration](../../Deployment/upgradeVersion.md#upgrade-to-241-nov-26-from-228-sep-25-or-later) before setting `power_state_cache_enabled` to `true`. The migration is not needed while the cache stays disabled.
+
+#### Enable or disable the cache
+
+Set `MPS_POWER_STATE_CACHE_ENABLED` in the `.env` file, or `power_state_cache_enabled` in `.mpsrc`, then restart MPS. MPS reads the setting only at startup.
+
+```sh title=".env"
+MPS_POWER_STATE_CACHE_ENABLED=true
+```
+
+To disable all cache refresh operations and cache writes, set the value to `false` and restart MPS.
+
+Use the same value for `power_state_cache_enabled` on every MPS instance.
+
+#### Settings
+
+| `.env` Variable Name | `.mpsrc` Variable Name | Default | Description |
+| :--- | :--- | :--- | :--- |
+| MPS_POWER_STATE_CACHE_ENABLED | power_state_cache_enabled | `false` | Turns the device power-state cache on or off. Set to `true` to enable the cache. The settings below apply only when it is enabled. |
+| MPS_POWER_STATE_REFRESH_INTERVAL | power_state_refresh_interval | `300` | Minimum time in seconds between background readings of a device while it stays connected. Valid values are `30` to `86400`, or `0` to turn off background refresh only. |
+| MPS_POWER_STATE_REFRESH_JITTER | power_state_refresh_jitter | `60` | Maximum random delay in seconds before the first reading after a device connects. It spreads the load when many devices reconnect at once. Use `0` or a positive whole number. |
+| MPS_POWER_STATE_MAX_CONCURRENT | power_state_max_concurrent | `20` | Maximum number of background readings in progress at the same time for each MPS instance. Valid values are `1` to `500`. |
+
+An invalid value is replaced by the default and a warning is written to the MPS log.
+
+#### Behavior
+
+| Cache state | What MPS does | What the Devices API returns |
+| :--- | :--- | :--- |
+| **Enabled** | Reads the power state of each connected device in the background, no more often than the refresh interval. Each time a device connects, it is read once after the jitter delay, however recent its last reading is. Also updates the cached value after a successful live power-state request and after a successful power action. | The last cached values and the time the read started. The three fields are `null` for a device until a successful reading has been cached for it. On MongoDB, a device record created by an MPS version earlier than v2.38.0 does not contain the fields until then. |
+| **Disabled** (default) | Does not read device power state in the background and does not write to the cache. Live power-state requests and power actions work as usual. | `null` for all three fields, including for devices that have values stored from an earlier time when the cache was enabled. |
+| **Re-enabled** | Resumes background readings as each device reconnects. | The previously stored values with their original `powerStateUpdatedAt`, until each device is read again. |
+
+Disabling the cache does not delete stored values. They are hidden while the cache is disabled and are returned again when it is re-enabled.
+
+Setting `power_state_refresh_interval` to `0` turns off only the background readings. The cached value is still updated after live power-state requests and power actions.
+
+#### Data freshness
+
+The cached values are the last successful reading, not a live query. Use `powerStateUpdatedAt` to decide whether a value is recent enough for your purpose, and use `GET /api/v1/amt/power/state/{guid}` when you need the current state of a single device.
+
+- **Changes are picked up at the next reading.** A power state that changes and changes back within one refresh interval may not be recorded.
+- **Background readings depend on CIRA keepalives.** Frequent traffic on a device's CIRA tunnel, such as repeated API requests, can delay its keepalives and therefore delay background readings. The configured interval is a minimum and does not guarantee freshness.
+- **After a power action**, MPS reads the device immediately. A device that is still shutting down or starting can be recorded in its earlier state until the next background reading.
+- **Right after a live request or power action**, the cache is updated after the API response is returned. A device-list request sent immediately afterwards can still return the previous value.
+- **Disconnected devices** keep their last cached value and timestamp. They are read again after they reconnect.
+- **When a reading fails**, the device keeps its previous value and timestamp. MPS retries less often after repeated failures, and waits at most 24 hours between attempts.
+- **When a reading times out**, MPS stops background readings for that device until it reconnects. Successful live power-state requests can still update the cache.
+- **After the cache is re-enabled**, a value can be older than the period in which the cache was disabled. The timestamp is the only indication.
