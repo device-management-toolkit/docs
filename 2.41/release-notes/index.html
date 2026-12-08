@@ -1,0 +1,4381 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://device-management-toolkit.github.io/docs/release-notes/">
+      
+      
+      
+      
+        <link rel="prev" href="../announcements/">
+      
+      
+        <link rel="next" href="../videos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Release Notes - Device Management Toolkit</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/branding.css">
+    
+      <link rel="stylesheet" href="../assets/stylesheets/index.css">
+    
+      <link rel="stylesheet" href="../assets/stylesheets/videos.css">
+    
+      <link rel="stylesheet" href="../assets/stylesheets/swagger.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-00QEDJW2TS"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-00QEDJW2TS",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-00QEDJW2TS",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Device Management Toolkit" class="md-header__button md-logo" aria-label="Device Management Toolkit" data-md-component="logo">
+      
+  <img src="../assets/images/logos/logo-white-75px.png" alt="Device Management Toolkit">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Device Management Toolkit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Release Notes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/device-management-toolkit/deployment" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    device-management-toolkit/deployment
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./.." class="md-tabs__link">
+          
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../GetStarted/overview/" class="md-tabs__link">
+          
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Concepts/oobManagement/" class="md-tabs__link">
+          
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Deployment/overview/" class="md-tabs__link">
+          
+  
+  Deployment
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Tutorials/overview/" class="md-tabs__link">
+          
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Reference/architectureOverview/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../APIs/indexConsole/" class="md-tabs__link">
+          
+  
+  APIs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Device Management Toolkit" class="md-nav__button md-logo" aria-label="Device Management Toolkit" data-md-component="logo">
+      
+  <img src="../assets/images/logos/logo-white-75px.png" alt="Device Management Toolkit">
+
+    </a>
+    Device Management Toolkit
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/device-management-toolkit/deployment" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    device-management-toolkit/deployment
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Home
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../announcements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Announcements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Notes
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Notes
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#whats-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚀 What's New?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 What&#x27;s New?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rps-mps-and-rpc-go-intel-amt-22-support-opt-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS, MPS and RPC-Go: Intel® AMT 22 Support (Opt-In)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-amt-crypto-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC Go: AMT Crypto Capabilities
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v300-first-stable-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC-Go v3.0.0: First Stable Release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v3-tls-tunnel-by-default-health-checker-and-tep-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC-Go v3: TLS Tunnel by Default, Health Checker and TEP Status
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rps-structured-failure-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS: Structured Failure Reporting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-and-sample-web-ui-discovered-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console and Sample Web UI: Discovered Devices
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rps-google-cloud-secret-manager-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS: Google Cloud Secret Manager Provider
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-configurable-secret-backend-for-standalone-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console: Configurable Secret Backend for Standalone Authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mps-bulk-power-state-retrieval-opt-in-device-power-state-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MPS: Bulk Power State Retrieval (Opt-In Device Power State Cache)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enhancements-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧩 Enhancements &amp; Improvements
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Enhancements &amp; Improvements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v2-device-identity-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC-Go v2: Device Identity Reporting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit-angular-ui-toolkit-react-and-sample-web-ui-sol-terminal-type-and-character-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit Angular, UI Toolkit React and Sample Web UI: SOL Terminal Type and Character Encoding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-web-ui-hide-rpe-when-not-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample Web UI: Hide RPE When Not Supported
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-wireless-profile-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console: Wireless Profile Limit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#go-wsman-messages-and-wsman-messages-new-messages-and-return-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Go WSMAN Messages and WSMAN Messages: New Messages and Return Values
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rps-and-rpc-go-amt-provisioning-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS and RPC-Go: AMT Provisioning Improvements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixes-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔧 Fixes &amp; Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <span aria-hidden="true" class="twemoji icon-log"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg></span> Changelog
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changelog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2521-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.52.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2520-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.52.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2510-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2500-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.50.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2490-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.49.0 (2026-11-28)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2483-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.3 (2026-11-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2482-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.2 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2481-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.1 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2480-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2470-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.47.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2460-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.46.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2450-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.45.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2440-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.44.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2431-2026-11-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.43.1 (2026-11-03)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2430-2026-10-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.43.0 (2026-10-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2420-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.42.0 (2026-10-27)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MPS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2380-2026-12-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.38.0 (2026-12-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2372-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.37.2 (2026-12-01)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2371-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.37.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2370-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.37.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC Go
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RPC Go">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2561-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.56.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2560-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.56.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2551-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.55.1 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2550-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.55.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2540-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.54.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2530-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.53.0 (2026-11-13)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC Go v3
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RPC Go v3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#300-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta89-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.89 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta88-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.88 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta87-2026-11-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.87 (2026-11-25)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta86-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.86 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta85-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.85 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta84-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.84 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta83-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.83 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta82-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.82 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta81-2026-11-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.81 (2026-11-09)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta80-2026-11-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.80 (2026-11-05)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta79-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.79 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta78-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.78 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta77-2026-11-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.77 (2026-11-02)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta76-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.76 (2026-10-27)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta75-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.75 (2026-10-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta74-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.74 (2026-10-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample Web UI
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample Web UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#472-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.7.2 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#471-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.7.1 (2026-11-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#470-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.7.0 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#460-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.6.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#451-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.5.1 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#450-2026-11-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.5.0 (2026-11-19)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#440-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.4.0 (2026-11-06)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#431-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3.1 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#430-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3.0 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UI Toolkit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3324-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3.24 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3323-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3.23 (2026-11-13)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit-angular" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit Angular
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UI Toolkit Angular">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1211-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.1.1 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1210-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.1.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit React
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UI Toolkit React">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#511-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.1.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.1.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Console">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1521-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.52.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1520-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.52.0 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1510-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.51.0 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1500-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.50.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1490-2026-11-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.49.0 (2026-11-19)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1480-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.48.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1470-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.47.0 (2026-10-27)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#go-wsman-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Go WSMAN Messages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Go WSMAN Messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2513-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.3 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2512-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.2 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2511-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.1 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2510-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.0 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2506-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.50.6 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsman-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WSMAN Messages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WSMAN Messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#641-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.4.1 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#640-2026-11-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.4.0 (2026-11-19)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mps-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MPS Router
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MPS Router">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2517-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.5.17 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Video Walkthroughs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  License
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_6" id="__nav_1_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get Help
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get Help
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reference/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../GetStarted/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get Started
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../Concepts/oobManagement/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../Deployment/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deployment
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../Tutorials/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../Reference/architectureOverview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../APIs/indexConsole/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  APIs
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#whats-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚀 What's New?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 What&#x27;s New?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rps-mps-and-rpc-go-intel-amt-22-support-opt-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS, MPS and RPC-Go: Intel® AMT 22 Support (Opt-In)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-amt-crypto-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC Go: AMT Crypto Capabilities
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v300-first-stable-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC-Go v3.0.0: First Stable Release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v3-tls-tunnel-by-default-health-checker-and-tep-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC-Go v3: TLS Tunnel by Default, Health Checker and TEP Status
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rps-structured-failure-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS: Structured Failure Reporting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-and-sample-web-ui-discovered-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console and Sample Web UI: Discovered Devices
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rps-google-cloud-secret-manager-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS: Google Cloud Secret Manager Provider
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-configurable-secret-backend-for-standalone-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console: Configurable Secret Backend for Standalone Authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mps-bulk-power-state-retrieval-opt-in-device-power-state-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MPS: Bulk Power State Retrieval (Opt-In Device Power State Cache)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enhancements-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧩 Enhancements &amp; Improvements
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧩 Enhancements &amp; Improvements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v2-device-identity-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC-Go v2: Device Identity Reporting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit-angular-ui-toolkit-react-and-sample-web-ui-sol-terminal-type-and-character-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit Angular, UI Toolkit React and Sample Web UI: SOL Terminal Type and Character Encoding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-web-ui-hide-rpe-when-not-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample Web UI: Hide RPE When Not Supported
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-wireless-profile-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console: Wireless Profile Limit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#go-wsman-messages-and-wsman-messages-new-messages-and-return-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Go WSMAN Messages and WSMAN Messages: New Messages and Return Values
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rps-and-rpc-go-amt-provisioning-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS and RPC-Go: AMT Provisioning Improvements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixes-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔧 Fixes &amp; Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <span aria-hidden="true" class="twemoji icon-log"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg></span> Changelog
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changelog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2521-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.52.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2520-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.52.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2510-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2500-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.50.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2490-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.49.0 (2026-11-28)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2483-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.3 (2026-11-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2482-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.2 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2481-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.1 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2480-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.48.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2470-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.47.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2460-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.46.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2450-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.45.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2440-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.44.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2431-2026-11-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.43.1 (2026-11-03)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2430-2026-10-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.43.0 (2026-10-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2420-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.42.0 (2026-10-27)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MPS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2380-2026-12-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.38.0 (2026-12-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2372-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.37.2 (2026-12-01)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2371-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.37.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2370-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.37.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC Go
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RPC Go">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2561-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.56.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2560-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.56.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2551-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.55.1 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2550-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.55.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2540-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.54.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2530-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.53.0 (2026-11-13)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rpc-go-v3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RPC Go v3
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RPC Go v3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#300-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta89-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.89 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta88-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.88 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta87-2026-11-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.87 (2026-11-25)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta86-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.86 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta85-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.85 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta84-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.84 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta83-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.83 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta82-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.82 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta81-2026-11-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.81 (2026-11-09)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta80-2026-11-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.80 (2026-11-05)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta79-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.79 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta78-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.78 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta77-2026-11-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.77 (2026-11-02)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta76-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.76 (2026-10-27)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta75-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.75 (2026-10-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#300-beta74-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.0.0-beta.74 (2026-10-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sample-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample Web UI
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample Web UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#472-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.7.2 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#471-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.7.1 (2026-11-26)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#470-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.7.0 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#460-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.6.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#451-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.5.1 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#450-2026-11-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.5.0 (2026-11-19)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#440-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.4.0 (2026-11-06)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#431-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3.1 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#430-2026-11-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3.0 (2026-11-04)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UI Toolkit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3324-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3.24 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3323-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3.23 (2026-11-13)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit-angular" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit Angular
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UI Toolkit Angular">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1211-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.1.1 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1210-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.1.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-toolkit-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI Toolkit React
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UI Toolkit React">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#511-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.1.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#510-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.1.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Console
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Console">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1521-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.52.1 (2026-11-30)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1520-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.52.0 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1510-2026-11-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.51.0 (2026-11-23)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1500-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.50.0 (2026-11-20)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1490-2026-11-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.49.0 (2026-11-19)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1480-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.48.0 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1470-2026-10-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.47.0 (2026-10-27)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#go-wsman-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Go WSMAN Messages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Go WSMAN Messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2513-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.3 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2512-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.2 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2511-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.1 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2510-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.51.0 (2026-11-17)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2506-2026-11-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.50.6 (2026-11-16)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsman-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WSMAN Messages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WSMAN Messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#641-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.4.1 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#640-2026-11-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.4.0 (2026-11-19)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mps-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MPS Router
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MPS Router">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2517-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.5.17 (2026-11-29)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note From the Team</p>
+<p>Hello, DMT community!</p>
+<p>November Release (v2.41) adds opt-in support for <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 devices and delivers the first stable release of <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3. It also brings structured failure reporting in <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>, much faster provisioning, discovered-device adoption in Console and <abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr>, a Google Cloud Secret Manager provider for <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>, and OS keyring storage for Console administrator credentials. <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> also adds bulk power state retrieval, through an opt-in device power state cache, so you can read the power state of many devices without a separate call for each device.</p>
+<p>This release also includes a breaking change for <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go users moving to v3 detailed below.</p>
+<p>Looking ahead, we are working on supported deployment architectures where customers can run Console and <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> together (a key v3 capability)</p>
+<p><strong>Thank you, DMT community!</strong> This month, contributors from outside the core team helped make the toolkit more reliable.</p>
+<ul>
+<li><a href="https://github.com/Srv-02">@Srv-02</a> delivered five merged fixes and features to go-wsman-messages and filed seven well-documented issues, covering boolean settings in Put, user ACL updates, error handling after AMT commands, and malformed or truncated log records.</li>
+<li><a href="https://github.com/michaelmadell">@michaelmadell</a> fixed <abbr title="Keyboard Video Mouse - A feature that allows a user to control the keyboard, mouse, and video inputs/outputs of a remote device.">KVM</abbr> mouse positioning in <abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr>, so the remote cursor lands in the right place in fullscreen, with scaled or letterboxed video, and when the page is scrolled.</li>
+<li><a href="https://github.com/ZivHartal">@ZivHartal</a> tested a fix on real hardware and reported a follow-up <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> issue, with logs attached.</li>
+</ul>
+<p>Your time, careful testing and quality reports are what make this project better. Thank you!</p>
+<p>As always, thanks to everyone providing feedback, testing new functionality, and contributing to the toolkit. Follow our <a href="https://github.com/orgs/device-management-toolkit/projects/10/views/2">Sprint Board</a> for updates on work in progress.</p>
+<p>Cheers,<br>
+<strong>The Device Management Toolkit Team</strong></p>
+</div>
+<h2 id="whats-new">🚀 What's New?<a class="headerlink" href="#whats-new" title="Permanent link">&para;</a></h2>
+<h3 id="rps-mps-and-rpc-go-intel-amt-22-support-opt-in"><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> and <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go: <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 Support (Opt-In)<a class="headerlink" href="#rps-mps-and-rpc-go-intel-amt-22-support-opt-in" title="Permanent link">&para;</a></h3>
+<p>The toolkit can now onboard <abbr title="Intel® Active Management Technology - A technology that provides out-of-band management and security features on an Intel vPro® Platform.">Intel® AMT</abbr> 22 (Nova Lake) devices. AMT 22 firmware no longer accepts weak algorithms: SHA-256, RSA 2048-bit keys, ECC-256 and AES-128 can't be used for <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr>. AMT 22 support is opt-in. With default settings, existing deployments and AMT 11-21 devices behave as before.</p>
+<ul>
+<li><strong><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr></strong> uses the crypto capability reported by <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go to choose key types, digests and certificate sizes, including an ECC-384 device certificate. For hardened devices it verifies AMT 22 DICE chains against the DCP DICE root. It also rejects an incompatible provisioning certificate chain before anything is sent to the device, and names the certificate that failed. Devices that don't report the hardening are unaffected.</li>
+<li><strong><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr></strong> can serve a larger <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> leaf certificate (<code>mps_cert_key_size</code>: 2048, 3072 or 4096; the default stays 2048).</li>
+<li><strong><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go</strong> reports the firmware crypto capability to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> (v2.53.0+ and v3.0.0-beta.64+).</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Onboarding AMT 22 devices</p>
+<ol>
+<li>Upgrade <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go before, or together with, <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>.</li>
+<li>Use a SHA-384 provisioning certificate (RSA 3072-bit or larger) for <abbr title="Admin Control Mode - A mode of provisioning Intel® AMT that requires a purchased provisioning certificate from a Certificate Authority (CA), the creation of a domain, and the creation of a profile in the Remote Provisioning Server (RPS).">ACM</abbr>.</li>
+<li>Serve a 4096-bit RSA <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> leaf certificate signed with SHA-384:<ul>
+<li><strong>Fresh deployments:</strong> Set <code>mps_cert_key_size: 4096</code> before the first start.</li>
+<li><strong>Existing deployments (customer-managed certificates):</strong> Keep <code>mps_cert_reissue_enabled: false</code>. Follow your existing certificate management process (for example, OpenSSL or your internal PKI) to issue a 4096-bit leaf signed with SHA-384 (SHA-256 is not supported on AMT 22 and later platforms) using your existing root, update the leaf certificate and key in Vault (<code>MPSCerts</code>) or in your configured certificate files (when <code>generate_certificates: false</code>), and restart <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> to load it.</li>
+<li><strong>Existing deployments (<abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>-generated certificates):</strong> Set <code>mps_cert_key_size: 4096</code> and <code>mps_cert_reissue_enabled: true</code>, restart <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> to rotate the leaf under the existing root, and then set <code>mps_cert_reissue_enabled: false</code>.</li>
+</ul>
+</li>
+</ol>
+<p>In the upcoming <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> v3 release, <code>mps_cert_key_size</code> will default to <code>4096</code>.</p>
+<p>If only the <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> or the <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> side is done, the device activates but never connects to <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>. See <a href="../Deployment/amt22Support/">AMT 22 Support and Mixed Fleets</a> and <a href="../Deployment/amt22Support/#mps-certificate-key-size"><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> Certificate Key Size</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Disclaimer: <code>mps_cert_reissue_enabled: true</code> rotates and overwrites the stored leaf certificate</p>
+<p>Enabling <code>mps_cert_reissue_enabled: true</code> causes <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> to automatically generate a new leaf certificate and overwrite the stored leaf certificate and key in Vault at startup whenever the stored leaf key size differs from <code>mps_cert_key_size</code> (up or down). <strong>Do not enable this setting if you generate or manage your own certificates.</strong> Update the certificate in Vault through your own process and restart <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> instead.</p>
+</div>
+<h3 id="rpc-go-amt-crypto-capabilities"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr> Go: AMT Crypto Capabilities<a class="headerlink" href="#rpc-go-amt-crypto-capabilities" title="Permanent link">&para;</a></h3>
+<p>rpc-go reports the AMT crypto capabilities to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>.</p>
+<h3 id="rpc-go-v300-first-stable-release"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3.0.0: First Stable Release<a class="headerlink" href="#rpc-go-v300-first-stable-release" title="Permanent link">&para;</a></h3>
+<p><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3.0.0 is the first stable release of the v3 line. It introduces the RESTful profile activation flow with Console, explicit <code>--long</code>/<code>-short</code> flag syntax, a clear split between application configuration (<code>config.yaml</code>) and provisioning profiles (<code>--profile</code>), and profile steps that now run in-process instead of re-invoking the binary for each step.</p>
+<p>See <a href="../Reference/RPC/v3/about-v3/#migration-guide-v2x-v3x">About <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3</a> for the migration guide and <a href="../Reference/RPC/v3/commands/"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3 Commands</a> for the full CLI reference.</p>
+<div class="admonition warning">
+<p class="admonition-title">Breaking change - check your image tags and download links</p>
+<ul>
+<li>The <code>latest</code> Docker tag for <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go and GitHub's "Latest release" now point to <strong>v3.0.0</strong>. <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2 images are published under the <code>v2</code> tag. If you pull <code>latest</code> and are not ready for v3, switch to <code>v2</code> or pin an exact version.</li>
+<li><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2 continues to receive maintenance releases. The cloud deployment bundle for this release still ships <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go <strong>v2.56.1</strong>.</li>
+<li>Review the migration guide before moving from <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2 or a v3 beta build to v3.0.0.</li>
+</ul>
+</div>
+<h3 id="rpc-go-v3-tls-tunnel-by-default-health-checker-and-tep-status"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3: <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> Tunnel by Default, Health Checker and TEP Status<a class="headerlink" href="#rpc-go-v3-tls-tunnel-by-default-health-checker-and-tep-status" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> tunnel by default:</strong> Remote activation now tunnels <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> end-to-end between <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> and the device by default. Use <code>--tls-tunnel=false</code> to opt out.</li>
+<li>
+<p><strong>Health Checker:</strong> The new <code>status</code> command (aliases <code>health</code> and <code>doctor</code>) checks provisioning readiness before activation and manageability after activation. See <a href="../Reference/RPC/v3/commandsHealthChecker/">Health Checker</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="go">sudo rpc status</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong><code>amtinfo</code>:</strong> Now shows the Intel TEP status and the OEM serial number.</p>
+</li>
+</ul>
+<h3 id="rps-structured-failure-reporting"><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>: Structured Failure Reporting<a class="headerlink" href="#rps-structured-failure-reporting" title="Permanent link">&para;</a></h3>
+<p>Activation, deactivation and maintenance tasks in <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> now report structured failures. Each failed component result records a failure code from the new provisioning error catalog, the step that failed, and the AMT return value, next to the existing <code>Details</code> text. AMT return values are named using the <code>wsman-messages</code> return value tables.</p>
+<p><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2 (v2.56.0 and later) renders the structured provisioning error and maps it to an exit code. <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3.0.0 does not include this yet.</p>
+<h3 id="console-and-sample-web-ui-discovered-devices">Console and <abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr>: Discovered Devices<a class="headerlink" href="#console-and-sample-web-ui-discovered-devices" title="Permanent link">&para;</a></h3>
+<p><abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr> shows discovered devices in a read-only side pane, flags stale discovered pane data and shows the AMT <abbr title="Domain Name System (DNS) suffix - A suffix appended to the hostname of a DNS name.">DNS suffix</abbr>. Discovered devices can be adopted through the edit dialog, backed by the new Console manage dialog and adopt eligibility for discovered devices.</p>
+<h3 id="rps-google-cloud-secret-manager-provider"><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>: Google Cloud Secret Manager Provider<a class="headerlink" href="#rps-google-cloud-secret-manager-provider" title="Permanent link">&para;</a></h3>
+<p><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> can now use Google Cloud Secret Manager instead of Vault as its secret store. Set <code>RPS_SECRETS_PROVIDER=gcpsm</code>; <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> authenticates with Application Default Credentials.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code class="nowrap">gcpsm_project</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Google Cloud project that holds the <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> secrets.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="nowrap">gcpsm_location</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Region for user-managed replication. If unset, Secret Manager uses automatic replication.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="nowrap">gcpsm_secret_prefix</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Prefix for <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> secret IDs (default <code>rps-store-</code>). When several deployments share a project, give each a prefix that isn't a prefix of another, and restrict the service account to its prefix with an IAM condition.</td>
+</tr>
+</tbody>
+</table>
+<p><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> also stores the device hostname as metadata on device secrets: a <code>hostname</code> label in Secret Manager, or KV v2 custom metadata in Vault. Operators can then find a device's credentials by hostname without <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Secret Manager provider is available in <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> only; <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> continues to use Vault. To write hostname metadata to Vault, the <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> token needs the <code>patch</code> capability on the KV v2 metadata path (Vault 1.9 or later). Without it, <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> logs a warning and the secret write still succeeds.</p>
+</div>
+<h3 id="console-configurable-secret-backend-for-standalone-authentication">Console: Configurable Secret Backend for Standalone Authentication<a class="headerlink" href="#console-configurable-secret-backend-for-standalone-authentication" title="Permanent link">&para;</a></h3>
+<p>Console adds a configurable secret backend for standalone authentication. Set <code>AUTH_SECRET_BACKEND=keyring</code> (<code>auth.secretBackend</code>) to store the administrator username and a salted password hash in the OS credential store instead of <code>config.yml</code>. The default, <code>config</code>, keeps the existing behavior. Console also validates the CLI keyring setup, enforces first-run password rules, and tells the UI when authentication is disabled. See <a href="../Reference/Console/configuration/#admin-credential-storage">Admin Credential Storage</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Keyring mode needs an interactive first run</p>
+<p>The first start in keyring mode prompts for credentials, so it does not work in a headless or unattended first run. Use <code>AUTH_SECRET_BACKEND=config</code> for unattended deployments.</p>
+</div>
+<h3 id="mps-bulk-power-state-retrieval-opt-in-device-power-state-cache"><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr>: Bulk Power State Retrieval (Opt-In Device Power State Cache)<a class="headerlink" href="#mps-bulk-power-state-retrieval-opt-in-device-power-state-cache" title="Permanent link">&para;</a></h3>
+<p><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> v2.38.0 adds bulk power state retrieval. Until now, getting the power state of many devices took a separate API call for each device. With the new device power state cache, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> stores each device's power state in the database, keeps it up to date from <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> keepalives and after power actions, and returns <code>powerState</code>, <code>osPowerSavingState</code> and <code>powerStateUpdatedAt</code> for every device in the device list response. A cached value is refreshed on a keepalive once it is older than 300 seconds by default (<code>power_state_refresh_interval</code>).</p>
+<p>The cache is <strong>off by default</strong>. When it is off, <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> does not read the new columns and returns these three fields as <code>null</code>.</p>
+<p>To turn it on, set <code>power_state_cache_enabled</code> (<code>MPS_POWER_STATE_CACHE_ENABLED=true</code>, or <code>mps.powerStateCacheEnabled: true</code> in Helm). <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> reads the flag at startup, so restart <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> after changing it.</p>
+<p>The cloud deployment bundle includes the supporting changes:</p>
+<ul>
+<li>Three new nullable <code>devices</code> columns (<code>powerstate</code>, <code>ospowersavingstate</code> and <code>powerstateupdatedat</code>) in <code>initMPS.sql</code> and the embedded Azure init SQL, so a fresh install is ready for the cache.</li>
+<li><code>MPS_POWER_STATE_CACHE_ENABLED=false</code> in <code>.env.template</code>, and the <code>mps.powerStateCacheEnabled</code> Helm value (default <code>false</code>).</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Existing databases need a migration</p>
+<p>The deployment changes only apply to new installs. Existing PostgreSQL databases need the three columns added with an <code>ALTER TABLE</code> migration before you turn the cache on. No action is needed while the cache stays off. Run the steps in <a href="../Deployment/upgradeVersion/#upgrade-to-241-nov-26-from-228-sep-25-or-later">Upgrade to 2.41 (Nov 26) from 2.28 (Sep 25) or later</a>, then see <a href="../Reference/MPS/configuration/#device-power-state-cache">Device power-state cache</a> to enable it. The Azure template has no parameter for the flag, so the cache stays off there.</p>
+</div>
+<h2 id="enhancements-improvements">🧩 Enhancements &amp; Improvements<a class="headerlink" href="#enhancements-improvements" title="Permanent link">&para;</a></h2>
+<h3 id="rpc-go-v2-device-identity-reporting"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2: Device Identity Reporting<a class="headerlink" href="#rpc-go-v2-device-identity-reporting" title="Permanent link">&para;</a></h3>
+<p><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2 (v2.54.0 and later) reports the host OS, serial number and UPID to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr>, and <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> stores them in <code>deviceInfo</code>. Console accepts <code>serialNumber</code> in <code>deviceInfo</code>. <code>amtinfo</code> reports the OEM serial number and Intel UPID in both <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2 and v3.</p>
+<h3 id="ui-toolkit-angular-ui-toolkit-react-and-sample-web-ui-sol-terminal-type-and-character-encoding"><abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> Angular, <abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> React and <abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr>: <abbr title="Serial over LAN: A feature that enables the input and output of the serial port of a managed system to be redirected over IP.">SOL</abbr> Terminal Type and Character Encoding<a class="headerlink" href="#ui-toolkit-angular-ui-toolkit-react-and-sample-web-ui-sol-terminal-type-and-character-encoding" title="Permanent link">&para;</a></h3>
+<p><abbr title="Serial over LAN: A feature that enables the input and output of the serial port of a managed system to be redirected over IP.">SOL</abbr> output can now be decoded as <strong>PC-ANSI (CP437)</strong> or <strong>VT-UTF8</strong>. Before, high-bit bytes were decoded one character at a time, so multibyte UTF-8 and CP437 box-drawing characters rendered incorrectly (for example, € showed as ¼). <abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr> adds a character-encoding selector to the <abbr title="Serial over LAN: A feature that enables the input and output of the serial port of a managed system to be redirected over IP.">SOL</abbr> page, <abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> Angular exposes a <code>terminalType</code> input on <code>amt-sol</code> (<code>SolTerminalType.PCANSI</code> or <code>SolTerminalType.VTUTF8</code>), and <abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> React supports a configurable terminal type. PC-ANSI is the default, so existing behavior doesn't change.</p>
+<h3 id="sample-web-ui-hide-rpe-when-not-supported"><abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr>: Hide RPE When Not Supported<a class="headerlink" href="#sample-web-ui-hide-rpe-when-not-supported" title="Permanent link">&para;</a></h3>
+<p>The RPE (Remote Platform Erase) tab and checkbox are hidden when the device does not support it.</p>
+<h3 id="console-wireless-profile-limit">Console: Wireless <abbr title="Profile - A set of configuration information, including a password and provisioning method, provided to Intel® AMT firmware during the activation process.">Profile</abbr> Limit<a class="headerlink" href="#console-wireless-profile-limit" title="Permanent link">&para;</a></h3>
+<p>Console returns a 409 error when a device reaches the maximum of 8 wireless profiles.</p>
+<h3 id="go-wsman-messages-and-wsman-messages-new-messages-and-return-values">Go <abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> Messages and <abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> Messages: New Messages and Return Values<a class="headerlink" href="#go-wsman-messages-and-wsman-messages-new-messages-and-return-values" title="Permanent link">&para;</a></h3>
+<p>go-wsman-messages adds <code>UpdateUserAclEntryEx</code> to <code>AuthorizationService</code>. wsman-messages adds return value descriptions for AMT, IPS and CIM method codes.</p>
+<h3 id="rps-and-rpc-go-amt-provisioning-improvements"><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> and <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go: AMT Provisioning Improvements<a class="headerlink" href="#rps-and-rpc-go-amt-provisioning-improvements" title="Permanent link">&para;</a></h3>
+<p>Provisioning through <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> is much faster. On AMT 21 test systems, activation time dropped by about 62% and reconfiguration time by about 94%.</p>
+<ul>
+<li><strong>Immediate <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> streaming:</strong> <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go forwards <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> bytes to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> as they arrive, instead of waiting for one second of silence (activation ~53% and reconfiguration ~73% shorter on its own).</li>
+<li><strong><abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> identity reuse:</strong> <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> skips repeated AMT and Vault reads and reuses an eligible, verified <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> certificate during reconfiguration.</li>
+</ul>
+<p>Streaming requires <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> v2.48.1 or later together with <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v2.55.1 or later (or <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3.0.0). Older <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> versions keep the buffered forwarding.</p>
+<h2 id="fixes-maintenance">🔧 Fixes &amp; Maintenance<a class="headerlink" href="#fixes-maintenance" title="Permanent link">&para;</a></h2>
+<ul>
+<li><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> recovers digest challenges across provisioning steps, and enables the redirection listener for <abbr title="Keyboard Video Mouse - A feature that allows a user to control the keyboard, mouse, and video inputs/outputs of a remote device.">KVM</abbr>-only profiles</li>
+<li><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> restores the 2048-bit default for the <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> leaf key size, which v2.37.0 had changed</li>
+<li><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go isolates <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> stream sessions and forwards ordered closure events, retains buffered <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> forwarding for older <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> versions, closes replacement tunnels and blocks failed session records, and recovers <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> writes while preserving closed session boundaries</li>
+<li><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3:<ul>
+<li>Reports AMT certificate errors instead of falling back to <abbr title="Host Embedded Controller Interface - A host interface for communication with the Intel® Management Engine.">HECI</abbr>, keeps <code>amtinfo</code> output free of log lines, unifies <code>amtinfo</code> warning styling, and reports an unset UPID OEM ID as Not Set</li>
+<li>Detects WiFi hardware on wireless-only devices and skips wired configuration on devices without a wired NIC</li>
+<li>Closes idle <abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> connections on client Close, verifies the server reply before reporting a device sync, and rotates the AMT password when a profile step gets a 401</li>
+<li>Rejects requests from retired <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> sessions, returns an error when <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> finds fewer than two policies, and sends the required settings in <code>configure synchostname</code></li>
+</ul>
+</li>
+<li><abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr> fixes device status synchronization, hides edit on discovered rows, and asks to log in again when a session expires</li>
+<li><abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> supports selectable UTF-8 and PC-ANSI/CP437 decoding for <abbr title="Serial over LAN: A feature that enables the input and output of the serial port of a managed system to be redirected over IP.">SOL</abbr></li>
+<li>Console enforces the config-mode password rules in the keyring first-run prompt, and hardens Vault address and key validation</li>
+<li>Console's <code>.env.example</code> now uses the correct <code>SECRETS_ADDR</code> and <code>SECRETS_TOKEN</code> variable names. If you created your <code>.env</code> from an earlier copy, rename <code>SECRET_ADDR</code> and <code>SECRET_TOKEN</code></li>
+<li>Go <abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> Messages sends false booleans in <code>GeneralSettings</code> Put, checks the matching <code>_OUTPUT</code> return value, and skips malformed event and audit log records</li>
+<li>Minor dependency updates and general maintenance across toolkit components</li>
+</ul>
+<h2 id="changelog"><span aria-hidden="true" class="twemoji icon-log"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg></span> Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
+<h3 id="rps"><abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr><a class="headerlink" href="#rps" title="Permanent link">&para;</a></h3>
+<h4 id="2521-2026-11-30"><a href="https://github.com/device-management-toolkit/rps/compare/v2.52.0...v2.52.1">2.52.1</a> (2026-11-30)<a class="headerlink" href="#2521-2026-11-30" title="Permanent link">&para;</a></h4>
+<h4 id="2520-2026-11-30"><a href="https://github.com/device-management-toolkit/rps/compare/v2.51.0...v2.52.0">2.52.0</a> (2026-11-30)<a class="headerlink" href="#2520-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>utils:</strong> name AMT return values using wsman-messages tables (<a href="https://github.com/device-management-toolkit/rps/issues/3038">#3038</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/2a3f4e770f0387b17cee80fb6af18b42ea19115d">2a3f4e7</a>), closes <a href="https://github.com/device-management-toolkit/rps/issues/2999">#2999</a></li>
+</ul>
+<h4 id="2510-2026-11-30"><a href="https://github.com/device-management-toolkit/rps/compare/v2.50.0...v2.51.0">2.51.0</a> (2026-11-30)<a class="headerlink" href="#2510-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>maintenance:</strong> report structured failure for maintenance tasks (<a href="https://github.com/device-management-toolkit/rps/issues/3032">#3032</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/29ebcf8c0ae3717b618128e1985b57f74d3c4de2">29ebcf8</a>), closes <a href="https://github.com/device-management-toolkit/rps/issues/2999">#2999</a></li>
+</ul>
+<h4 id="2500-2026-11-30"><a href="https://github.com/device-management-toolkit/rps/compare/v2.49.0...v2.50.0">2.50.0</a> (2026-11-30)<a class="headerlink" href="#2500-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>state-machine:</strong> record failure code and step on component results (<a href="https://github.com/device-management-toolkit/rps/issues/3031">#3031</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/8f05c54c1797a9397a434ace912e7f2c98474541">8f05c54</a>), closes <a href="https://github.com/device-management-toolkit/rps/issues/2999">#2999</a></li>
+</ul>
+<h4 id="2490-2026-11-28"><a href="https://github.com/device-management-toolkit/rps/compare/v2.48.3...v2.49.0">2.49.0</a> (2026-11-28)<a class="headerlink" href="#2490-2026-11-28" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>activation:</strong> report structured failure for activation and deactivation (<a href="https://github.com/device-management-toolkit/rps/issues/3030">#3030</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/df668c803743e7d42b8aa54da24f08e5ca7cdea5">df668c8</a>), closes <a href="https://github.com/device-management-toolkit/rps/issues/2999">#2999</a></li>
+</ul>
+<h4 id="2483-2026-11-26"><a href="https://github.com/device-management-toolkit/rps/compare/v2.48.2...v2.48.3">2.48.3</a> (2026-11-26)<a class="headerlink" href="#2483-2026-11-26" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>activation:</strong> recover digest challenges across provisioning steps (<a href="https://github.com/device-management-toolkit/rps/issues/3040">#3040</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/c2f5193c05901de2ba41a73faeb01dbf012c0a2f">c2f5193</a>)</li>
+</ul>
+<h4 id="2482-2026-11-23"><a href="https://github.com/device-management-toolkit/rps/compare/v2.48.1...v2.48.2">2.48.2</a> (2026-11-23)<a class="headerlink" href="#2482-2026-11-23" title="Permanent link">&para;</a></h4>
+<p>Performance Improvements</p>
+<ul>
+<li><strong>activation:</strong> reuse verified <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> identity and provisioning inventory (<a href="https://github.com/device-management-toolkit/rps/issues/3008">#3008</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/85d857a20366f833d20f0d1e0004ca1cea40c06b">85d857a</a>)</li>
+</ul>
+<h4 id="2481-2026-11-23"><a href="https://github.com/device-management-toolkit/rps/compare/v2.48.0...v2.48.1">2.48.1</a> (2026-11-23)<a class="headerlink" href="#2481-2026-11-23" title="Permanent link">&para;</a></h4>
+<p>Performance Improvements</p>
+<ul>
+<li><strong>activation:</strong> handle streamed <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> records and session closure (<a href="https://github.com/device-management-toolkit/rps/issues/3039">#3039</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/640aad55256a8025cb8ebae2036cd52348fec376">640aad5</a>)</li>
+</ul>
+<h4 id="2480-2026-11-16"><a href="https://github.com/device-management-toolkit/rps/compare/v2.47.0...v2.48.0">2.48.0</a> (2026-11-16)<a class="headerlink" href="#2480-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li>provision cert validation checks for root certificate self-signed and CA flags (<a href="https://github.com/device-management-toolkit/rps/issues/2953">#2953</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/fe5745543e369c9d36ba0b10770301b030c77bd6">fe57455</a>)</li>
+</ul>
+<h4 id="2470-2026-11-16"><a href="https://github.com/device-management-toolkit/rps/compare/v2.46.0...v2.47.0">2.47.0</a> (2026-11-16)<a class="headerlink" href="#2470-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>activation:</strong> store host OS, serial number, and UPID in deviceInfo (<a href="https://github.com/device-management-toolkit/rps/issues/3011">#3011</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/173903f65145db3858f7f3155154b6b8d052cbf2">173903f</a>), closes <a href="https://github.com/device-management-toolkit/deployment/issues/729">device-management-toolkit/deployment#729</a></li>
+</ul>
+<h4 id="2460-2026-11-16"><a href="https://github.com/device-management-toolkit/rps/compare/v2.45.0...v2.46.0">2.46.0</a> (2026-11-16)<a class="headerlink" href="#2460-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>activation:</strong> verify AMT 22 DICE chains against the DCP DICE root (<a href="https://github.com/device-management-toolkit/rps/issues/3009">#3009</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/dda5f60c992ef4b9b55d8356076c90288fdef94e">dda5f60</a>)</li>
+</ul>
+<h4 id="2450-2026-11-16"><a href="https://github.com/device-management-toolkit/rps/compare/v2.44.0...v2.45.0">2.45.0</a> (2026-11-16)<a class="headerlink" href="#2450-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>activation:</strong> reject an incompatible provisioning certificate chain before activation (<a href="https://github.com/device-management-toolkit/rps/issues/3014">#3014</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/484266d741b8f174c0dc13fc8d563ae7f6692efa">484266d</a>)</li>
+</ul>
+<h4 id="2440-2026-11-16"><a href="https://github.com/device-management-toolkit/rps/compare/v2.43.1...v2.44.0">2.44.0</a> (2026-11-16)<a class="headerlink" href="#2440-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>activation:</strong> use weakAlgorithmsRemoved crypto settings and an ECC-384 leaf via Node crypto (<a href="https://github.com/device-management-toolkit/rps/issues/2987">#2987</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/335f7a0cf367f095a605c5a5675138512de0c602">335f7a0</a>)</li>
+</ul>
+<h4 id="2431-2026-11-03"><a href="https://github.com/device-management-toolkit/rps/compare/v2.43.0...v2.43.1">2.43.1</a> (2026-11-03)<a class="headerlink" href="#2431-2026-11-03" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>activation:</strong> enable redirection listener for <abbr title="Keyboard Video Mouse - A feature that allows a user to control the keyboard, mouse, and video inputs/outputs of a remote device.">KVM</abbr>-only profiles (<a href="https://github.com/device-management-toolkit/rps/issues/2994">#2994</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/c65c2ae533319c55347d0354b58f295a6c1c58f6">c65c2ae</a>)</li>
+</ul>
+<h4 id="2430-2026-10-29"><a href="https://github.com/device-management-toolkit/rps/compare/v2.42.0...v2.43.0">2.43.0</a> (2026-10-29)<a class="headerlink" href="#2430-2026-10-29" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>secrets:</strong> optional metadata on secret writes (<a href="https://github.com/device-management-toolkit/rps/issues/2992">#2992</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/7ecbf4336a3a697196e821ed4d6f77393b183c4f">7ecbf43</a>), closes <a href="https://github.com/device-management-toolkit/rps/issues/2945">#2945</a></li>
+</ul>
+<h4 id="2420-2026-10-27"><a href="https://github.com/device-management-toolkit/rps/compare/v2.41.1...v2.42.0">2.42.0</a> (2026-10-27)<a class="headerlink" href="#2420-2026-10-27" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>secrets:</strong> add Google Cloud Secret Manager provider (<a href="https://github.com/device-management-toolkit/rps/issues/2947">#2947</a>) (<a href="https://github.com/device-management-toolkit/rps/commit/5f18f66714f0cdbcd4c8c4cbb231ccb1c3f79fa0">5f18f66</a>), closes <a href="https://github.com/device-management-toolkit/rps/issues/2945">#2945</a></li>
+</ul>
+<h3 id="mps"><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr><a class="headerlink" href="#mps" title="Permanent link">&para;</a></h3>
+<h4 id="2380-2026-12-04"><a href="https://github.com/device-management-toolkit/mps/compare/v2.37.2...v2.38.0">2.38.0</a> (2026-12-04)<a class="headerlink" href="#2380-2026-12-04" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>config:</strong> gate the power state cache on power_state_cache_enabled (<a href="https://github.com/device-management-toolkit/mps/issues/2785">#2785</a>) (<a href="https://github.com/device-management-toolkit/mps/commit/ee911833d453a76f3b2ba895f3ec39c86b41d885">ee91183</a>), closes <a href="https://github.com/device-management-toolkit/mps/issues/2614">#2614</a></li>
+</ul>
+<h4 id="2372-2026-12-01"><a href="https://github.com/device-management-toolkit/mps/compare/v2.37.1...v2.37.2">2.37.2</a> (2026-12-01)<a class="headerlink" href="#2372-2026-12-01" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>cira:</strong> restore the 2048-bit default <abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> leaf key size (<a href="https://github.com/device-management-toolkit/mps/issues/2782">#2782</a>) (<a href="https://github.com/device-management-toolkit/mps/commit/bde0512a5c11fc9653a9084636a6cdaab6768570">bde0512</a>)</li>
+</ul>
+<h4 id="2371-2026-11-30"><a href="https://github.com/device-management-toolkit/mps/compare/v2.37.0...v2.37.1">2.37.1</a> (2026-11-30)<a class="headerlink" href="#2371-2026-11-30" title="Permanent link">&para;</a></h4>
+<h4 id="2370-2026-11-16"><a href="https://github.com/device-management-toolkit/mps/compare/v2.36.1...v2.37.0">2.37.0</a> (2026-11-16)<a class="headerlink" href="#2370-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>cira:</strong> reissue the <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> server certificate at the configured key size, keeping the root (<a href="https://github.com/device-management-toolkit/mps/issues/2734">#2734</a>) (<a href="https://github.com/device-management-toolkit/mps/commit/6f51a298778e91ede9f31072f5d06de6d5bfc4c5">6f51a29</a>)</li>
+</ul>
+<h3 id="rpc-go"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr> Go<a class="headerlink" href="#rpc-go" title="Permanent link">&para;</a></h3>
+<h4 id="2561-2026-11-30"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v2.56.0...v2.56.1">2.56.1</a> (2026-11-30)<a class="headerlink" href="#2561-2026-11-30" title="Permanent link">&para;</a></h4>
+<h4 id="2560-2026-11-30"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v2.55.1...v2.56.0">2.56.0</a> (2026-11-30)<a class="headerlink" href="#2560-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>rps:</strong> render structured provisioning error and map exit code (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1716">#1716</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/05b7ebc6854a1fcab71d00751d49c0bdb9479cb4">05b7ebc</a>)</li>
+</ul>
+<h4 id="2551-2026-11-23"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v2.55.0...v2.55.1">2.55.1</a> (2026-11-23)<a class="headerlink" href="#2551-2026-11-23" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>deps:</strong> resolve <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> stream branch check failures (<a href="https://github.com/device-management-toolkit/rpc-go/commit/3da0823873ba443bcd80ca23f2285e820dd6acab">3da0823</a>)</li>
+<li><strong>lms:</strong> isolate <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> stream sessions and forward ordered closure events (<a href="https://github.com/device-management-toolkit/rps/issues/2935">#2935</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/566d8d0926a475433f2704deba60718b8292924e">566d8d0</a>)</li>
+<li><strong>lms:</strong> retain buffered <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> forwarding for older <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> versions (<a href="https://github.com/device-management-toolkit/rps/issues/2935">#2935</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/9aec874cc6aa4302f3c7797cbc856804c82c166c">9aec874</a>)</li>
+<li><strong>rps:</strong> close replacement tunnels and block failed session records (<a href="https://github.com/device-management-toolkit/rps/issues/2935">#2935</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/947d5c2a04df0dffe51e0c1c55ec49b63ffcaed2">947d5c2</a>)</li>
+<li><strong>rps:</strong> recover <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> writes and preserve closed session boundaries (<a href="https://github.com/device-management-toolkit/rps/issues/2935">#2935</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/e3e9cb848b8543734b71d588384fc3aa00e83efc">e3e9cb8</a>)</li>
+<li><strong>rps:</strong> retain closed tunnel identity for untagged <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> records (<a href="https://github.com/device-management-toolkit/rpc-go/commit/70c2781b2ecbe9a94fcdc00cee45989a229e73ba">70c2781</a>)</li>
+</ul>
+<p>Performance Improvements</p>
+<ul>
+<li><strong>lms:</strong> stream <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> tunnel bytes to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> instead of waiting for silence (<a href="https://github.com/device-management-toolkit/rps/issues/2935">#2935</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/2c58f5f0f418edd8ff720c28c9ae452ae79491dc">2c58f5f</a>)</li>
+</ul>
+<h4 id="2550-2026-11-16"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v2.54.0...v2.55.0">2.55.0</a> (2026-11-16)<a class="headerlink" href="#2550-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>cli:</strong> report OEM serial number and Intel UPID in amtinfo (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1710">#1710</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/f8673612e2b972d9d02179f23243dec6d92b9264">f867361</a>), closes <a href="https://github.com/device-management-toolkit/deployment/issues/729">device-management-toolkit/deployment#729</a></li>
+</ul>
+<h4 id="2540-2026-11-16"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v2.53.0...v2.54.0">2.54.0</a> (2026-11-16)<a class="headerlink" href="#2540-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li>report host OS, serial number, and UPID to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1679">#1679</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/5e715f9dc276dba9f6555df0d520aee2fadd0ed9">5e715f9</a>), closes <a href="https://github.com/device-management-toolkit/deployment/issues/729">device-management-toolkit/deployment#729</a></li>
+</ul>
+<h4 id="2530-2026-11-13"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v2.52.8...v2.53.0">2.53.0</a> (2026-11-13)<a class="headerlink" href="#2530-2026-11-13" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>rps:</strong> report AMT crypto capabilities to <abbr title="Remote Provisioning Server - A microservice that works with the Remote Provision Client (RPC) to activate Intel® AMT using pre-defined profiles.">RPS</abbr> (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1623">#1623</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/fd214c94a42c73fbb6e8a60c050184af10602f4f">fd214c9</a>), closes <a href="https://github.com/device-management-toolkit/rpc-go/issues/1615">#1615</a></li>
+</ul>
+<h3 id="rpc-go-v3"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr> Go v3<a class="headerlink" href="#rpc-go-v3" title="Permanent link">&para;</a></h3>
+<h4 id="300-2026-11-30"><a href="https://github.com/device-management-toolkit/rpc-go/releases/tag/v3.0.0">3.0.0</a> (2026-11-30)<a class="headerlink" href="#300-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>First stable release of <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3. It promotes the v3.0.0-beta series; see the <a href="https://github.com/device-management-toolkit/rpc-go/releases/tag/v3.0.0">release page</a> for the full cumulative changelog. Changes since the October release are listed in the beta entries below.</p>
+<p>BREAKING CHANGES</p>
+<ul>
+<li>see the <a href="../Reference/RPC/v3/about-v3/#migration-guide-v2x-v3x"><abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr>-Go v3 migration guide</a> for the command and flag syntax, profile/config realignment, and the new RESTful profile activation flow.</li>
+</ul>
+<h4 id="300-beta89-2026-11-30"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.88...v3.0.0-beta.89">3.0.0-beta.89</a> (2026-11-30)<a class="headerlink" href="#300-beta89-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>internal:</strong> send required settings in configure synchostname (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1715">#1715</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/42e42be4e4b93f3aca713b50425bb57817081989">42e42be</a>)</li>
+</ul>
+<h4 id="300-beta88-2026-11-30"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.87...v3.0.0-beta.88">3.0.0-beta.88</a> (2026-11-30)<a class="headerlink" href="#300-beta88-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>return an error when <abbr title="Client Initiated Remote Access - An out-of-band (OOB) management communication protocol that network clients can use to initiate a secure connection with a server.">CIRA</abbr> finds fewer than two policies (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1717">#1717</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/2e3afdd0031996bce5c9ee7cf2680be3adeb06e4">2e3afdd</a>), closes <a href="https://github.com/device-management-toolkit/rpc-go/issues/1581">#1581</a></li>
+</ul>
+<h4 id="300-beta87-2026-11-25"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.86...v3.0.0-beta.87">3.0.0-beta.87</a> (2026-11-25)<a class="headerlink" href="#300-beta87-2026-11-25" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>rps:</strong> reject requests from retired <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> sessions (<a href="https://github.com/device-management-toolkit/rpc-go/commit/2efe5da9bed4bd7a94a534d1bf70d80adc8b5b24">2efe5da</a>)</li>
+</ul>
+<p>Performance Improvements</p>
+<ul>
+<li><strong>lms:</strong> port session-aware <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> streaming to <abbr title="Remote Provision Client - A lightweight client application on the managed device that communicates with the Manageability Engine Interface (MEI) to activate Intel® AMT using a configuration from RPS.">RPC</abbr> 3.x (<a href="https://github.com/device-management-toolkit/rpc-go/commit/28d6d3e0ecb57d5a3fee117814b0a595add7a362">28d6d3e</a>)</li>
+</ul>
+<h4 id="300-beta86-2026-11-17"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.85...v3.0.0-beta.86">3.0.0-beta.86</a> (2026-11-17)<a class="headerlink" href="#300-beta86-2026-11-17" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>skip wired configuration on devices without a wired NIC (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1675">#1675</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/3324817b7ddd6c0ebc09c5552505cf9de8f947d7">3324817</a>)</li>
+</ul>
+<h4 id="300-beta85-2026-11-17"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.84...v3.0.0-beta.85">3.0.0-beta.85</a> (2026-11-17)<a class="headerlink" href="#300-beta85-2026-11-17" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>cli:</strong> enable <abbr title="Transport Layer Security - A protocol for encrypting network traffic.">TLS</abbr> tunnel by default (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1674">#1674</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/0c1b2a225a38ccbc6a46f4a5474e2ff97371be37">0c1b2a2</a>), closes <a href="https://github.com/device-management-toolkit/rpc-go/issues/1400">#1400</a></li>
+</ul>
+<h4 id="300-beta84-2026-11-16"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.83...v3.0.0-beta.84">3.0.0-beta.84</a> (2026-11-16)<a class="headerlink" href="#300-beta84-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>internal:</strong> report an unset UPID OEM ID as Not Set (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1718">#1718</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/1cb73f373d71ab6a2da3a6eaa92f245162bb0e66">1cb73f3</a>), closes <a href="https://github.com/device-management-toolkit/deployment/issues/729">device-management-toolkit/deployment#729</a></li>
+</ul>
+<h4 id="300-beta83-2026-11-16"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.82...v3.0.0-beta.83">3.0.0-beta.83</a> (2026-11-16)<a class="headerlink" href="#300-beta83-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>internal:</strong> include OEM serial number in amtinfo (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1681">#1681</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/bc47a529a453b8c1dfd667112b99991f60506867">bc47a52</a>), closes <a href="https://github.com/device-management-toolkit/deployment/issues/729">device-management-toolkit/deployment#729</a></li>
+</ul>
+<h4 id="300-beta82-2026-11-16"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.81...v3.0.0-beta.82">3.0.0-beta.82</a> (2026-11-16)<a class="headerlink" href="#300-beta82-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>rotate the AMT password when a profile step gets a 401 (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1709">#1709</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/8a81217cffc03fd60da65308008bbe9e7d226199">8a81217</a>), closes <a href="https://github.com/device-management-toolkit/rpc-go/issues/1581">#1581</a></li>
+</ul>
+<h4 id="300-beta81-2026-11-09"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.80...v3.0.0-beta.81">3.0.0-beta.81</a> (2026-11-09)<a class="headerlink" href="#300-beta81-2026-11-09" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>verify the server reply before reporting a device sync (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1678">#1678</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/6efc9689fc8998c344a24fa8cdb3d6b4c1c241b1">6efc968</a>), closes <a href="https://github.com/device-management-toolkit/console/issues/1299">device-management-toolkit/console#1299</a></li>
+</ul>
+<h4 id="300-beta80-2026-11-05"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.79...v3.0.0-beta.80">3.0.0-beta.80</a> (2026-11-05)<a class="headerlink" href="#300-beta80-2026-11-05" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li>add status command for pre and post activation checks (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1630">#1630</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/3e8b18d8b24051f4f6a5319e8dad3c33d718d5a0">3e8b18d</a>)</li>
+</ul>
+<h4 id="300-beta79-2026-11-04"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.78...v3.0.0-beta.79">3.0.0-beta.79</a> (2026-11-04)<a class="headerlink" href="#300-beta79-2026-11-04" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>close idle <abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> connections on client Close (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1670">#1670</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/5200bbf414b22855cef4dead78abbf2a81208b6c">5200bbf</a>), closes <a href="https://github.com/device-management-toolkit/rpc-go/issues/1581">#1581</a></li>
+</ul>
+<h4 id="300-beta78-2026-11-04"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.77...v3.0.0-beta.78">3.0.0-beta.78</a> (2026-11-04)<a class="headerlink" href="#300-beta78-2026-11-04" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>detect WiFi hardware on wireless-only devices (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1669">#1669</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/77dae52530a78644fe5d032ea928956f1d09a2ad">77dae52</a>)</li>
+</ul>
+<h4 id="300-beta77-2026-11-02"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.76...v3.0.0-beta.77">3.0.0-beta.77</a> (2026-11-02)<a class="headerlink" href="#300-beta77-2026-11-02" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>unify amtinfo warning styling (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1643">#1643</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/b8d2371520b204d8524bc4687fef43b7ad855a47">b8d2371</a>), closes <a href="https://github.com/device-management-toolkit/rpc-go/issues/1638">#1638</a></li>
+</ul>
+<h4 id="300-beta76-2026-10-27"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.75...v3.0.0-beta.76">3.0.0-beta.76</a> (2026-10-27)<a class="headerlink" href="#300-beta76-2026-10-27" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>internal:</strong> show Intel TEP status in amtinfo (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1661">#1661</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/d15af0e57027c9d0377318dee204dff3c82784f8">d15af0e</a>)</li>
+</ul>
+<h4 id="300-beta75-2026-10-26"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.74...v3.0.0-beta.75">3.0.0-beta.75</a> (2026-10-26)<a class="headerlink" href="#300-beta75-2026-10-26" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>internal:</strong> keep amtinfo output free of log lines (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1657">#1657</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/4a82ac8ddb729268ba973c8af2f4d27a9e58a944">4a82ac8</a>)</li>
+</ul>
+<h4 id="300-beta74-2026-10-26"><a href="https://github.com/device-management-toolkit/rpc-go/compare/v3.0.0-beta.73...v3.0.0-beta.74">3.0.0-beta.74</a> (2026-10-26)<a class="headerlink" href="#300-beta74-2026-10-26" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>local:</strong> report AMT cert errors instead of falling back to <abbr title="Host Embedded Controller Interface - A host interface for communication with the Intel® Management Engine.">HECI</abbr> (<a href="https://github.com/device-management-toolkit/rpc-go/issues/1654">#1654</a>) (<a href="https://github.com/device-management-toolkit/rpc-go/commit/364ff4c7343728fdec1dc7654be1ffd0f4855eac">364ff4c</a>)</li>
+</ul>
+<h3 id="sample-web-ui"><abbr title="Sample Web UI - A reference UI implementation serving as a demo vehicle and utilizing components of the UI toolkit.">Sample Web UI</abbr><a class="headerlink" href="#sample-web-ui" title="Permanent link">&para;</a></h3>
+<h4 id="472-2026-11-30"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.7.1...v4.7.2">4.7.2</a> (2026-11-30)<a class="headerlink" href="#472-2026-11-30" title="Permanent link">&para;</a></h4>
+<h4 id="471-2026-11-26"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.7.0...v4.7.1">4.7.1</a> (2026-11-26)<a class="headerlink" href="#471-2026-11-26" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>device status synchronization (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3692">#3692</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/b83e73d02a18bc545b661ce3ca55cdb2e397c2d1">b83e73d</a>)</li>
+</ul>
+<h4 id="470-2026-11-23"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.6.0...v4.7.0">4.7.0</a> (2026-11-23)<a class="headerlink" href="#470-2026-11-23" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>devices:</strong> flag stale discovered pane data and show AMT <abbr title="Domain Name System (DNS) suffix - A suffix appended to the hostname of a DNS name.">DNS suffix</abbr> (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3701">#3701</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/fa5f06ef55b46f1307e310856ff8b367a65410c5">fa5f06e</a>)</li>
+</ul>
+<h4 id="460-2026-11-20"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.5.1...v4.6.0">4.6.0</a> (2026-11-20)<a class="headerlink" href="#460-2026-11-20" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>devices:</strong> add selectable <abbr title="Serial over LAN: A feature that enables the input and output of the serial port of a managed system to be redirected over IP.">SOL</abbr> character encoding (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3699">#3699</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/4b919a7975f47ba2a1ba9cdc38479aee1ffbdaf5">4b919a7</a>)</li>
+</ul>
+<h4 id="451-2026-11-20"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.5.0...v4.5.1">4.5.1</a> (2026-11-20)<a class="headerlink" href="#451-2026-11-20" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>devices:</strong> hide edit on discovered rows (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3712">#3712</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/659e91b46eb542313c4b72b65ab922ec6db1cd4d">659e91b</a>), closes <a href="https://github.com/device-management-toolkit/console/issues/1378">device-management-toolkit/console#1378</a></li>
+</ul>
+<h4 id="450-2026-11-19"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.4.0...v4.5.0">4.5.0</a> (2026-11-19)<a class="headerlink" href="#450-2026-11-19" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>devices:</strong> adopt discovered devices through the edit dialog (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3702">#3702</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/8d1256db2966a930c9922f2b0a56848974383ec9">8d1256d</a>), closes <a href="https://github.com/device-management-toolkit/console/issues/1378">device-management-toolkit/console#1378</a></li>
+</ul>
+<h4 id="440-2026-11-06"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.3.1...v4.4.0">4.4.0</a> (2026-11-06)<a class="headerlink" href="#440-2026-11-06" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li>hide RPE tab and checkbox when not supported by the device (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3687">#3687</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/6a249f567c7db47c1d8dc489f8aa9b8e98afe31e">6a249f5</a>)</li>
+</ul>
+<h4 id="431-2026-11-04"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.3.0...v4.3.1">4.3.1</a> (2026-11-04)<a class="headerlink" href="#431-2026-11-04" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>login:</strong> ask to log in again when a session expires (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3686">#3686</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/64e887a09b726ffbb56c9cdd023fe4a9224662d2">64e887a</a>), closes <a href="https://github.com/device-management-toolkit/console/issues/993">device-management-toolkit/console#993</a></li>
+</ul>
+<h4 id="430-2026-11-04"><a href="https://github.com/device-management-toolkit/sample-web-ui/compare/v4.2.1...v4.3.0">4.3.0</a> (2026-11-04)<a class="headerlink" href="#430-2026-11-04" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>devices:</strong> show discovered devices in a read-only side pane (<a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3670">#3670</a>) (<a href="https://github.com/device-management-toolkit/sample-web-ui/commit/d37499e164dfef5458655e276db89f250fd58960">d37499e</a>), closes <a href="https://github.com/device-management-toolkit/sample-web-ui/issues/3612">#3612</a></li>
+</ul>
+<h3 id="ui-toolkit"><abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr><a class="headerlink" href="#ui-toolkit" title="Permanent link">&para;</a></h3>
+<h4 id="3324-2026-11-29"><a href="https://github.com/device-management-toolkit/ui-toolkit/compare/v3.3.23...v3.3.24">3.3.24</a> (2026-11-29)<a class="headerlink" href="#3324-2026-11-29" title="Permanent link">&para;</a></h4>
+<h4 id="3323-2026-11-13"><a href="https://github.com/device-management-toolkit/ui-toolkit/compare/v3.3.22...v3.3.23">3.3.23</a> (2026-11-13)<a class="headerlink" href="#3323-2026-11-13" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li>support selectable UTF-8 and PC-ANSI/CP437 decoding for <abbr title="Serial over LAN: A feature that enables the input and output of the serial port of a managed system to be redirected over IP.">SOL</abbr> (<a href="https://github.com/device-management-toolkit/ui-toolkit/issues/1913">#1913</a>) (<a href="https://github.com/device-management-toolkit/ui-toolkit/commit/6136360d98575e2c9ecabed18aae678317e6433b">6136360</a>)</li>
+</ul>
+<h3 id="ui-toolkit-angular"><abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> Angular<a class="headerlink" href="#ui-toolkit-angular" title="Permanent link">&para;</a></h3>
+<h4 id="1211-2026-11-29"><a href="https://github.com/device-management-toolkit/ui-toolkit-angular/compare/v12.1.0...v12.1.1">12.1.1</a> (2026-11-29)<a class="headerlink" href="#1211-2026-11-29" title="Permanent link">&para;</a></h4>
+<h4 id="1210-2026-11-20"><a href="https://github.com/device-management-toolkit/ui-toolkit-angular/compare/v12.0.1...v12.1.0">12.1.0</a> (2026-11-20)<a class="headerlink" href="#1210-2026-11-20" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>sol:</strong> expose terminal type input (<a href="https://github.com/device-management-toolkit/ui-toolkit-angular/issues/2716">#2716</a>) (<a href="https://github.com/device-management-toolkit/ui-toolkit-angular/commit/1415b1dc81b19def04bb619c8f751c9d4bf69243">1415b1d</a>)</li>
+</ul>
+<h3 id="ui-toolkit-react"><abbr title="UI Toolkit - A modular, REST-based API consisting of code snippets developers can use to implement KVM and SOL features to their manageability console.">UI Toolkit</abbr> React<a class="headerlink" href="#ui-toolkit-react" title="Permanent link">&para;</a></h3>
+<h4 id="511-2026-11-30"><a href="https://github.com/device-management-toolkit/ui-toolkit-react/compare/v5.1.0...v5.1.1">5.1.1</a> (2026-11-30)<a class="headerlink" href="#511-2026-11-30" title="Permanent link">&para;</a></h4>
+<h4 id="510-2026-11-20"><a href="https://github.com/device-management-toolkit/ui-toolkit-react/compare/v5.0.10...v5.1.0">5.1.0</a> (2026-11-20)<a class="headerlink" href="#510-2026-11-20" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>sol:</strong> support configurable terminal type (<a href="https://github.com/device-management-toolkit/ui-toolkit-react/issues/2314">#2314</a>) (<a href="https://github.com/device-management-toolkit/ui-toolkit-react/commit/46b9b3e1ef07aca7ecb24e3bcb6f198615f44ac2">46b9b3e</a>)</li>
+</ul>
+<h3 id="console">Console<a class="headerlink" href="#console" title="Permanent link">&para;</a></h3>
+<h4 id="1521-2026-11-30"><a href="https://github.com/device-management-toolkit/console/compare/v1.52.0...v1.52.1">1.52.1</a> (2026-11-30)<a class="headerlink" href="#1521-2026-11-30" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>auth:</strong> enforce config-mode password rules in keyring first-run prompt (<a href="https://github.com/device-management-toolkit/console/issues/1431">#1431</a>) (<a href="https://github.com/device-management-toolkit/console/commit/5748beb2b2600b13705705784872f91d8a7fb31f">5748beb</a>)</li>
+</ul>
+<h4 id="1520-2026-11-23"><a href="https://github.com/device-management-toolkit/console/compare/v1.51.0...v1.52.0">1.52.0</a> (2026-11-23)<a class="headerlink" href="#1520-2026-11-23" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>auth:</strong> validate CLI keyring credential setup (<a href="https://github.com/device-management-toolkit/console/issues/1363">#1363</a>) (<a href="https://github.com/device-management-toolkit/console/commit/83d312b6e27a04b59889b07e059b0e79a37f5dfa">83d312b</a>), closes <a href="https://github.com/device-management-toolkit/console/issues/1355">#1355</a></li>
+</ul>
+<h4 id="1510-2026-11-23"><a href="https://github.com/device-management-toolkit/console/compare/v1.50.0...v1.51.0">1.51.0</a> (2026-11-23)<a class="headerlink" href="#1510-2026-11-23" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>auth:</strong> add configurable secret backend for standalone authentication (<a href="https://github.com/device-management-toolkit/console/issues/1361">#1361</a>) (<a href="https://github.com/device-management-toolkit/console/commit/04e4b6288c9c1fbf45a851e2dd0bb7a884e66603">04e4b62</a>), closes <a href="https://github.com/device-management-toolkit/console/issues/1353">#1353</a></li>
+</ul>
+<h4 id="1500-2026-11-20"><a href="https://github.com/device-management-toolkit/console/compare/v1.49.0...v1.50.0">1.50.0</a> (2026-11-20)<a class="headerlink" href="#1500-2026-11-20" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>devices:</strong> add manage dialog and adopt eligibility for discovered devices (<a href="https://github.com/device-management-toolkit/console/issues/1405">#1405</a>) (<a href="https://github.com/device-management-toolkit/console/commit/d4021e80aa35b78dde34ad8733aa804e328f949a">d4021e8</a>)</li>
+</ul>
+<h4 id="1490-2026-11-19"><a href="https://github.com/device-management-toolkit/console/compare/v1.48.0...v1.49.0">1.49.0</a> (2026-11-19)<a class="headerlink" href="#1490-2026-11-19" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>ui:</strong> tell the UI when auth is disabled (<a href="https://github.com/device-management-toolkit/console/issues/1325">#1325</a>) (<a href="https://github.com/device-management-toolkit/console/commit/6a65917d7ecc592b0f842df99604cce5e66a11bc">6a65917</a>)</li>
+</ul>
+<h4 id="1480-2026-11-16"><a href="https://github.com/device-management-toolkit/console/compare/v1.47.0...v1.48.0">1.48.0</a> (2026-11-16)<a class="headerlink" href="#1480-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>api:</strong> accept serialNumber in deviceInfo (<a href="https://github.com/device-management-toolkit/console/issues/1409">#1409</a>) (<a href="https://github.com/device-management-toolkit/console/commit/ba1d92dff0f1897910d1dbaebb22ab31881b7d66">ba1d92d</a>), closes <a href="https://github.com/device-management-toolkit/deployment/issues/729">device-management-toolkit/deployment#729</a></li>
+</ul>
+<h4 id="1470-2026-10-27"><a href="https://github.com/device-management-toolkit/console/compare/v1.46.2...v1.47.0">1.47.0</a> (2026-10-27)<a class="headerlink" href="#1470-2026-10-27" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li>return a 409 error when a device reaches max 8 wireless profiles (<a href="https://github.com/device-management-toolkit/console/issues/1326">#1326</a>) (<a href="https://github.com/device-management-toolkit/console/commit/36ac2469afbff417517e1f2a61303588afa859e4">36ac246</a>)</li>
+</ul>
+<h3 id="go-wsman-messages">Go <abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> Messages<a class="headerlink" href="#go-wsman-messages" title="Permanent link">&para;</a></h3>
+<h4 id="2513-2026-11-29"><a href="https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.51.2...v2.51.3">2.51.3</a> (2026-11-29)<a class="headerlink" href="#2513-2026-11-29" title="Permanent link">&para;</a></h4>
+<h4 id="2512-2026-11-17"><a href="https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.51.1...v2.51.2">2.51.2</a> (2026-11-17)<a class="headerlink" href="#2512-2026-11-17" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>amt:</strong> skip malformed event and audit log records (<a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/834">#834</a>) (<a href="https://github.com/device-management-toolkit/go-wsman-messages/commit/5f0c6a22796d9f3ad9d36c5a14999b4ef8b68f61">5f0c6a2</a>), closes <a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/829">#829</a> <a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/830">#830</a></li>
+</ul>
+<h4 id="2511-2026-11-17"><a href="https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.51.0...v2.51.1">2.51.1</a> (2026-11-17)<a class="headerlink" href="#2511-2026-11-17" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>amt:</strong> check the matching _OUTPUT return value (<a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/833">#833</a>) (<a href="https://github.com/device-management-toolkit/go-wsman-messages/commit/e10241c4f726d32902d9eb00dfed0d7c774a3cd1">e10241c</a>), closes <a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/828">#828</a></li>
+</ul>
+<h4 id="2510-2026-11-17"><a href="https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.50.6...v2.51.0">2.51.0</a> (2026-11-17)<a class="headerlink" href="#2510-2026-11-17" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li><strong>amt:</strong> add UpdateUserAclEntryEx to AuthorizationService (<a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/832">#832</a>) (<a href="https://github.com/device-management-toolkit/go-wsman-messages/commit/c9ffa4e53ba85c206d75748f864838623f197ea8">c9ffa4e</a>), closes <a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/827">#827</a></li>
+</ul>
+<h4 id="2506-2026-11-16"><a href="https://github.com/device-management-toolkit/go-wsman-messages/compare/v2.50.5...v2.50.6">2.50.6</a> (2026-11-16)<a class="headerlink" href="#2506-2026-11-16" title="Permanent link">&para;</a></h4>
+<p>Bug Fixes</p>
+<ul>
+<li><strong>amt:</strong> send false booleans in GeneralSettings Put (<a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/831">#831</a>) (<a href="https://github.com/device-management-toolkit/go-wsman-messages/commit/e2bec87da7db99ca276089ad8775a59ebba2c2f3">e2bec87</a>), closes <a href="https://github.com/device-management-toolkit/go-wsman-messages/issues/826">#826</a></li>
+</ul>
+<h3 id="wsman-messages"><abbr title="Web Services for Management (WS-Management) - A protocol for managing hardware and software through web services.">WSMAN</abbr> Messages<a class="headerlink" href="#wsman-messages" title="Permanent link">&para;</a></h3>
+<h4 id="641-2026-11-29"><a href="https://github.com/device-management-toolkit/wsman-messages/compare/v6.4.0...v6.4.1">6.4.1</a> (2026-11-29)<a class="headerlink" href="#641-2026-11-29" title="Permanent link">&para;</a></h4>
+<h4 id="640-2026-11-19"><a href="https://github.com/device-management-toolkit/wsman-messages/compare/v6.3.1...v6.4.0">6.4.0</a> (2026-11-19)<a class="headerlink" href="#640-2026-11-19" title="Permanent link">&para;</a></h4>
+<p>Features</p>
+<ul>
+<li>add return value descriptions for AMT, IPS and CIM method codes (<a href="https://github.com/device-management-toolkit/wsman-messages/issues/1468">#1468</a>) (<a href="https://github.com/device-management-toolkit/wsman-messages/commit/e2402d49c86885c7ea274741af5175141cde11fd">e2402d4</a>)</li>
+</ul>
+<h3 id="mps-router"><abbr title="Management Presence Server - A microservice that executes OOB Management REST APIs and receives keep-alive CIRA requests from managed devices.">MPS</abbr> Router<a class="headerlink" href="#mps-router" title="Permanent link">&para;</a></h3>
+<h4 id="2517-2026-11-29"><a href="https://github.com/device-management-toolkit/mps-router/compare/v2.5.16...v2.5.17">2.5.17</a> (2026-11-29)<a class="headerlink" href="#2517-2026-11-29" title="Permanent link">&para;</a></h4>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2021 Intel Corporation
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://discord.gg/yrcMp2kDWh" target="_blank" rel="noopener" title="Join Us on Discord" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://hub.docker.com/search?q=intel%2Foact" target="_blank" rel="noopener" title="Find our Dockerhub Images" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/device-management-toolkit" target="_blank" rel="noopener" title="Device Management Toolkit Github Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" checked>
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked>
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.path","navigation.prune","search.suggest","search.highlight","search.share","navigation.top","toc.follow","content.tabs.link","content.code.copy","content.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":["rapid","dev"],"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../assets/javascripts/swagger.js"></script>
+      
+    
+  </body>
+</html>
