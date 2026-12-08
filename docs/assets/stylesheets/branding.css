@@ -52,6 +52,8 @@
 .icon-doc { color: hsla(210, 80%, 45%, 1); }
 .icon-upgrade { color: hsla(200, 70%, 45%, 1); }
 .icon-handshake { color: hsla(30, 40%, 65%, 1); }
+/* Keep identifiers such as setting names on one line, even in narrow table cells. */
+.md-typeset code.nowrap { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
 /* Brand-colored header; the modern theme's default header is translucent white. */
 :root {
     --brand-header-bg-color:             hsla(206, 100%, 35%, 1);
