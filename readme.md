@@ -11,7 +11,7 @@ The site is served at http://localhost:9000.
 
 ## Local Development (native)
 
-1) Install Python 3.10 or newer.
+1) Install Python 3.11.5 or newer. Python 3.14 is recommended to match CI.
 
 2) Install the pinned dependencies:
 
