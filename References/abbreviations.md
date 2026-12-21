@@ -26,6 +26,8 @@
 
 *[Intel® MEBX]: Intel® Manageability Engine BIOS Extensions - A BIOS extension that enables the configuration of Intel® AMT.
 
+*[LME]: Local Management Engine - In-band path over the MEI driver that RPC-Go uses to reach Intel® AMT when LMS is not running.
+
 *[LMS]: Local Management Service - In-band, OS-level service that enables features that require interacting with the OS such as graceful power actions and OS-sync features.
 
 *[MEI]: Manageability Engine Interface - The host interface used to communicate with Intel® Management Engine features.
