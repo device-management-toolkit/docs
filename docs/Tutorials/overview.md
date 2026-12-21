@@ -43,6 +43,11 @@ Customize the authentication flow for the Sample Web UI and MPS APIs.
 
 [Modify User Auth](./modifyUserAuth.md){: .md-button .md-button--primary }
 
+### Multi-Tenancy with Keycloak and Kong
+Host several tenants on one Cloud-v3 deployment. The tenant is declared in Keycloak and Kong passes it to Console, so users see only their own tenant's data.
+
+[Set Up Multi-Tenancy](./multitenancyKeycloak.md){: .md-button .md-button--primary }
+
 ### Localization
 Add language support to Console or the Sample Web UI.
 
