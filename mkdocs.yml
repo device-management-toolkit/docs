@@ -118,6 +118,7 @@ nav:
       - IDE-Redirection (IDER): Tutorials/ideRedirection.md
       - Wireless Activation: Tutorials/createWiFiConfig.md
       - Modify User Authentication: Tutorials/modifyUserAuth.md
+      - Multi-Tenancy with Keycloak and Kong: Tutorials/multitenancyKeycloak.md
       - One Click Recovery (OCR): Tutorials/ocrTutorial.md
       - Remote Platform Erase (RPE): Tutorials/rpeTutorial.md
       - Localization:
@@ -160,6 +161,7 @@ nav:
             - Adding a New NoSQL DB: Reference/Console/Database/NoSQL/MongoDB/extending.md
       - Upgrade: Reference/Console/upgrade.md
       - Security Information: Reference/Console/securityConsole.md
+      - Multi-Tenancy: Reference/Console/multitenancy.md
       - Features:
         - CIRA: Reference/Console/Features/cira.md
         - One Click Recovery: Reference/Console/Features/ocr.md
