@@ -187,6 +187,8 @@ nav:
       - Create Profile with TLS: Reference/RPS/createProfileTLSConfig.md
     - Remote Provisioning Client:
       - Overview: Reference/RPC/overview.md
+      - Managed Device Requirements: Reference/RPC/deviceRequirements.md
+      - LMS and LME: Reference/RPC/lmsAndLme.md
       - Build RPC-Go Manually: Reference/RPC/buildRPC_Manual.md
       - v2.x:
         - RPC CLI: Reference/RPC/v2/commandsRPC.md

@@ -10,6 +10,9 @@ RPC-Go supports two primary deployment models:
 
 ---
 
+!!! info "Before you start"
+    RPC-Go runs on the managed device and needs the Intel® MEI driver and administrator/root rights. See [Managed Device Requirements](deviceRequirements.md).
+
 ## Activation Flows
 
 ### 1. Server-Driven Activation (Console or RPS)
@@ -18,7 +21,7 @@ In this flow, RPC-Go acts purely as a **proxy** — all activation and configura
 
 1. RPC-Go connects to the server (Console or RPS) over a secure WebSocket connection.
 2. The server orchestrates the WS-Management (WSMAN) sequence required to configure and activate Intel® AMT.
-3. RPC-Go relays those commands to AMT through the MEI (HECI) driver or Intel® Local Management Service (LMS).
+3. RPC-Go relays those commands to AMT through Intel® Local Management Service (LMS) when it is running, and otherwise directly through the MEI (HECI) driver (LME). See [LMS and LME](lmsAndLme.md).
 4. Once activated and configured, AMT establishes a CIRA tunnel to MPS.
 
 <figure class="figure-image">
@@ -37,7 +40,7 @@ Typical flow:
 1. A profile is created in the Console or RPS UI (e.g., ACM/CCM, network settings, CIRA config).
 2. The profile is exported as YAML (encrypted profile).
 3. RPC-Go is run on the managed device with that profile.
-4. RPC-Go applies the profile to AMT through the MEI driver or Intel® LMS.
+4. RPC-Go applies the profile to AMT through the MEI driver or Intel® LMS. See [LMS and LME](lmsAndLme.md).
 
 This model is useful for environments where profiles are pre-generated, RPS is **not required**, or a local-only provisioning workflow is preferred.
 

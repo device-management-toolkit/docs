@@ -99,7 +99,7 @@ RPC may return `Failed to Add MPS Root Certificate` when running the `activate` 
 
 1. Restart the device and then rerun the `activate` command.
 
-2. If not resolved, stop the LMS service. Rerun the `activate` command. Full service name: Intel(R) Management and Security Application Local Management Service
+2. If not resolved, stop the LMS service. Rerun the `activate` command. Full service name: Intel(R) Management and Security Application Local Management Service. With LMS stopped, RPC-Go uses LME. See [LMS and LME](./RPC/lmsAndLme.md).
 
 ### RPC Freezes/Hangs when Executing a Command
 
@@ -120,8 +120,8 @@ For activation readiness and post-activation checks, see the [Health Checker](./
 | ------------- | ------------------ |
 | "Decrypting provisioning certificate failed"| Double check the password is correct on the certificate loaded into the "domains" on the UI | 
 | "Exception reading from device"  | If MPS and RPS are running in Docker, check to ensure Vault has been unsealed. |
-| "Unable to connect to Local Management Service (LMS). Please ensure LMS is running" | Check to ensure no application has bound to port 16992 |
-| "Unable to launch MicroLMS." Check that Intel ME is present, MEI Driver installed and run this executable as administrator | Check to ensure no application has bound to port 16992 |
+| "Unable to connect to Local Management Service (LMS). Please ensure LMS is running" | Check to ensure no application has bound to port 16992. If LMS is installed but not working, stop it so RPC-Go uses LME instead. See [LMS and LME](./RPC/lmsAndLme.md). |
+| "Unable to launch MicroLMS." Check that Intel ME is present, MEI Driver installed and run this executable as administrator | Check to ensure no application has bound to port 16992. MicroLMS is the LME path; see [LMS and LME](./RPC/lmsAndLme.md). |
 | "Device xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx activation failed. Error while adding the certificates to AMT."  | Unplug the device, from both network and power, let it sit for a while. If that doesn't work, file a github issue | 
 | Device xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx activation failed. Missing DNS suffix. | Run `.\rpc amtinfo` and ensure there is a DNS suffix. If it is blank, double check your router settings for DHCP. Alternatively, you can override the DNS suffix with `-d mycompany.com`. To learn more, see [DNS Suffix](../Reference/MEBX/dnsSuffix.md) and [Create a Profile with ACM](../GetStarted/Cloud/createProfileACM.md).| 
 | Error: amt password DOES NOT match stored version for Device 6c4243ba-334d-11ea-94b5-caba2a773d00 | Ensure you have provided the `-password` flag for the `-cmd` you are trying to execute, and that it is the password you used when provisioning the device. |

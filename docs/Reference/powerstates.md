@@ -40,6 +40,8 @@ The following power actions require Intel Local Manageability Service (LMS) to b
 LMS is a service that runs locally on an Intel AMT device and enables local management applications to send requests and receive responses to and from the device. The LMS listens for and intercepts requests directed to the Intel AMT local host and routes them to the Management Engine via the Intel Management Engine Interface (MEI) driver.
 
 !!! Info "Installing LMS and Drivers"
+    LMS is only required for the local power actions in this section. RPC-Go activation works without it. See [Managed Device Requirements](RPC/deviceRequirements.md).
+
     **Windows:** LMS is typically included in OEM Intel CSME driver packages available from your system manufacturer's support site. After reinstalling the OS, ensure you install the complete CSME driver package (not just the MEI driver).
 
     **Linux:** Build LMS from source using the [Intel LMS repository](https://github.com/intel/lms). Ensure the MEI driver is installed first. See the repository's build instructions for dependencies and compilation steps.

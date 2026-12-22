@@ -3,6 +3,9 @@
 
 ## What You'll Need
 
+!!! note "Managed device requirements"
+    The AMT device needs the Intel® MEI driver, and RPC-Go must run as administrator or root. See [Managed Device Requirements](../../Reference/RPC/deviceRequirements.md).
+
 **Configure a network that includes:**
 
 -  A development system (to run Console)
